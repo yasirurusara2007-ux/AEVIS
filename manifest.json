@@ -1,5 +1,6 @@
 
 {
+  "id": "./",
   "name": "AEVIS - Personal AI Assistant",
   "short_name": "AEVIS",
   "description": "Your personal AI assistant",
@@ -9,6 +10,7 @@
   "orientation": "portrait",
   "background_color": "#020812",
   "theme_color": "#020812",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icons/icons/aevis-192.png",
