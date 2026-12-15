@@ -1,0 +1,324 @@
+
+/* ==========================================
+   AEVIS PROTOTYPE 0.2
+   VERSION 4.0
+========================================== */
+
+// MAIN ELEMENTS
+
+const sendButton = document.querySelector("#sendButton");
+const messageInput = document.querySelector("#messageInput");
+const chat = document.querySelector("#chat");
+
+const clearChatButton =
+  document.querySelector("#clearChatButton");
+
+const settingsButton =
+  document.querySelector("#settingsButton");
+
+const settingsPanel =
+  document.querySelector("#settingsPanel");
+
+const closeSettingsButton =
+  document.querySelector("#closeSettingsButton");
+
+const themeButton =
+  document.querySelector("#themeButton");
+
+const settingsMemoryCount =
+  document.querySelector("#settingsMemoryCount");
+
+// MEMORY STORAGE
+
+const MEMORY_KEY = "AEVIS_CONVERSATION_MEMORY";
+
+let conversation = [];
+let pendingReplyTimer = null;
+
+// MEMORY STATUS
+
+function updateMemoryStatus() {
+  const status = document.querySelector("#memoryStatus");
+
+  status.innerHTML = "";
+
+  const dot = document.createElement("span");
+  dot.className = "memory-dot";
+
+  const label = document.createElement("span");
+
+  label.textContent =
+    "MEMORY ACTIVE · " +
+    conversation.length +
+    " SAVED MESSAGES";
+
+  status.appendChild(dot);
+  status.appendChild(label);
+
+  settingsMemoryCount.textContent = conversation.length;
+}
+
+// LOAD MEMORY
+
+function loadMemory() {
+  try {
+    const savedMemory = localStorage.getItem(MEMORY_KEY);
+
+    if (savedMemory) {
+      const parsedMemory = JSON.parse(savedMemory);
+
+      if (Array.isArray(parsedMemory)) {
+        conversation = parsedMemory.filter(item =>
+          item &&
+          typeof item.text === "string" &&
+          (item.sender === "user" ||
+           item.sender === "assistant") &&
+          typeof item.time === "string"
+        );
+      }
+    }
+  } catch (error) {
+    console.error("AEVIS memory could not be loaded:", error);
+    conversation = [];
+  }
+}
+
+// SAVE MEMORY
+
+function saveMemory() {
+  try {
+    localStorage.setItem(
+      MEMORY_KEY,
+      JSON.stringify(conversation)
+    );
+  } catch (error) {
+    console.error("AEVIS memory could not be saved:", error);
+  }
+
+  updateMemoryStatus();
+}
+
+// GET TIME
+
+function getTime() {
+  return new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+// DISPLAY MESSAGE
+
+function addMessage(text, sender, time = getTime()) {
+  const bubble = document.createElement("div");
+
+  bubble.className =
+    sender === "user" ? "user-msg" : "aevis-msg";
+
+  const messageText = document.createElement("div");
+  messageText.textContent = text;
+
+  const timestamp = document.createElement("small");
+  timestamp.className = "timestamp";
+
+  timestamp.textContent =
+    (sender === "user" ? "YOU" : "AEVIS") +
+    " · " + time;
+
+  bubble.appendChild(messageText);
+  bubble.appendChild(timestamp);
+
+  chat.appendChild(bubble);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// RESTORE MEMORY
+
+function restoreMemory() {
+  chat.innerHTML = "";
+
+  conversation.forEach(item => {
+    addMessage(item.text, item.sender, item.time);
+  });
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// AEVIS RESPONSE SYSTEM
+
+function getReply(userMessage) {
+  const message = userMessage.toLowerCase();
+
+  if (message.includes("hello") ||
+      message.includes("hi")) {
+    return "Hello! Great to see you. How can I help?";
+  }
+
+  else if (message.includes("your name")) {
+    return "I am AEVIS, your personal AI assistant.";
+  }
+
+  else if (message.includes("how are you")) {
+    return "All systems operational! Thanks for asking.";
+  }
+
+  else if (message.includes("who created you")) {
+    return "My creator is building me step by step!";
+  }
+
+  else {
+    return "Interesting! I am still learning. Tell me more.";
+  }
+}
+
+// SEND MESSAGE
+
+function sendMessage() {
+  const userMessage = messageInput.value.trim();
+
+  if (userMessage === "" || sendButton.disabled) return;
+
+  const userTime = getTime();
+
+  conversation.push({
+    text: userMessage,
+    sender: "user",
+    time: userTime
+  });
+
+  saveMemory();
+  addMessage(userMessage, "user", userTime);
+
+  const thinking = document.createElement("div");
+  thinking.className = "aevis-msg";
+  thinking.textContent = "AEVIS is thinking...";
+
+  chat.appendChild(thinking);
+  chat.scrollTop = chat.scrollHeight;
+
+  messageInput.value = "";
+  sendButton.disabled = true;
+
+  pendingReplyTimer = setTimeout(function() {
+    const reply = getReply(userMessage);
+    const replyTime = getTime();
+
+    thinking.remove();
+
+    conversation.push({
+      text: reply,
+      sender: "assistant",
+      time: replyTime
+    });
+
+    saveMemory();
+    addMessage(reply, "assistant", replyTime);
+
+    sendButton.disabled = false;
+    messageInput.focus();
+
+    pendingReplyTimer = null;
+
+  }, 1000);
+}
+
+// SEND BUTTON
+
+sendButton.addEventListener("click", sendMessage);
+
+// ENTER KEY
+
+messageInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
+});
+
+// CLEAR CHAT
+
+clearChatButton.addEventListener("click", function() {
+  const confirmClear = confirm(
+    "Are you sure you want to clear this conversation?"
+  );
+
+  if (confirmClear) {
+    if (pendingReplyTimer !== null) {
+      clearTimeout(pendingReplyTimer);
+      pendingReplyTimer = null;
+    }
+
+    conversation = [];
+
+    saveMemory();
+
+    chat.innerHTML = "";
+    sendButton.disabled = false;
+    messageInput.focus();
+  }
+});
+
+// SMART GREETING
+
+function updateGreeting() {
+  const greetingElement =
+    document.querySelector(".message");
+
+  const hour = new Date().getHours();
+
+  let greeting = "";
+
+  if (hour < 12) {
+    greeting = "Good morning!";
+  } else if (hour < 17) {
+    greeting = "Good afternoon!";
+  } else {
+    greeting = "Good evening!";
+  }
+
+  if (conversation.length > 0) {
+    greetingElement.textContent =
+      greeting +
+      " Welcome back! I remember our previous conversation. How can I assist you today?";
+  } else {
+    greetingElement.textContent =
+      greeting +
+      " I am AEVIS. How can I assist you today?";
+  }
+}
+
+// SETTINGS PANEL
+
+settingsButton.addEventListener("click", function() {
+  settingsPanel.classList.remove("hidden");
+  updateMemoryStatus();
+
+  settingsPanel.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+});
+
+closeSettingsButton.addEventListener("click", function() {
+  settingsPanel.classList.add("hidden");
+});
+
+// APPEARANCE CONTROL
+
+themeButton.addEventListener("click", function() {
+  document.body.classList.toggle("bright-mode");
+
+  if (document.body.classList.contains("bright-mode")) {
+    themeButton.textContent = "NORMAL MODE";
+  } else {
+    themeButton.textContent = "BRIGHT MODE";
+  }
+});
+
+// START AEVIS
+
+loadMemory();
+restoreMemory();
+updateMemoryStatus();
+updateGreeting();
+
+console.log("AEVIS 0.2 - Version 4.0 online.");
