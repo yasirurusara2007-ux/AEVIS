@@ -10,23 +10,12 @@ const sendButton = document.querySelector("#sendButton");
 const messageInput = document.querySelector("#messageInput");
 const chat = document.querySelector("#chat");
 
-const clearChatButton =
-  document.querySelector("#clearChatButton");
-
-const settingsButton =
-  document.querySelector("#settingsButton");
-
-const settingsPanel =
-  document.querySelector("#settingsPanel");
-
-const closeSettingsButton =
-  document.querySelector("#closeSettingsButton");
-
-const themeButton =
-  document.querySelector("#themeButton");
-
-const settingsMemoryCount =
-  document.querySelector("#settingsMemoryCount");
+const clearChatButton = document.querySelector("#clearChatButton");
+const settingsButton = document.querySelector("#settingsButton");
+const settingsPanel = document.querySelector("#settingsPanel");
+const closeSettingsButton = document.querySelector("#closeSettingsButton");
+const themeButton = document.querySelector("#themeButton");
+const settingsMemoryCount = document.querySelector("#settingsMemoryCount");
 
 // MEMORY STORAGE
 
@@ -260,9 +249,7 @@ clearChatButton.addEventListener("click", function() {
 // SMART GREETING
 
 function updateGreeting() {
-  const greetingElement =
-    document.querySelector(".message");
-
+  const greetingElement = document.querySelector(".message");
   const hour = new Date().getHours();
 
   let greeting = "";
@@ -313,6 +300,20 @@ themeButton.addEventListener("click", function() {
     themeButton.textContent = "BRIGHT MODE";
   }
 });
+
+// REGISTER SERVICE WORKER
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(function() {
+        console.log("AEVIS offline system activated.");
+      })
+      .catch(function(error) {
+        console.error("Service worker registration failed:", error);
+      });
+  });
+}
 
 // START AEVIS
 
