@@ -119,3 +119,11 @@ body[data-mode="light"] .emergency-card{background:linear-gradient(145deg,#fff0f
 body[data-mode="light"] .emergency-card p:not(.eyebrow){color:#815b63}
 body[data-mode="light"] footer{color:#71899a}
 @media(max-width:430px){.topbar-actions{gap:7px}.top-tag{font-size:8px;letter-spacing:1px}.mode-toggle{padding:7px 9px;font-size:10px}}
+
+
+/* Appearance settings panel */
+.appearance-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #183247;margin-top:14px;padding-top:10px}
+.appearance-footer span{font-size:11px;line-height:1.45;color:var(--muted)}
+.reset-appearance{border:1px solid var(--accent-border);border-radius:8px;padding:8px 10px;white-space:nowrap}
+body[data-mode="light"] .appearance-footer{border-top-color:#e1e9ef}
+@media(max-width:430px){.appearance-footer{align-items:flex-start;flex-direction:column}.reset-appearance{align-self:flex-end}}
