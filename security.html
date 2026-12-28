@@ -42,10 +42,18 @@
     </section>
 
     <section class="panel appearance-panel">
-      <div class="section-heading"><div><p class="eyebrow">DASHBOARD APPEARANCE</p><h2>Accent colour</h2></div><span class="section-index">STYLE</span></div>
-      <p class="section-description">Change the Security Gateway dashboard accent. This does not change the main AEVIS chat screen.</p>
+      <div class="section-heading"><div><p class="eyebrow">DASHBOARD APPEARANCE</p><h2>Appearance settings</h2></div><span class="section-index">STYLE</span></div>
+      <p class="section-description">Set how the Security Gateway looks when you open it. These preferences affect this dashboard only.</p>
+      <label class="theme-control" for="appearanceSelect">
+        <span><b>Appearance mode</b><small>Follow your phone or choose a mode</small></span>
+        <select id="appearanceSelect" aria-label="Appearance mode">
+          <option value="system">Auto (follow device)</option>
+          <option value="light">Daylight</option>
+          <option value="dark">Night light</option>
+        </select>
+      </label>
       <label class="theme-control" for="accentSelect">
-        <span><b>Dashboard theme</b><small>Choose your preferred accent</small></span>
+        <span><b>Accent colour</b><small>Choose your dashboard highlight</small></span>
         <select id="accentSelect" aria-label="Dashboard accent colour">
           <option value="blue">Blue</option>
           <option value="cyan">Cyan</option>
@@ -53,6 +61,7 @@
           <option value="green">Green</option>
         </select>
       </label>
+      <div class="appearance-footer"><span>Reset all appearance choices to the original blue night theme.</span><button class="text-button reset-appearance" id="resetAppearance" type="button">Reset appearance</button></div>
     </section>
 
     <section class="panel">
