@@ -14,6 +14,8 @@
   const clone = value => JSON.parse(JSON.stringify(value));
   let state = loadState();
   let toastTimer;
+  const systemTheme = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  const resolvedMode = () => state.mode === "system" ? (systemTheme && systemTheme.matches ? "light" : "dark") : state.mode;
 
   const $ = selector => document.querySelector(selector);
   const permissionInputs = [...document.querySelectorAll("[data-permission]")];
@@ -27,7 +29,7 @@
       return {
         stopped: Boolean(saved.stopped),
         accent: ["blue", "cyan", "violet", "green"].includes(saved.accent) ? saved.accent : "blue",
-        mode: saved.mode === "light" ? "light" : "dark",
+        mode: saved.mode === "system" ? "system" : (saved.mode === "light" ? "light" : "dark"),
         permissions: { ...defaults.permissions, ...(saved.permissions || {}) },
         providers: { ...defaults.providers, ...(saved.providers || {}) },
         logs: Array.isArray(saved.logs) ? saved.logs.slice(0, 60) : []
@@ -67,16 +69,20 @@
 
   function render() {
     document.body.dataset.accent = state.accent;
-    document.body.dataset.mode = state.mode;
+    document.body.dataset.mode = activeMode;
+
+    const activeMode = resolvedMode();
+    const appearanceSelect = $("#appearanceSelect");
+    if (appearanceSelect) appearanceSelect.value = state.mode;
 
     const accentSelect = $("#accentSelect");
     if (accentSelect) accentSelect.value = state.accent;
 
     const modeButton = $("#modeToggle");
     if (modeButton) {
-      modeButton.textContent = state.mode === "dark" ? "☀ Daylight" : "☾ Night light";
-      modeButton.setAttribute("aria-label", state.mode === "dark" ? "Switch to daylight mode" : "Switch to night light mode");
-      modeButton.setAttribute("aria-pressed", state.mode === "light" ? "true" : "false");
+      modeButton.textContent = activeMode === "dark" ? "☀ Daylight" : "☾ Night light";
+      modeButton.setAttribute("aria-label", activeMode === "dark" ? "Switch to daylight mode" : "Switch to night light mode");
+      modeButton.setAttribute("aria-pressed", activeMode === "light" ? "true" : "false");
     }
 
     permissionInputs.forEach(input => {
@@ -123,10 +129,28 @@
   }
 
   $("#modeToggle").addEventListener("click", () => {
-    state.mode = state.mode === "dark" ? "light" : "dark";
+    state.mode = resolvedMode() === "dark" ? "light" : "dark";
     record("Appearance mode changed", state.mode === "light" ? "Daylight mode enabled." : "Night light mode enabled.");
     persist();
     showToast(state.mode === "light" ? "Daylight mode enabled." : "Night light mode enabled.");
+  });
+
+  $("#appearanceSelect").addEventListener("change", event => {
+    const selected = event.target.value;
+    if (!["system", "light", "dark"].includes(selected)) return render();
+    state.mode = selected;
+    const label = selected === "system" ? "Device appearance" : (selected === "light" ? "Daylight" : "Night light");
+    record("Appearance preference changed", label + " selected.");
+    persist();
+    showToast(label + " appearance selected.");
+  });
+
+  $("#resetAppearance").addEventListener("click", () => {
+    state.accent = "blue";
+    state.mode = "dark";
+    record("Appearance reset", "Original blue night theme restored.");
+    persist();
+    showToast("Original blue night theme restored.");
   });
 
   $("#accentSelect").addEventListener("change", event => {
@@ -185,6 +209,14 @@
     persist();
     showToast("Local activity history cleared.");
   });
+
+  if (systemTheme) {
+    const handleSystemThemeChange = () => {
+      if (state.mode === "system") render();
+    };
+    if (systemTheme.addEventListener) systemTheme.addEventListener("change", handleSystemThemeChange);
+    else if (systemTheme.addListener) systemTheme.addListener(handleSystemThemeChange);
+  }
 
   render();
 })();
