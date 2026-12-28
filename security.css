@@ -23,12 +23,12 @@ h2{font-size:19px;margin:0;letter-spacing:-.3px}
 .status-pill.stopped{border-color:#793a47;background:#30151d;color:#ff9baa}
 .status-pill.stopped i{background:var(--red);box-shadow:0 0 8px var(--red)}
 .status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:19px}
-.metric{background:#0b2930;border:1px solid #173c54;border-radius:12px;padding:12px 9px;min-width:0}
+.metric{background:#0a2031;border:1px solid #173c54;border-radius:12px;padding:12px 9px;min-width:0}
 .metric-icon{display:block;color:var(--cyan);font-size:17px;margin-bottom:8px}
 .metric strong{display:block;font-size:24px;letter-spacing:-1px}
 .metric small{display:block;color:var(--muted);font-size:10px;margin-top:3px;line-height:1.35}
 .status-footnote{font-size:10px;color:#7894a8;margin:12px 0 0}
-.section-index{font-size:10px;color:#a1c9c9;border:1px solid #234c65;border-radius:7px;padding:6px 8px}
+.section-index{font-size:10px;color:#4f8ca8;border:1px solid #234c65;border-radius:7px;padding:6px 8px}
 .section-description{font-size:12px;line-height:1.5;color:var(--muted);margin:9px 0 13px}
 .permission-list,.provider-list{display:grid;gap:0}
 .permission-row,.provider-row{position:relative;display:flex;align-items:center;gap:12px;padding:14px 2px;border-top:1px solid #183247;cursor:pointer}
@@ -44,7 +44,7 @@ h2{font-size:19px;margin:0;letter-spacing:-.3px}
 .policy-banner{display:flex;align-items:flex-start;gap:11px;background:#0b2930;border:1px solid #1b5c61;border-radius:11px;padding:12px;margin-top:15px}
 .policy-banner>span{color:#71e4d3;font-size:20px}
 .policy-banner p{display:grid;gap:4px;margin:0}
-.policy-banner b{font-size:12px;color:#76eaff}
+.policy-banner b{font-size:12px;color:#a1f1e1}
 .policy-banner small{font-size:11px;line-height:1.45;color:#a1c9c9}
 .provider-row{padding:12px 2px}
 .provider-mark{width:29px;height:29px;border-radius:9px;background:#273b49;color:#d7f6ff;display:grid;place-items:center;font-weight:800;font-size:13px}
@@ -65,7 +65,7 @@ h2{font-size:19px;margin:0;letter-spacing:-.3px}
 .emergency-card p:not(.eyebrow){color:#c9aab1;font-size:12px;line-height:1.5;margin:8px 0 0}
 .danger-button{border:1px solid #ff6a7d;background:#8e263a;color:white;border-radius:10px;padding:13px 16px;font-weight:800;font-size:11px;letter-spacing:1.2px;cursor:pointer}
 .danger-button:hover{background:#b42d47}
-.danger-button.active{background:#273b49;border-color:#6c8ba0;color:#76eaff}
+.danger-button.active{background:#273b49;border-color:#6c8ba0;color:#d9efff}
 footer{text-align:center;color:#547287;font-size:9px;letter-spacing:1.4px;padding:18px 0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d8f8ff;color:#052033;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:700;box-shadow:0 8px 30px #0006;transition:.2s;max-width:calc(100% - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
