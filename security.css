@@ -73,3 +73,22 @@ body.gateway-stopped .status-card{border-color:#8d3d4d}
 body.gateway-stopped .emergency-card{border-color:#b94c5c}
 @media(min-width:620px){.app-shell{padding-top:26px}.panel{padding:21px}.emergency-card{grid-template-columns:1fr auto;align-items:center}.danger-button{min-width:170px}}
 @media(max-width:380px){.shield-orb{width:65px;height:65px;flex-basis:65px;border-radius:21px;font-size:28px}.panel{padding:15px}.metric{padding:10px 7px}.metric strong{font-size:21px}}
+
+/* Dashboard accent customisation */
+:root{--accent:#53d9f5;--accent-strong:#328dff;--accent-soft:#143d5b;--accent-border:#28749b}
+.back-link,.hero h1 span,.text-button{color:var(--accent)}
+.shield-orb{background:linear-gradient(145deg,var(--accent-soft),#071523);border-color:var(--accent-border);box-shadow:0 0 38px color-mix(in srgb,var(--accent) 20%,transparent),inset 0 0 25px color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
+.metric-icon,.activity-icon{color:var(--accent)}
+.metric{border-color:color-mix(in srgb,var(--accent) 24%,#173c54)}
+.permission-row input:checked+.switch,.provider-row input:checked+.switch{background:color-mix(in srgb,var(--accent) 35%,#075b70);border-color:var(--accent)}
+.permission-row input:checked+.switch:after,.provider-row input:checked+.switch:after{background:color-mix(in srgb,var(--accent) 45%,white)}
+.theme-control{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #183247;padding-top:14px}
+.theme-control>span{display:grid;gap:4px}
+.theme-control b{font-size:13px}
+.theme-control small{font-size:11px;color:var(--muted)}
+.theme-control select{max-width:48%;background:#0a2031;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 30px 10px 11px;font:inherit;font-size:12px}
+.theme-control select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body[data-accent="violet"]{--accent:#b69aff;--accent-strong:#8764e8;--accent-soft:#30224e;--accent-border:#7055a8}
+body[data-accent="green"]{--accent:#62e3ad;--accent-strong:#2aaf7d;--accent-soft:#153d32;--accent-border:#368b6c}
+body[data-accent="cyan"]{--accent:#53e6ee;--accent-strong:#24b8ce;--accent-soft:#123d49;--accent-border:#27899c}
+body[data-accent="blue"]{--accent:#53d9f5;--accent-strong:#328dff;--accent-soft:#143d5b;--accent-border:#28749b}
