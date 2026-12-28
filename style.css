@@ -349,3 +349,24 @@ body.bright-mode #chat {
     padding: 12px;
   }
 }
+
+
+/* SECURITY GATEWAY ENTRY */
+#securityGatewayButton {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #1688b4;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(5, 66, 93, 0.9), rgba(4, 34, 55, 0.9));
+  color: #8cecff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+#securityGatewayButton:hover {
+  background: #087da5;
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+}
