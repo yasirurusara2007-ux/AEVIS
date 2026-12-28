@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06101f">
+  <title>AEVIS · Security Gateway</title>
+  <link rel="stylesheet" href="security.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="back-link" href="index.html" aria-label="Back to AEVIS">← AEVIS</a>
+      <span class="top-tag">SYSTEM 09 · SECURITY</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AEVIS PROTECTION CENTER</p>
+        <h1>Security <span>Gateway</span></h1>
+        <p class="hero-subtitle">Your data. Your permissions. Your control.</p>
+      </div>
+      <div class="shield-orb" aria-hidden="true"><span>◆</span></div>
+    </section>
+
+    <section class="prototype-notice" role="note">
+      <strong>Prototype mode</strong>
+      <p>This dashboard currently demonstrates local settings and controls only. It does not yet encrypt data, authenticate your identity, control Android permissions, or block real AI/network activity.</p>
+    </section>
+
+    <section class="status-card panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">PROTECTION STATUS</p><h2>Gateway overview</h2></div>
+        <span class="status-pill" id="gatewayStatus"><i></i> ACTIVE</span>
+      </div>
+      <div class="status-grid">
+        <div class="metric"><span class="metric-icon">⌁</span><strong id="permissionCount">0</strong><small>Permissions enabled</small></div>
+        <div class="metric"><span class="metric-icon">◈</span><strong id="providerCount">0</strong><small>AI providers allowed</small></div>
+        <div class="metric"><span class="metric-icon">≋</span><strong id="eventCount">0</strong><small>Local audit events</small></div>
+      </div>
+      <p class="status-footnote">Status reflects this prototype's controls, not a verified security assessment.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">ACCESS CONTROL</p><h2>App permissions</h2></div><span class="section-index">01</span></div>
+      <p class="section-description">Prototype switches for future, individually granted permissions.</p>
+      <div class="permission-list" id="permissionList">
+        <label class="permission-row"><span><b>Calendar</b><small>Appointments and schedules</small></span><input type="checkbox" data-permission="Calendar" checked><i class="switch"></i></label>
+        <label class="permission-row"><span><b>Contacts</b><small>Names and contact details</small></span><input type="checkbox" data-permission="Contacts"><i class="switch"></i></label>
+        <label class="permission-row"><span><b>Files</b><small>Documents you choose</small></span><input type="checkbox" data-permission="Files"><i class="switch"></i></label>
+        <label class="permission-row"><span><b>Location</b><small>Location for approved tasks</small></span><input type="checkbox" data-permission="Location"><i class="switch"></i></label>
+        <label class="permission-row"><span><b>Notifications</b><small>Read or manage notifications</small></span><input type="checkbox" data-permission="Notifications"><i class="switch"></i></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">EXTERNAL AI</p><h2>Provider data sharing</h2></div><span class="section-index">02</span></div>
+      <div class="policy-banner"><span>◉</span><p><b>Controlled sharing</b><small>Ordinary task-relevant data may be shared when needed. Sensitive information requires your approval.</small></p></div>
+      <p class="section-description">Choose which providers the future AEVIS backend may use. These switches are preferences only; no provider is connected by this prototype.</p>
+      <div class="provider-list">
+        <label class="provider-row"><span class="provider-mark">O</span><span><b>OpenAI</b><small>Provider permission</small></span><input type="checkbox" data-provider="OpenAI" checked><i class="switch"></i></label>
+        <label class="provider-row"><span class="provider-mark gemini">✦</span><span><b>Google Gemini</b><small>Provider permission</small></span><input type="checkbox" data-provider="Google Gemini"><i class="switch"></i></label>
+        <label class="provider-row"><span class="provider-mark claude">C</span><span><b>Anthropic Claude</b><small>Provider permission</small></span><input type="checkbox" data-provider="Anthropic Claude"><i class="switch"></i></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">SECURITY RECORD</p><h2>Activity history</h2></div><span class="section-index">03</span></div>
+      <div class="log-toolbar"><p class="section-description">Recent changes made in this browser.</p><button class="text-button" id="clearLogs">Clear history</button></div>
+      <ul class="activity-list" id="activityList" aria-live="polite"></ul>
+      <p class="empty-state" id="emptyLogs">No activity recorded yet.</p>
+    </section>
+
+    <section class="emergency-card">
+      <div><p class="eyebrow">LAST RESORT PROTECTION</p><h2>Emergency stop</h2><p>Pause the prototype's permission and provider controls. This does not revoke real external sessions or stop other apps.</p></div>
+      <button id="emergencyButton" class="danger-button">ACTIVATE STOP</button>
+    </section>
+
+    <footer>AEVIS SECURITY GATEWAY · MILESTONE 1 · LOCAL PROTOTYPE</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="security.js"></script>
+</body>
+</html>
