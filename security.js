@@ -5,6 +5,7 @@
   const defaults = {
     stopped: false,
     accent: "blue",
+    mode: "dark",
     permissions: { Calendar: true, Contacts: false, Files: false, Location: false, Notifications: false },
     providers: { OpenAI: true, "Google Gemini": false, "Anthropic Claude": false },
     logs: []
@@ -26,6 +27,7 @@
       return {
         stopped: Boolean(saved.stopped),
         accent: ["blue", "cyan", "violet", "green"].includes(saved.accent) ? saved.accent : "blue",
+        mode: saved.mode === "light" ? "light" : "dark",
         permissions: { ...defaults.permissions, ...(saved.permissions || {}) },
         providers: { ...defaults.providers, ...(saved.providers || {}) },
         logs: Array.isArray(saved.logs) ? saved.logs.slice(0, 60) : []
@@ -65,18 +67,19 @@
 
   function render() {
     document.body.dataset.accent = state.accent;
+    document.body.dataset.mode = state.mode;
+
     const accentSelect = $("#accentSelect");
     if (accentSelect) accentSelect.value = state.accent;
-    $("#accentSelect").addEventListener("change", event => {
-    const selected = event.target.value;
-    if (!["blue", "cyan", "violet", "green"].includes(selected)) return render();
-    state.accent = selected;
-    record("Dashboard appearance changed", selected.charAt(0).toUpperCase() + selected.slice(1) + " accent selected.");
-    persist();
-    showToast("Dashboard accent updated.");
-  });
 
-  permissionInputs.forEach(input => {
+    const modeButton = $("#modeToggle");
+    if (modeButton) {
+      modeButton.textContent = state.mode === "dark" ? "☀ Daylight" : "☾ Night light";
+      modeButton.setAttribute("aria-label", state.mode === "dark" ? "Switch to daylight mode" : "Switch to night light mode");
+      modeButton.setAttribute("aria-pressed", state.mode === "light" ? "true" : "false");
+    }
+
+    permissionInputs.forEach(input => {
       input.checked = Boolean(state.permissions[input.dataset.permission]);
       input.disabled = state.stopped;
     });
@@ -118,6 +121,22 @@
       list.append(item);
     });
   }
+
+  $("#modeToggle").addEventListener("click", () => {
+    state.mode = state.mode === "dark" ? "light" : "dark";
+    record("Appearance mode changed", state.mode === "light" ? "Daylight mode enabled." : "Night light mode enabled.");
+    persist();
+    showToast(state.mode === "light" ? "Daylight mode enabled." : "Night light mode enabled.");
+  });
+
+  $("#accentSelect").addEventListener("change", event => {
+    const selected = event.target.value;
+    if (!["blue", "cyan", "violet", "green"].includes(selected)) return render();
+    state.accent = selected;
+    record("Dashboard appearance changed", selected.charAt(0).toUpperCase() + selected.slice(1) + " accent selected.");
+    persist();
+    showToast("Dashboard accent updated.");
+  });
 
   permissionInputs.forEach(input => {
     input.addEventListener("change", () => {
