@@ -4,6 +4,7 @@
   const STORAGE_KEY = "AEVIS_SECURITY_GATEWAY_DEMO_V1";
   const defaults = {
     stopped: false,
+    accent: "blue",
     permissions: { Calendar: true, Contacts: false, Files: false, Location: false, Notifications: false },
     providers: { OpenAI: true, "Google Gemini": false, "Anthropic Claude": false },
     logs: []
@@ -24,6 +25,7 @@
       const saved = JSON.parse(raw);
       return {
         stopped: Boolean(saved.stopped),
+        accent: ["blue", "cyan", "violet", "green"].includes(saved.accent) ? saved.accent : "blue",
         permissions: { ...defaults.permissions, ...(saved.permissions || {}) },
         providers: { ...defaults.providers, ...(saved.providers || {}) },
         logs: Array.isArray(saved.logs) ? saved.logs.slice(0, 60) : []
@@ -62,7 +64,19 @@
   }
 
   function render() {
-    permissionInputs.forEach(input => {
+    document.body.dataset.accent = state.accent;
+    const accentSelect = $("#accentSelect");
+    if (accentSelect) accentSelect.value = state.accent;
+    $("#accentSelect").addEventListener("change", event => {
+    const selected = event.target.value;
+    if (!["blue", "cyan", "violet", "green"].includes(selected)) return render();
+    state.accent = selected;
+    record("Dashboard appearance changed", selected.charAt(0).toUpperCase() + selected.slice(1) + " accent selected.");
+    persist();
+    showToast("Dashboard accent updated.");
+  });
+
+  permissionInputs.forEach(input => {
       input.checked = Boolean(state.permissions[input.dataset.permission]);
       input.disabled = state.stopped;
     });
