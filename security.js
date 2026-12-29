@@ -8,7 +8,10 @@
     mode: "dark",
     permissions: { Calendar: true, Contacts: false, Files: false, Location: false, Notifications: false },
     providers: { OpenAI: true, "Google Gemini": false, "Anthropic Claude": false },
-    logs: []
+    logs: [],
+    access: {},
+    accessHistory: [],
+    reportRange: "day"
   };
 
   const clone = value => JSON.parse(JSON.stringify(value));
@@ -34,7 +37,10 @@
         mode: saved.mode === "system" ? "system" : (saved.mode === "light" ? "light" : "dark"),
         permissions: { ...defaults.permissions, ...(saved.permissions || {}) },
         providers: { ...defaults.providers, ...(saved.providers || {}) },
-        logs: Array.isArray(saved.logs) ? saved.logs.slice(0, 100) : []
+        logs: Array.isArray(saved.logs) ? saved.logs.slice(0, 100) : [],
+        access: saved.access && typeof saved.access === "object" ? saved.access : {},
+        accessHistory: Array.isArray(saved.accessHistory) ? saved.accessHistory.slice(0, 50) : [],
+        reportRange: saved.reportRange === "week" ? "week" : "day"
       };
     } catch (error) {
       console.warn("Security demo settings could not be loaded.", error);
@@ -83,7 +89,8 @@
       source: safeText(event.source, "AEVIS component", 64),
       severity,
       result: safeText(event.result, "No result details supplied.", 240),
-      time: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+      time: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }),
+      timestamp: Date.now()
     };
     entry.assessment = assessSecurityEvent(entry);
     state.logs.unshift(entry);
@@ -206,6 +213,10 @@
       triggerEl.textContent = "Rule: —";
       actionEl.textContent = "Recommendation: —";
     }
+
+    renderThreatIntelligence();
+    renderAuditReports();
+    renderAccessManager();
 
     const elevated = state.logs.filter(entry => {
       const risk = (entry.assessment || assessSecurityEvent(entry)).risk;
@@ -395,6 +406,127 @@
     });
   }
 
+
+  const ACCESS_ITEMS = [
+    { id: "research-agent", name: "Research Agent", kind: "Agent", purpose: "Public research and source review" },
+    { id: "coding-agent", name: "Coding Agent", kind: "Agent", purpose: "Code analysis and project edits" },
+    { id: "planning-agent", name: "Planning Agent", kind: "Agent", purpose: "Plans, schedules and task organisation" },
+    { id: "file-manager", name: "File Manager", kind: "Agent", purpose: "Files selected by the user" },
+    { id: "web-search", name: "Web Search Tool", kind: "Tool", purpose: "Search public web information" },
+    { id: "calendar-tool", name: "Calendar Tool", kind: "Tool", purpose: "Calendar data and event management" }
+  ];
+
+  function accessRecord(item, previous, next) {
+    const record = { id: String(Date.now()) + Math.random().toString(36).slice(2,6), name: item.name, kind: item.kind, previous, next, time: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) };
+    state.accessHistory.unshift(record);
+    state.accessHistory = state.accessHistory.slice(0, 50);
+    appendActivity({ title: "Access preference updated", detail: item.name + " changed from " + previous + " to " + next + ".", category: "Access", status: "Recorded", source: "Permission Manager 1.0", severity: "info", result: "Local preference and approval history updated; no real permission was changed." });
+  }
+
+  function getAccess(item) {
+    const saved = state.access[item.id] || { mode: "off", hours: 24, expiresAt: null };
+    if (saved.mode === "temporary" && saved.expiresAt && Date.now() >= saved.expiresAt) {
+      saved.mode = "off"; saved.expiresAt = null; state.access[item.id] = saved;
+    }
+    return saved;
+  }
+
+  function renderAccessManager() {
+    const host = $("#accessManagerList");
+    if (!host) return;
+    host.replaceChildren();
+    ACCESS_ITEMS.forEach(item => {
+      const access = getAccess(item);
+      const row = document.createElement("div"); row.className = "access-row"; row.dataset.id = item.id; row.dataset.mode = access.mode;
+      const info = document.createElement("div");
+      const name = document.createElement("b"); name.textContent = item.name + " · " + item.kind;
+      const purpose = document.createElement("small"); purpose.textContent = item.purpose;
+      const status = document.createElement("div"); status.className = "access-status";
+      status.textContent = access.mode === "off" ? "Access preference: OFF" : access.mode === "permanent" ? "Access preference: PERMANENT (until changed)" : "Temporary preference · expires " + new Date(access.expiresAt).toLocaleString();
+      info.append(name, purpose, status);
+      const controls = document.createElement("div"); controls.className = "access-controls";
+      const select = document.createElement("select"); select.setAttribute("aria-label", item.name + " access duration");
+      [["off","No access"],["temporary","Temporary access"],["permanent","Permanent preference"]].forEach(([value,label]) => { const option=document.createElement("option"); option.value=value; option.textContent=label; select.append(option); });
+      select.value = access.mode;
+      const expiry = document.createElement("select"); expiry.className = "access-expiry"; expiry.setAttribute("aria-label", item.name + " temporary duration");
+      [[1,"1 hour"],[24,"24 hours"],[72,"3 days"],[168,"7 days"]].forEach(([value,label]) => { const option=document.createElement("option"); option.value=String(value); option.textContent=label; expiry.append(option); });
+      expiry.value=String(access.hours || 24);
+      select.addEventListener("change", () => {
+        if (state.stopped) return showToast("Resume the prototype before changing access preferences.");
+        const previous = access.mode === "temporary" && access.expiresAt ? "temporary until " + new Date(access.expiresAt).toLocaleString() : access.mode;
+        const nextMode = select.value;
+        const hours = Number(expiry.value) || 24;
+        const next = { mode: nextMode, hours, expiresAt: nextMode === "temporary" ? Date.now() + hours * 3600000 : null };
+        state.access[item.id] = next;
+        accessRecord(item, previous, nextMode === "temporary" ? "temporary for " + hours + " hours" : nextMode);
+        persist();
+        showToast(item.name + " preference updated.");
+      });
+      expiry.addEventListener("change", () => {
+        if (select.value === "temporary") select.dispatchEvent(new Event("change"));
+      });
+      controls.append(select, expiry); row.append(info, controls); host.append(row);
+    });
+    const history = $("#accessApprovalHistory"); history.replaceChildren();
+    if (!state.accessHistory.length) { const empty=document.createElement("p"); empty.className="access-history-empty"; empty.textContent="No access decisions recorded yet."; history.append(empty); }
+    else state.accessHistory.slice(0,8).forEach(record => {
+      const row=document.createElement("div"); row.className="approval-item";
+      const title=document.createElement("b"); title.textContent=record.name + " · " + record.previous + " → " + record.next;
+      const time=document.createElement("small"); time.textContent=record.time;
+      row.append(title,time); history.append(row);
+    });
+  }
+
+  function renderThreatIntelligence() {
+    const host=$("#threatIntelList"), summary=$("#threatIntelSummary");
+    if (!host || !summary) return;
+    const failed = state.logs.filter(entry => /permission denied|unauthori[sz]ed|forbidden|access denied|401|403|failed access|login failure/i.test([entry.title,entry.detail,entry.result,entry.status].join(" ")));
+    const groups = new Map();
+    failed.forEach(entry => { const key=(entry.source || "Unknown source").toLowerCase(); if(!groups.has(key)) groups.set(key,[]); groups.get(key).push(entry); });
+    const related=[...groups.entries()].filter(([,items]) => items.length >= 2);
+    const critical=state.logs.filter(entry => (entry.assessment || assessSecurityEvent(entry)).risk === "Critical").length;
+    summary.replaceChildren();
+    [[failed.length,"Access failures"],[related.length,"Related patterns"],[critical,"Critical events"]].forEach(([value,label]) => { const card=document.createElement("div"); card.className="threat-stat"; const strong=document.createElement("strong"); strong.textContent=value; const small=document.createElement("small"); small.textContent=label; card.append(strong,small); summary.append(card); });
+    host.replaceChildren();
+    if (!related.length) { const empty=document.createElement("p"); empty.className="empty-state"; empty.textContent=failed.length ? "No repeated same-source access pattern found yet." : "No access-failure patterns found in recorded events."; host.append(empty); return; }
+    related.forEach(([source,items]) => {
+      const card=document.createElement("article"); card.className="threat-item";
+      const tag=document.createElement("span"); tag.className="threat-tag"; tag.textContent="REPEATED ACCESS";
+      const heading=document.createElement("strong"); heading.textContent=items.length+" related access-failure events";
+      const detail=document.createElement("p"); detail.textContent="Same recorded source: "+source+". Review whether these events are expected and confirm that access boundaries remain appropriate.";
+      const meta=document.createElement("small"); meta.textContent="Most recent: "+items[0].time+" · Correlated by source label only";
+      card.append(tag,heading,detail,meta); host.append(card);
+    });
+  }
+
+  function renderAuditReports() {
+    const summary=$("#auditReportSummary"), timeline=$("#incidentTimeline"), unresolved=$("#unresolvedRisks");
+    if (!summary || !timeline || !unresolved) return;
+    const range=state.reportRange==="week" ? 7 : 1;
+    const cutoff=Date.now()-range*86400000;
+    const recent=state.logs.filter(entry => Number(entry.timestamp || 0) >= cutoff);
+    const elevated=state.logs.filter(entry => ["High","Critical"].includes((entry.assessment || assessSecurityEvent(entry)).risk));
+    const critical=recent.filter(entry => (entry.assessment || assessSecurityEvent(entry)).risk==="Critical").length;
+    summary.replaceChildren();
+    [[recent.length,"Events in "+(range===1?"24 hours":"7 days")],[critical,"Critical events"],[elevated.length,"Unresolved elevated risks"]].forEach(([value,label])=>{const card=document.createElement("div");card.className="audit-stat";const strong=document.createElement("strong");strong.textContent=value;const small=document.createElement("small");small.textContent=label;card.append(strong,small);summary.append(card);});
+    timeline.replaceChildren();
+    if(!recent.length){const empty=document.createElement("p");empty.className="access-history-empty";empty.textContent="No events recorded in this period.";timeline.append(empty);}
+    else recent.slice(0,12).forEach(entry=>{const item=document.createElement("div");const assessment=entry.assessment||assessSecurityEvent(entry);item.className="timeline-item "+assessment.risk.toLowerCase();const dot=document.createElement("span");dot.className="timeline-dot";const body=document.createElement("div");const title=document.createElement("strong");title.textContent=entry.title;const detail=document.createElement("p");detail.textContent=entry.detail;const meta=document.createElement("small");meta.textContent=entry.time+" · "+assessment.risk+" · "+(entry.source||"Unknown source");body.append(title,detail,meta);item.append(dot,body);timeline.append(item);});
+    unresolved.replaceChildren();
+    if(!elevated.length){const empty=document.createElement("p");empty.className="access-history-empty";empty.textContent="No elevated-risk events currently recorded.";unresolved.append(empty);}
+    else elevated.slice(0,8).forEach(entry=>{const assessment=entry.assessment||assessSecurityEvent(entry);const item=document.createElement("div");item.className="unresolved-item "+assessment.risk.toLowerCase();const title=document.createElement("strong");title.textContent=assessment.risk+" · "+entry.title;const detail=document.createElement("p");detail.textContent=assessment.reason;const meta=document.createElement("small");meta.textContent=entry.time+" · Status: review required (prototype does not track resolution)";item.append(title,detail,meta);unresolved.append(item);});
+    document.querySelectorAll("[data-report-range]").forEach(button=>button.classList.toggle("active",button.dataset.reportRange===state.reportRange));
+  }
+
+  function exportAuditCsv() {
+    const headers=["time","title","category","status","source","severity","risk","rule","detail","result"];
+    const rows=state.logs.map(entry=>{const assessment=entry.assessment||assessSecurityEvent(entry);return [entry.time,entry.title,entry.category,entry.status,entry.source,entry.severity,assessment.risk,assessment.rule,entry.detail,entry.result];});
+    const csv=[headers,...rows].map(row=>row.map(value=>'"'+String(value==null?"":value).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+    const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="aevis-security-audit.csv";document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+    showToast("Audit CSV export prepared.");
+  }
+
   function buildInvestigation(entry) {
     const evidence = [entry.title, entry.detail, entry.result, entry.status].join(" ").toLowerCase();
     if (/timeout|timed out|network|offline|fetch failed|connection|dns/.test(evidence)) return {
@@ -456,6 +588,9 @@
       showToast(permission === "granted" ? "Device security alerts enabled." : "Device alerts were not enabled.");
     } catch (_) { showToast("Could not enable device notifications here."); }
   });
+
+  document.querySelectorAll("[data-report-range]").forEach(button => button.addEventListener("click", () => { state.reportRange=button.dataset.reportRange==="week"?"week":"day"; persist(); }));
+  $("#exportAudit").addEventListener("click", exportAuditCsv);
 
   $("#logSearch").addEventListener("input", render);
   $("#logFilter").addEventListener("change", render);
