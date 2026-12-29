@@ -11,7 +11,10 @@
     logs: [],
     access: {},
     accessHistory: [],
-    reportRange: "day"
+    reportRange: "day",
+    approvals: {},
+    incidents: {},
+    securityProfile: "normal"
   };
 
   const clone = value => JSON.parse(JSON.stringify(value));
@@ -40,7 +43,10 @@
         logs: Array.isArray(saved.logs) ? saved.logs.slice(0, 100) : [],
         access: saved.access && typeof saved.access === "object" ? saved.access : {},
         accessHistory: Array.isArray(saved.accessHistory) ? saved.accessHistory.slice(0, 50) : [],
-        reportRange: saved.reportRange === "week" ? "week" : "day"
+        reportRange: saved.reportRange === "week" ? "week" : "day",
+        approvals: saved.approvals && typeof saved.approvals === "object" ? saved.approvals : {},
+        incidents: saved.incidents && typeof saved.incidents === "object" ? saved.incidents : {},
+        securityProfile: ["normal","strict","maximum"].includes(saved.securityProfile) ? saved.securityProfile : "normal"
       };
     } catch (error) {
       console.warn("Security demo settings could not be loaded.", error);
@@ -92,7 +98,7 @@
       time: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }),
       timestamp: Date.now()
     };
-    entry.assessment = assessSecurityEvent(entry);
+    entry.assessment = assessSecurityEvent(entry);\n    const profile = state.securityProfile || "normal";\n    if (profile === "strict" && ["Medium","High","Critical"].includes(entry.assessment.risk)) entry.assessment = { ...entry.assessment, action: "Require approval", policy: "Strict" };\n    if (profile === "maximum" && entry.assessment.risk !== "Critical") entry.assessment = { ...entry.assessment, action: entry.assessment.risk === "Low" ? "Warn" : "Require approval", policy: "Maximum" };
     state.logs.unshift(entry);
     state.logs = state.logs.slice(0, 100);
     return entry;
@@ -216,7 +222,7 @@
 
     renderThreatIntelligence();
     renderAuditReports();
-    renderAccessManager();
+    renderAccessManager();\n    renderApprovalCenter();\n    renderIncidentCases();\n    renderPolicyManager();
 
     const elevated = state.logs.filter(entry => {
       const risk = (entry.assessment || assessSecurityEvent(entry)).risk;
@@ -527,6 +533,94 @@
     showToast("Audit CSV export prepared.");
   }
 
+
+  function renderApprovalCenter() {
+    const host=$("#approvalQueue"); if(!host) return;
+    host.replaceChildren();
+    const requests=state.logs.filter(entry=>{
+      const assessment=entry.assessment||assessSecurityEvent(entry);
+      return assessment.action==="Require approval" || ["High","Critical"].includes(assessment.risk);
+    }).slice(0,20);
+    if(!requests.length){const empty=document.createElement("p");empty.className="access-history-empty";empty.textContent="No approval requests currently require review.";host.append(empty);return;}
+    requests.forEach(entry=>{
+      const decision=state.approvals[entry.id]||"Pending";
+      const card=document.createElement("article");card.className="approval-card";
+      const heading=document.createElement("h3");heading.textContent=entry.title;
+      const detail=document.createElement("p");detail.textContent=entry.detail;
+      const assessment=entry.assessment||assessSecurityEvent(entry);
+      const meta=document.createElement("small");meta.textContent=assessment.risk+" risk · "+assessment.rule+" · "+(entry.source||"Unknown source")+" · "+entry.time;
+      card.append(heading,detail,meta);
+      if(decision==="Pending"){
+        const actions=document.createElement("div");actions.className="approval-card-actions";
+        [["approve","Approve"],["reject","Reject"],["defer","Defer"]].forEach(([choice,label])=>{
+          const button=document.createElement("button");button.type="button";button.className=choice;button.textContent=label;
+          button.addEventListener("click",()=>{
+            state.approvals[entry.id]=choice==="approve"?"Approved — not executed":choice==="reject"?"Rejected":"Deferred";
+            appendActivity({title:"Approval decision: "+state.approvals[entry.id],detail:"Decision for event '"+entry.title+"'. The underlying action was not executed.",category:"Security",status:state.approvals[entry.id],source:"Approval Center 1.0",severity:assessment.risk==="Critical"?"critical":"info",result:"Decision recorded locally only; no action was allowed or run by this prototype."});
+            persist();showToast("Approval decision recorded.");
+          });actions.append(button);
+        });card.append(actions);
+      } else {const status=document.createElement("div");status.className="approval-decision";status.textContent=decision+" · local record";card.append(status);}
+      host.append(card);
+    });
+  }
+
+  function ensureIncident(entry) {
+    const assessment=entry.assessment||assessSecurityEvent(entry);
+    if(!["High","Critical"].includes(assessment.risk) || state.incidents[entry.id]) return;
+    state.incidents[entry.id]={status:"Open",notes:[],createdAt:Date.now()};
+  }
+
+  function renderIncidentCases() {
+    const host=$("#incidentCases");if(!host)return;
+    state.logs.forEach(ensureIncident);
+    host.replaceChildren();
+    const cases=state.logs.filter(entry=>state.incidents[entry.id]).slice(0,20);
+    if(!cases.length){const empty=document.createElement("p");empty.className="access-history-empty";empty.textContent="No high-risk or critical incident cases yet.";host.append(empty);return;}
+    cases.forEach(entry=>{
+      const incident=state.incidents[entry.id],assessment=entry.assessment||assessSecurityEvent(entry);
+      const card=document.createElement("article");card.className="incident-card "+assessment.risk.toLowerCase();
+      const heading=document.createElement("h3");heading.textContent=assessment.risk+" · "+entry.title;
+      const detail=document.createElement("p");detail.textContent=assessment.reason;
+      const meta=document.createElement("small");meta.textContent="Opened "+new Date(incident.createdAt).toLocaleString()+" · "+(entry.source||"Unknown source");
+      const actions=document.createElement("div");actions.className="incident-actions";
+      const select=document.createElement("select");select.setAttribute("aria-label","Incident status");
+      [["Open","Open"],["Investigating","Investigating"],["Resolved","Resolved"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;select.append(option);});
+      select.value=incident.status;
+      select.addEventListener("change",()=>{
+        const previous=incident.status;incident.status=select.value;
+        appendActivity({title:"Incident status changed",detail:entry.title+": "+previous+" → "+incident.status,category:"Security",status:incident.status,source:"Incident Management 1.0",severity:"info",result:"Incident status updated in local prototype."});
+        persist();showToast("Incident status updated.");
+      });
+      actions.append(select);
+      const noteRow=document.createElement("div");noteRow.className="incident-note-row";
+      const input=document.createElement("input");input.className="incident-note-input";input.placeholder="Add investigation note";input.maxLength=180;input.setAttribute("aria-label","Investigation note");
+      const add=document.createElement("button");add.type="button";add.textContent="Add note";
+      add.addEventListener("click",()=>{
+        const note=input.value.trim();if(!note)return showToast("Enter a note first.");
+        incident.notes=Array.isArray(incident.notes)?incident.notes:[];
+        incident.notes.unshift({text:note,time:new Date().toLocaleString()});incident.notes=incident.notes.slice(0,10);
+        appendActivity({title:"Incident note added",detail:entry.title+": "+note,category:"Security",status:"Recorded",source:"Incident Management 1.0",severity:"info",result:"Note saved in local incident record."});
+        persist();showToast("Investigation note saved.");
+      });
+      noteRow.append(input,add);card.append(heading,detail,meta,actions,noteRow);
+      if(incident.notes&&incident.notes.length){const list=document.createElement("ul");list.className="incident-notes";incident.notes.forEach(note=>{const li=document.createElement("li");li.textContent=note.time+" · "+note.text;list.append(li);});card.append(list);}
+      host.append(card);
+    });
+  }
+
+  function renderPolicyManager() {
+    const select=$("#securityProfile"),description=$("#policyDescription");if(!select||!description)return;
+    select.value=state.securityProfile||"normal";
+    const descriptions={
+      normal:["Normal protection","Uses the default local rule recommendations. Consequential actions may require approval when detected."],
+      strict:["Strict protection","Medium, High and Critical risk events receive an approval recommendation. Low-risk events retain their normal recommendation."],
+      maximum:["Maximum protection","All non-critical events receive at least a warning; Medium and High events require approval. Critical events retain the blocking recommendation."]
+    };
+    const [title,body]=descriptions[select.value];
+    description.replaceChildren();const strong=document.createElement("strong");strong.textContent=title;const p=document.createElement("p");p.textContent=body;description.append(strong,p);
+  }
+
   function buildInvestigation(entry) {
     const evidence = [entry.title, entry.detail, entry.result, entry.status].join(" ").toLowerCase();
     if (/timeout|timed out|network|offline|fetch failed|connection|dns/.test(evidence)) return {
@@ -590,7 +684,7 @@
   });
 
   document.querySelectorAll("[data-report-range]").forEach(button => button.addEventListener("click", () => { state.reportRange=button.dataset.reportRange==="week"?"week":"day"; persist(); }));
-  $("#exportAudit").addEventListener("click", exportAuditCsv);
+  $("#exportAudit").addEventListener("click", exportAuditCsv);\n  $("#securityProfile").addEventListener("change", event => {\n    if(state.stopped){render();return showToast("Resume the prototype before changing security profile.");}\n    state.securityProfile=["normal","strict","maximum"].includes(event.target.value)?event.target.value:"normal";\n    appendActivity({title:"Security profile changed",detail:"Active profile set to "+state.securityProfile+".",category:"Security",status:"Updated",source:"Policy Manager 1.0",severity:"info",result:"Local recommendation profile changed; no real enforcement was applied."});\n    persist();showToast("Security profile updated.");\n  });
 
   $("#logSearch").addEventListener("input", render);
   $("#logFilter").addEventListener("change", render);
