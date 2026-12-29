@@ -11,7 +11,7 @@
   <main class="app-shell">
     <header class="topbar">
       <a class="back-link" href="index.html" aria-label="Back to AEVIS">← AEVIS</a>
-      <div class="topbar-actions"><button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to daylight mode">☀ Daylight</button><span class="top-tag">SYSTEM 09 · SECURITY</span></div>
+      <div class="topbar-actions"><button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to daylight mode">☀ Daylight</button><button class="accent-toggle" id="accentToggle" type="button" aria-expanded="false" aria-controls="accentSelect">Accent colour</button><select class="accent-select" id="accentSelect" aria-label="Dashboard accent colour" hidden><option value="blue">Blue accent</option><option value="cyan">Cyan accent</option><option value="violet">Violet accent</option><option value="green">Green accent</option></select><span class="top-tag">SYSTEM 09 · SECURITY</span></div>
     </header>
 
     <section class="hero">
@@ -39,29 +39,6 @@
         <div class="metric"><span class="metric-icon">≋</span><strong id="eventCount">0</strong><small>Local audit events</small></div>
       </div>
       <p class="status-footnote">Status reflects this prototype's controls, not a verified security assessment.</p>
-    </section>
-
-    <section class="panel appearance-panel">
-      <div class="section-heading"><div><p class="eyebrow">DASHBOARD APPEARANCE</p><h2>Appearance settings</h2></div><span class="section-index">STYLE</span></div>
-      <p class="section-description">Set how the Security Gateway looks when you open it. These preferences affect this dashboard only.</p>
-      <label class="theme-control" for="appearanceSelect">
-        <span><b>Appearance mode</b><small>Follow your phone or choose a mode</small></span>
-        <select id="appearanceSelect" aria-label="Appearance mode">
-          <option value="system">Auto (follow device)</option>
-          <option value="light">Daylight</option>
-          <option value="dark">Night light</option>
-        </select>
-      </label>
-      <label class="theme-control" for="accentSelect">
-        <span><b>Accent colour</b><small>Choose your dashboard highlight</small></span>
-        <select id="accentSelect" aria-label="Dashboard accent colour">
-          <option value="blue">Blue</option>
-          <option value="cyan">Cyan</option>
-          <option value="violet">Violet</option>
-          <option value="green">Green</option>
-        </select>
-      </label>
-      <div class="appearance-footer"><span>Reset all appearance choices to the original blue night theme.</span><button class="text-button reset-appearance" id="resetAppearance" type="button">Reset appearance</button></div>
     </section>
 
     <section class="panel">
