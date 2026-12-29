@@ -68,10 +68,9 @@
   }
 
   function render() {
+    const activeMode = resolvedMode();
     document.body.dataset.accent = state.accent;
     document.body.dataset.mode = activeMode;
-
-    const activeMode = resolvedMode();
     const appearanceSelect = $("#appearanceSelect");
     if (appearanceSelect) appearanceSelect.value = state.mode;
 
