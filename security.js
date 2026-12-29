@@ -34,7 +34,7 @@
         mode: saved.mode === "system" ? "system" : (saved.mode === "light" ? "light" : "dark"),
         permissions: { ...defaults.permissions, ...(saved.permissions || {}) },
         providers: { ...defaults.providers, ...(saved.providers || {}) },
-        logs: Array.isArray(saved.logs) ? saved.logs.slice(0, 60) : []
+        logs: Array.isArray(saved.logs) ? saved.logs.slice(0, 100) : []
       };
     } catch (error) {
       console.warn("Security demo settings could not be loaded.", error);
@@ -244,6 +244,52 @@
           confidence.className = "investigation-disclaimer";
           confidence.textContent = report.confidence + " · " + (entry.source || "Unknown source") + ". Pattern-based assessment only; not a live scan.";
           panel.append(eyebrow, heading, cause, nextTitle, next, confidence);
+
+          // Activity Response 1.0: record a decision about the suggested response.
+          // Approval is an audit decision only; this prototype has no execution engine.
+          const risk = entry.severity === "critical" ? "HIGH" : entry.severity === "warning" ? "MEDIUM" : "LOW";
+          const response = document.createElement("div");
+          response.className = "response-proposal";
+          const responseHeading = document.createElement("h4");
+          responseHeading.textContent = "Response proposal";
+          const riskTag = document.createElement("span");
+          riskTag.className = "response-risk " + risk.toLowerCase();
+          riskTag.textContent = risk + " RISK";
+          const responseText = document.createElement("p");
+          responseText.textContent = "Suggested next step: " + report.next;
+          const responseNote = document.createElement("p");
+          responseNote.className = "response-note";
+          responseNote.textContent = "Approval records your decision only. No fix, retry, permission change or external action will run from this prototype.";
+          const responseActions = document.createElement("div");
+          responseActions.className = "response-actions";
+          const approve = document.createElement("button");
+          approve.type = "button";
+          approve.className = "response-approve";
+          approve.textContent = "Approve proposal";
+          const reject = document.createElement("button");
+          reject.type = "button";
+          reject.className = "response-reject";
+          reject.textContent = "Reject proposal";
+          const decision = (approved) => {
+            const title = approved ? "Response proposal approved" : "Response proposal rejected";
+            appendActivity({
+              title,
+              detail: (approved ? "User approved: " : "User rejected: ") + report.next,
+              category: "Security",
+              status: approved ? "Approved — not executed" : "Rejected",
+              source: "Activity Response 1.0",
+              severity: risk.toLowerCase() === "high" ? "critical" : risk.toLowerCase() === "medium" ? "warning" : "info",
+              result: approved ? "Decision saved locally. Execution is unavailable in this prototype." : "Rejection saved locally. No action was executed."
+            });
+            persist();
+            showToast(approved ? "Approval recorded. No action was executed." : "Rejection recorded.");
+          };
+          approve.addEventListener("click", () => decision(true));
+          reject.addEventListener("click", () => decision(false));
+          responseActions.append(approve, reject);
+          response.append(responseHeading, riskTag, responseText, responseNote, responseActions);
+          panel.append(response);
+
           const previous = details.querySelector(".investigation-panel");
           if (previous) previous.remove();
           details.append(panel);
