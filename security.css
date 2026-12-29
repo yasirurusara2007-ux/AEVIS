@@ -175,3 +175,20 @@ body[data-mode="dark"] .theme-control select{
   color:#edf5ff;
   border-color:#1d4779;
 }
+
+
+/* Compact accent control and clearer activity records */
+.accent-toggle{border:1px solid var(--accent-border);background:var(--panel);color:var(--accent);border-radius:999px;padding:8px 11px;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer}
+.accent-toggle:focus-visible,.accent-select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.accent-select{max-width:116px;background:var(--panel);color:var(--text);border:1px solid var(--accent-border);border-radius:9px;padding:8px 7px;font:inherit;font-size:11px}
+.accent-select[hidden]{display:none}
+.activity-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}
+.activity-category,.activity-status{display:inline-block;border-radius:5px;padding:3px 6px;font-size:9px;font-weight:750;letter-spacing:.3px}
+.activity-category{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}
+.activity-status{background:#12352c;color:#80e5bd;border:1px solid #285e4d}
+.activity-status.disabled{background:#38212a;color:#ffabb8;border-color:#70404b}
+.activity-time{font-size:10px;color:var(--muted)}
+body[data-mode="light"] .accent-toggle,body[data-mode="light"] .accent-select{background:#fff;color:var(--accent)}
+body[data-mode="light"] .activity-status{background:#e8f7ef;color:#216c4a;border-color:#c4e6d2}
+body[data-mode="light"] .activity-status.disabled{background:#fff0f2;color:#a13c50;border-color:#f0cbd2}
+@media(max-width:430px){.topbar-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}.accent-toggle{padding:7px 8px;font-size:10px}.accent-select{max-width:104px;padding:7px 4px;font-size:10px}}
