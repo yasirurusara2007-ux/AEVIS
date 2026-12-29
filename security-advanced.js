@@ -148,7 +148,6 @@
       ["Real encryption / authentication",false,"Not implemented in this web prototype; requires native Android and backend security."],
       ["Background scheduled testing",false,"No background scheduler is connected; the selected schedule is only a preference."]
     ];
-    results.forEach(([name,pass,detail])=>results.push); // no-op to keep result mapping explicit
     data.testing.results=checks.map(([name,pass,detail])=>({name,status:pass?"PASS":"NOT IMPLEMENTED",detail}));
     data.testing.lastRun=new Date().toLocaleString();save();renderTests();
     const issues=data.testing.results.filter(x=>x.status!=="PASS").length;
