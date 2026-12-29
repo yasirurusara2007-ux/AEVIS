@@ -600,3 +600,103 @@ body[data-mode="light"] .sidebar-foot{border-color:#d8e5ed;color:#668397}
 body[data-mode="light"] .panel{background:linear-gradient(145deg,#ffffff,#f4f8fb);border-color:#d7e4ec;box-shadow:0 10px 28px #25465b12}
 body[data-mode="light"] .metric{background:linear-gradient(145deg,#f0f8fc,#e8f2f8);border-color:#d5e6ee}
 body[data-mode="light"] .topbar-context{color:#668397}
+
+
+/* Visible cinematic background layer — kept behind the dashboard content */
+body{
+  position:relative;
+  isolation:isolate;
+  background-color:#050b16;
+  background-image:
+    radial-gradient(ellipse 760px 520px at 82% 7%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 72%),
+    radial-gradient(ellipse 600px 560px at 4% 38%,#12629a42,transparent 72%),
+    radial-gradient(ellipse 820px 420px at 55% 100%,#103a5b55,transparent 75%),
+    linear-gradient(125deg,#050b16 0%,#091a2c 48%,#050d19 100%);
+  background-attachment:fixed;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.34;
+  background-image:
+    linear-gradient(#6dd9ff12 1px,transparent 1px),
+    linear-gradient(90deg,#6dd9ff12 1px,transparent 1px);
+  background-size:36px 36px;
+  mask-image:radial-gradient(ellipse at 52% 28%,black 0%,transparent 82%);
+}
+body:after{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  pointer-events:none;
+  width:42vw;
+  height:42vw;
+  min-width:240px;
+  min-height:240px;
+  right:-14vw;
+  top:18vh;
+  border:1px solid color-mix(in srgb,var(--accent) 17%,transparent);
+  border-radius:50%;
+  box-shadow:0 0 0 34px color-mix(in srgb,var(--accent) 3%,transparent),0 0 0 78px color-mix(in srgb,var(--accent) 2%,transparent),inset 0 0 90px color-mix(in srgb,var(--accent) 5%,transparent);
+  opacity:.65;
+}
+.app-shell{position:relative;z-index:1}
+.dashboard-sidebar{
+  background:linear-gradient(160deg,#10283df5 0%,#091726f7 58%,#071321f7 100%);
+  border-color:color-mix(in srgb,var(--accent) 29%,#24445d);
+  box-shadow:0 22px 65px #0008,0 0 32px color-mix(in srgb,var(--accent) 7%,transparent),inset 0 1px #ffffff12;
+}
+.panel{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#11263af5 0%,#0a1929f7 72%,#091522f7 100%);
+  border-color:#294b65;
+  box-shadow:0 18px 42px #0005,inset 0 1px #ffffff0b;
+}
+.panel:before{
+  content:"";
+  position:absolute;
+  left:18px;
+  right:18px;
+  top:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 55%,transparent),transparent);
+  opacity:.65;
+  pointer-events:none;
+}
+.hero{position:relative}
+.hero:after{
+  content:"";
+  position:absolute;
+  left:-5%;
+  bottom:4px;
+  width:48%;
+  height:1px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  box-shadow:0 0 18px color-mix(in srgb,var(--accent) 48%,transparent);
+  opacity:.7;
+}
+.shield-orb{
+  position:relative;
+  box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 5%,transparent),0 0 48px color-mix(in srgb,var(--accent) 27%,transparent),inset 0 0 28px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+.dashboard-nav a.active{box-shadow:inset 2px 0 var(--accent),0 0 20px color-mix(in srgb,var(--accent) 7%,transparent)}
+@media(hover:hover) and (min-width:901px){
+  .dashboard-content>.panel{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .dashboard-content>.panel:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 38%,#294b65);box-shadow:0 22px 48px #0006,0 0 22px color-mix(in srgb,var(--accent) 6%,transparent)}
+}
+body[data-mode="light"]{
+  background-color:#eef5fa;
+  background-image:
+    radial-gradient(ellipse 760px 520px at 82% 7%,#8ed8ed66,transparent 72%),
+    radial-gradient(ellipse 600px 560px at 4% 38%,#b3d9f366,transparent 72%),
+    linear-gradient(125deg,#edf4f9 0%,#fbfdff 48%,#e8f1f8 100%);
+}
+body[data-mode="light"]:before{opacity:.35;background-image:linear-gradient(#377a9a12 1px,transparent 1px),linear-gradient(90deg,#377a9a12 1px,transparent 1px)}
+body[data-mode="light"]:after{border-color:#428ba322;box-shadow:0 0 0 34px #428ba30a,0 0 0 78px #428ba307,inset 0 0 90px #428ba30b}
+body[data-mode="light"] .dashboard-sidebar{background:linear-gradient(160deg,#fffffffa,#edf5f9fa);border-color:#c9dce8;box-shadow:0 18px 42px #31556b20}
+body[data-mode="light"] .panel{background:linear-gradient(145deg,#fffffffa,#f1f7fbfa);border-color:#d0e0e9;box-shadow:0 14px 34px #31556b18}
+body[data-mode="light"] .panel:before{opacity:.38}
