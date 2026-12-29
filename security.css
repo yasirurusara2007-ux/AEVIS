@@ -349,3 +349,42 @@ body[data-mode="light"] .security-alert-banner.high p{color:#80502e}
 body[data-mode="light"] .response-block{background:#fff0f2;color:#9c3044;border-color:#e8bfc6}
 
 .alert-heading-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.notification-enable{border:1px solid var(--accent-border);background:var(--accent-soft);color:var(--text);border-radius:8px;padding:7px 9px;font-size:9px;font-weight:750;cursor:pointer}.notification-enable:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.response-risk.critical{color:#ff9baa;background:#35151e;border-color:#a94355}body[data-mode="light"] .response-risk.critical{background:#fff0f2;color:#9c3044;border-color:#e8bfc6}
+
+
+/* Threat Intelligence 1.0, Audit Reports 1.0, Permission Manager 1.0 */
+.threat-summary,.audit-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.threat-stat,.audit-stat{padding:11px 9px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 6%,var(--panel));min-width:0}
+.threat-stat strong,.audit-stat strong{display:block;font-size:20px;color:var(--accent)}
+.threat-stat small,.audit-stat small{display:block;font-size:9px;color:var(--muted);line-height:1.35;margin-top:4px}
+.threat-item,.timeline-item,.unresolved-item,.access-row,.approval-item{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 4%,var(--panel));margin:8px 0}
+.threat-item strong,.timeline-item strong,.unresolved-item strong{font-size:11px}
+.threat-item p,.timeline-item p,.unresolved-item p{font-size:10px;line-height:1.5;color:var(--muted);margin:5px 0}
+.threat-item small,.timeline-item small,.unresolved-item small,.approval-item small{font-size:9px;color:var(--muted)}
+.threat-tag{display:inline-block;padding:4px 6px;border-radius:5px;font-size:9px;font-weight:800;background:#382b17;color:#ffd28a;margin-right:5px}
+.threat-tag.critical{background:#3b1720;color:#ff9baa}
+.report-actions{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.report-button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:9px 11px;font-size:10px;font-weight:750;cursor:pointer}
+.report-button.active,.report-button:hover{border-color:var(--accent);color:var(--accent)}
+.report-button.export{margin-left:auto;background:var(--accent-soft);border-color:var(--accent-border)}
+.subsection-title{font-size:12px;margin:17px 0 8px;color:var(--accent)}
+.audit-stat strong{font-size:18px}
+.timeline-item{display:grid;grid-template-columns:11px minmax(0,1fr);gap:9px}
+.timeline-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:4px;box-shadow:0 0 8px var(--accent)}
+.timeline-item.critical .timeline-dot,.unresolved-item.critical{border-color:#a94355}
+.unresolved-item{border-left:3px solid #d58a42}
+.unresolved-item.critical{border-left-color:#e35d73}
+.access-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,auto);gap:9px;align-items:center}
+.access-row b{display:block;font-size:11px}
+.access-row small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.access-controls{display:grid;gap:5px}
+.access-controls select,.access-controls input{width:100%;min-width:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px;font:inherit;font-size:10px}
+.access-expiry{display:none}
+.access-row[data-mode="temporary"] .access-expiry{display:block}
+.access-status{font-size:9px;color:var(--accent);margin-top:5px}
+.access-history-empty{font-size:10px;color:var(--muted);padding:8px 0}
+.approval-item{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.approval-item b{font-size:10px}
+.manager-disclaimer{font-size:9px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+body[data-mode="light"] .threat-stat,body[data-mode="light"] .audit-stat,body[data-mode="light"] .threat-item,body[data-mode="light"] .timeline-item,body[data-mode="light"] .unresolved-item,body[data-mode="light"] .access-row,body[data-mode="light"] .approval-item{background:#f4f8fb}
+body[data-mode="light"] .access-controls select,body[data-mode="light"] .access-controls input{background:white;color:#172536;border-color:#dce5ed}
+@media(max-width:390px){.threat-summary,.audit-summary{gap:5px}.threat-stat,.audit-stat{padding:9px 6px}.threat-stat strong,.audit-stat strong{font-size:17px}.access-row{grid-template-columns:1fr}.report-button.export{margin-left:0}}
