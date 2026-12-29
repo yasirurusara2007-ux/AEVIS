@@ -271,3 +271,25 @@ body[data-mode="light"] .activity-severity.critical{background:#fff0f2;color:#a1
 .activity-inline-details .investigation-panel p{font-size:11px;line-height:1.55;color:var(--muted)}
 .activity-inline-details .investigation-panel>b{font-size:11px;color:var(--accent)}
 .activity-inline-details .investigation-panel p:nth-of-type(3){color:var(--text)}
+
+
+/* Activity Response 1.0 — proposal review and decision audit */
+.response-proposal{margin-top:15px;padding:13px;border:1px solid var(--accent-border);border-radius:11px;background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.response-proposal h4{display:inline-block;margin:0 9px 9px 0;font-size:13px}
+.response-risk{display:inline-block;font-size:9px;font-weight:850;letter-spacing:.6px;padding:5px 7px;border-radius:6px;border:1px solid var(--line)}
+.response-risk.low{color:#8fe0bd;background:#123328;border-color:#28694f}
+.response-risk.medium{color:#ffd28a;background:#382b17;border-color:#80602b}
+.response-risk.high{color:#ff9baa;background:#3b1720;border-color:#8d3548}
+.response-proposal>p{font-size:11px;line-height:1.55;color:var(--text);margin:7px 0}
+.response-proposal .response-note{font-size:9px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:10px}
+.response-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.response-actions button{min-height:40px;padding:9px 12px;border-radius:8px;font-size:10px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.response-approve{border:1px solid #287d60;background:#123b30;color:#a5f0d0}
+.response-reject{border:1px solid #82404d;background:#351923;color:#ffb4bf}
+.response-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body[data-mode="light"] .response-proposal{background:#f4f8fb}
+body[data-mode="light"] .response-risk.low{background:#e8f7ef;color:#216c4a;border-color:#c4e6d2}
+body[data-mode="light"] .response-risk.medium{background:#fff5df;color:#805a19;border-color:#ead2a4}
+body[data-mode="light"] .response-risk.high{background:#fff0f2;color:#a13c50;border-color:#f0cbd2}
+body[data-mode="light"] .response-approve{background:#e8f7ef;color:#216c4a;border-color:#c4e6d2}
+body[data-mode="light"] .response-reject{background:#fff0f2;color:#a13c50;border-color:#f0cbd2}
