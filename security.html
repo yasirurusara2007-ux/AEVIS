@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06101f">
   <title>AEVIS · Security Gateway</title>
-  <link rel="stylesheet" href="security.css?v=securitysuite13">
+  <link rel="stylesheet" href="security.css?v=securitysuite16">
 </head>
 <body>
   <main class="app-shell">
@@ -126,6 +126,32 @@
       <p class="manager-disclaimer">These are local preferences only. They do not grant or revoke real device, app, API or backend permissions.</p>
     </section>
 
+
+    <section class="panel approval-center-panel">
+      <div class="section-heading"><div><p class="eyebrow">SECURITY APPROVAL CENTER 1.0</p><h2>Approval center</h2></div><span class="section-index">08</span></div>
+      <p class="section-description">Review locally recorded requests that the rules engine recommends for approval. Decisions are audited but never execute the underlying action.</p>
+      <div id="approvalQueue" class="approval-queue"></div>
+    </section>
+
+    <section class="panel incident-management-panel">
+      <div class="section-heading"><div><p class="eyebrow">INCIDENT MANAGEMENT 1.0</p><h2>Incident cases</h2></div><span class="section-index">09</span></div>
+      <p class="section-description">High and critical events can be tracked as local cases. Add notes and update investigation status.</p>
+      <div id="incidentCases" class="incident-cases"></div>
+    </section>
+
+    <section class="panel policy-manager-panel">
+      <div class="section-heading"><div><p class="eyebrow">SECURITY POLICY MANAGER 1.0</p><h2>Security profile</h2></div><span class="section-index">10</span></div>
+      <p class="section-description">Choose how cautious the prototype's local rules engine should be when recommending action.</p>
+      <label class="policy-profile-label" for="securityProfile">Active protection profile</label>
+      <select id="securityProfile" class="security-profile-select">
+        <option value="normal">Normal protection</option>
+        <option value="strict">Strict protection</option>
+        <option value="maximum">Maximum protection</option>
+      </select>
+      <div id="policyDescription" class="policy-description"></div>
+      <p class="manager-disclaimer">A profile changes local recommendations only. It does not enforce controls on real agents, tools, apps or network requests.</p>
+    </section>
+
     <section class="emergency-card">
       <div><p class="eyebrow">LAST RESORT PROTECTION</p><h2>Emergency stop</h2><p>Pause the prototype's permission and provider controls. This does not revoke real external sessions or stop other apps.</p></div>
       <button id="emergencyButton" class="danger-button">ACTIVATE STOP</button>
@@ -134,6 +160,6 @@
     <footer>AEVIS SECURITY GATEWAY · MILESTONE 1 · LOCAL PROTOTYPE</footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="security.js?v=securitysuite13"></script>
+  <script src="security.js?v=securitysuite16"></script>
 </body>
 </html>
