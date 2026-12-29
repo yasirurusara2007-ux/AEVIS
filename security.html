@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06101f">
   <title>AEVIS · Security Gateway</title>
-  <link rel="stylesheet" href="security.css?v=securityresponse10">
+  <link rel="stylesheet" href="security.css?v=securitysuite13">
 </head>
 <body>
   <main class="app-shell">
@@ -94,6 +94,38 @@
       <p class="empty-state" id="noMatchingLogs" hidden>No matching events found.</p>
     </section>
 
+
+    <section class="panel threat-intel-panel">
+      <div class="section-heading"><div><p class="eyebrow">THREAT INTELLIGENCE 1.0</p><h2>Threat intelligence</h2></div><span class="section-index">05</span></div>
+      <p class="section-description">Local pattern correlation across recorded events. Related events are grouped for review; this is not live threat intelligence.</p>
+      <div id="threatIntelSummary" class="threat-summary"></div>
+      <div id="threatIntelList" class="threat-list"><p class="empty-state">No correlated patterns yet.</p></div>
+    </section>
+
+    <section class="panel audit-reports-panel">
+      <div class="section-heading"><div><p class="eyebrow">SECURITY AUDIT & REPORTS 1.0</p><h2>Audit reports</h2></div><span class="section-index">06</span></div>
+      <p class="section-description">Review local incident timelines, recent activity summaries and unresolved elevated-risk events.</p>
+      <div class="report-actions">
+        <button type="button" class="report-button active" data-report-range="day">Daily summary</button>
+        <button type="button" class="report-button" data-report-range="week">Weekly summary</button>
+        <button type="button" class="report-button export" id="exportAudit">Export CSV</button>
+      </div>
+      <div id="auditReportSummary" class="audit-summary"></div>
+      <h3 class="subsection-title">Incident timeline</h3>
+      <div id="incidentTimeline" class="incident-timeline"></div>
+      <h3 class="subsection-title">Unresolved elevated risks</h3>
+      <div id="unresolvedRisks" class="unresolved-risks"></div>
+    </section>
+
+    <section class="panel access-manager-panel">
+      <div class="section-heading"><div><p class="eyebrow">PERMISSION & ACCESS MANAGER 1.0</p><h2>Agent & tool access</h2></div><span class="section-index">07</span></div>
+      <p class="section-description">Set prototype access preferences for each AEVIS agent and tool. Temporary access expires locally when this dashboard next checks it.</p>
+      <div id="accessManagerList" class="access-manager-list"></div>
+      <h3 class="subsection-title">Approval history</h3>
+      <div id="accessApprovalHistory" class="approval-history"></div>
+      <p class="manager-disclaimer">These are local preferences only. They do not grant or revoke real device, app, API or backend permissions.</p>
+    </section>
+
     <section class="emergency-card">
       <div><p class="eyebrow">LAST RESORT PROTECTION</p><h2>Emergency stop</h2><p>Pause the prototype's permission and provider controls. This does not revoke real external sessions or stop other apps.</p></div>
       <button id="emergencyButton" class="danger-button">ACTIVATE STOP</button>
@@ -102,6 +134,6 @@
     <footer>AEVIS SECURITY GATEWAY · MILESTONE 1 · LOCAL PROTOTYPE</footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="security.js?v=securityresponse10"></script>
+  <script src="security.js?v=securitysuite13"></script>
 </body>
 </html>
