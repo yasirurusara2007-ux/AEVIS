@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06101f">
   <title>AEVIS · Security Gateway</title>
-  <link rel="stylesheet" href="security.css?v=themefix2">
+  <link rel="stylesheet" href="security.css?v=log20">
 </head>
 <body>
   <main class="app-shell">
@@ -67,8 +67,15 @@
     <section class="panel">
       <div class="section-heading"><div><p class="eyebrow">SECURITY RECORD</p><h2>Activity history</h2></div><span class="section-index">03</span></div>
       <div class="log-toolbar"><p class="section-description">Recent changes made in this browser.</p><button class="text-button" id="clearLogs">Clear history</button></div>
+      <div class="log-controls">
+        <input id="logSearch" class="log-search" type="search" placeholder="Search activity..." aria-label="Search activity history">
+        <select id="logFilter" class="log-filter" aria-label="Filter activity category">
+          <option value="All">All events</option><option value="Access">Access</option><option value="Provider">Provider</option><option value="Emergency">Emergency</option><option value="Settings">Settings</option>
+        </select>
+      </div>
       <ul class="activity-list" id="activityList" aria-live="polite"></ul>
       <p class="empty-state" id="emptyLogs">No activity recorded yet.</p>
+      <p class="empty-state" id="noMatchingLogs" hidden>No matching events found.</p>
     </section>
 
     <section class="emergency-card">
@@ -78,7 +85,13 @@
 
     <footer>AEVIS SECURITY GATEWAY · MILESTONE 1 · LOCAL PROTOTYPE</footer>
   </main>
+  <dialog class="event-dialog" id="eventDialog" aria-labelledby="eventDialogTitle">
+    <div class="event-dialog-card">
+      <div class="event-dialog-heading"><h2 id="eventDialogTitle">Event details</h2><button class="dialog-close" id="closeEventDialog" type="button" aria-label="Close event details">×</button></div>
+      <p id="eventDialogDescription"></p><div class="event-dialog-meta" id="eventDialogMeta"></div>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="security.js?v=themefix2"></script>
+  <script src="security.js?v=log20"></script>
 </body>
 </html>
