@@ -99,13 +99,15 @@
     const lower = detail.toLowerCase();
     const status = lower.includes("disabled") || lower.includes("reset") || lower.includes("cleared") ? "Disabled" :
       lower.includes("enabled") || lower.includes("allowed") || lower.includes("activated") || lower.includes("resumed") ? "Enabled" : "Recorded";
-    appendActivity({ title, detail, category, status, source: "Security Gateway", severity: "info", result: status });
+    const entry = appendActivity({ title, detail, category, status, source: "Security Gateway", severity: "info", result: status });
+    announceSecurityAssessment(entry);
   }
 
   function receiveExternalActivity(event) {
     if (!event || typeof event !== "object" || state.stopped) return false;
-    appendActivity(event);
+    const entry = appendActivity(event);
     persist();
+    announceSecurityAssessment(entry);
     return true;
   }
 
@@ -121,6 +123,23 @@
   });
 
   window.addEventListener("aevis:activity", event => receiveExternalActivity(event.detail));
+
+  function announceSecurityAssessment(entry) {
+    const assessment = entry.assessment || assessSecurityEvent(entry);
+    if (!assessment || !["High", "Critical"].includes(assessment.risk)) return;
+    const banner = $("#securityAlertBanner");
+    if (banner) {
+      banner.hidden = false;
+      banner.className = "security-alert-banner " + assessment.risk.toLowerCase();
+      $("#securityAlertTitle").textContent = assessment.risk.toUpperCase() + " SECURITY ALERT";
+      $("#securityAlertText").textContent = entry.title + " · " + assessment.reason;
+      $("#securityAlertLevel").textContent = assessment.risk.toUpperCase();
+    }
+    if ("Notification" in window && Notification.permission === "granted") {
+      try { new Notification("AEVIS " + assessment.risk + " security alert", { body: entry.title + ": " + assessment.reason, tag: "aevis-security-" + entry.id }); } catch (_) {}
+    }
+    showToast(assessment.risk.toUpperCase() + " risk detected — review Alert Center.");
+  }
 
   function showToast(message) {
     const toast = $("#toast");
@@ -188,6 +207,23 @@
       actionEl.textContent = "Recommendation: —";
     }
 
+    const elevated = state.logs.filter(entry => {
+      const risk = (entry.assessment || assessSecurityEvent(entry)).risk;
+      return risk === "High" || risk === "Critical";
+    }).slice(0, 8);
+    $("#alertCount").textContent = elevated.length + (elevated.length === 1 ? " alert" : " alerts");
+    const alertFeed = $("#alertFeed");
+    alertFeed.replaceChildren();
+    if (!elevated.length) {
+      const empty = document.createElement("li"); empty.className = "alert-empty"; empty.textContent = "No elevated-risk alerts."; alertFeed.append(empty);
+    } else elevated.forEach(entry => {
+      const assessment = entry.assessment || assessSecurityEvent(entry);
+      const row = document.createElement("li"); row.className = "alert-feed-item " + assessment.risk.toLowerCase();
+      const heading = document.createElement("strong"); heading.textContent = assessment.risk.toUpperCase() + " · " + entry.title;
+      const why = document.createElement("p"); why.textContent = assessment.reason;
+      const meta = document.createElement("small"); meta.textContent = entry.time + " · " + assessment.action;
+      row.append(heading, why, meta); alertFeed.append(row);
+    });
     const list = $("#activityList");
     list.replaceChildren();
     const filter = $("#logFilter").value;
@@ -288,11 +324,15 @@
           const confidence = document.createElement("p");
           confidence.className = "investigation-disclaimer";
           confidence.textContent = report.confidence + " · " + (entry.source || "Unknown source") + ". Pattern-based assessment only; not a live scan.";
-          panel.append(eyebrow, heading, cause, nextTitle, next, confidence);
+          const evidenceTitle = document.createElement("b"); evidenceTitle.className = "investigation-evidence-title"; evidenceTitle.textContent = "Evidence reviewed";
+          const evidence = document.createElement("ul"); evidence.className = "investigation-evidence";
+          [["Event", entry.title], ["Details", entry.detail], ["Source", entry.source || "Unknown source"], ["Category", entry.category || "Security"], ["Rule result", (entry.assessment || assessSecurityEvent(entry)).risk + " · " + (entry.assessment || assessSecurityEvent(entry)).rule]].forEach(pair => { const li = document.createElement("li"); li.textContent = pair[0] + ": " + pair[1]; evidence.append(li); });
+          panel.append(eyebrow, heading, cause, evidenceTitle, evidence, nextTitle, next, confidence);
 
           // Activity Response 1.0: record a decision about the suggested response.
           // Approval is an audit decision only; this prototype has no execution engine.
-          const risk = entry.severity === "critical" ? "HIGH" : entry.severity === "warning" ? "MEDIUM" : "LOW";
+          const assessedRisk = (entry.assessment || assessSecurityEvent(entry)).risk;
+          const risk = assessedRisk.toUpperCase();
           const response = document.createElement("div");
           response.className = "response-proposal";
           const responseHeading = document.createElement("h4");
@@ -315,23 +355,30 @@
           reject.type = "button";
           reject.className = "response-reject";
           reject.textContent = "Reject proposal";
-          const decision = (approved) => {
-            const title = approved ? "Response proposal approved" : "Response proposal rejected";
+          const block = document.createElement("button");
+          block.type = "button";
+          block.className = "response-block";
+          block.textContent = "Recommend blocking";
+          block.hidden = !["HIGH", "CRITICAL"].includes(risk);
+          const decision = (choice) => {
+            const title = choice === "approve" ? "Response proposal approved" : choice === "block" ? "Block recommendation recorded" : "Response proposal rejected";
+            const approved = choice === "approve";
             appendActivity({
               title,
-              detail: (approved ? "User approved: " : "User rejected: ") + report.next,
+              detail: (choice === "approve" ? "User approved: " : choice === "block" ? "User selected recommend blocking: " : "User rejected: ") + report.next,
               category: "Security",
-              status: approved ? "Approved — not executed" : "Rejected",
+              status: approved ? "Approved — not executed" : choice === "block" ? "Block recommended — not enforced" : "Rejected",
               source: "Activity Response 1.0",
               severity: risk.toLowerCase() === "high" ? "critical" : risk.toLowerCase() === "medium" ? "warning" : "info",
-              result: approved ? "Decision saved locally. Execution is unavailable in this prototype." : "Rejection saved locally. No action was executed."
+              result: approved ? "Decision saved locally. Execution is unavailable in this prototype." : choice === "block" ? "A block recommendation was saved locally. This prototype cannot enforce a block." : "Rejection saved locally. No action was executed."
             });
             persist();
-            showToast(approved ? "Approval recorded. No action was executed." : "Rejection recorded.");
+            showToast(approved ? "Approval recorded. No action was executed." : choice === "block" ? "Block recommendation recorded; nothing was blocked." : "Rejection recorded.");
           };
-          approve.addEventListener("click", () => decision(true));
-          reject.addEventListener("click", () => decision(false));
-          responseActions.append(approve, reject);
+          approve.addEventListener("click", () => decision("approve"));
+          reject.addEventListener("click", () => decision("reject"));
+          block.addEventListener("click", () => decision("block"));
+          responseActions.append(approve, reject, block);
           response.append(responseHeading, riskTag, responseText, responseNote, responseActions);
           panel.append(response);
 
