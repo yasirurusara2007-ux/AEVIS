@@ -293,3 +293,21 @@ body[data-mode="light"] .response-risk.medium{background:#fff5df;color:#805a19;b
 body[data-mode="light"] .response-risk.high{background:#fff0f2;color:#a13c50;border-color:#f0cbd2}
 body[data-mode="light"] .response-approve{background:#e8f7ef;color:#216c4a;border-color:#c4e6d2}
 body[data-mode="light"] .response-reject{background:#fff0f2;color:#a13c50;border-color:#f0cbd2}
+
+/* Security Rules Engine 1.0 */
+.rules-assessment{margin-top:13px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#091b29}
+.rules-risk{display:inline-flex;border-radius:99px;padding:6px 9px;font-size:9px;font-weight:850;letter-spacing:1px;border:1px solid}
+.rules-risk.low{color:#75eac1;background:#0d2c26;border-color:#286c59}
+.rules-risk.medium{color:#ffd28a;background:#302512;border-color:#80602b}
+.rules-risk.high{color:#ffad79;background:#351f16;border-color:#98512d}
+.rules-risk.critical{color:#ff9baa;background:#35151e;border-color:#a94355}
+.rules-assessment h3{font-size:15px;margin:12px 0 6px}
+.rules-assessment>p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+.rules-meta{display:grid;gap:6px;margin-top:12px}
+.rules-meta span{font-size:10px;color:var(--accent);line-height:1.4}
+.rules-disclaimer{font-size:10px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+body[data-mode="light"] .rules-assessment{background:#f1f6fa;border-color:#dce7ee}
+body[data-mode="light"] .rules-risk.low{background:#e6f7f0;color:#176b50;border-color:#b8e5d3}
+body[data-mode="light"] .rules-risk.medium{background:#fff5df;color:#805a19;border-color:#ead2a4}
+body[data-mode="light"] .rules-risk.high{background:#fff0e8;color:#93451e;border-color:#efc2a8}
+body[data-mode="light"] .rules-risk.critical{background:#fff0f2;color:#9c3044;border-color:#e8bfc6}
