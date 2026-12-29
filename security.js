@@ -166,7 +166,7 @@
     $("#emergencyButton").classList.toggle("active", state.stopped);
     document.body.classList.toggle("gateway-stopped", state.stopped);
 
-    const latestAssessment = state.logs[0] && state.logs[0].assessment;
+    const latestAssessment = state.logs[0] && (state.logs[0].assessment || assessSecurityEvent(state.logs[0]));
     const riskEl = $("#rulesRisk");
     const titleEl = $("#rulesTitle");
     const reasonEl = $("#rulesReason");
@@ -262,6 +262,10 @@
         const result = document.createElement("p");
         result.className = "activity-inline-result";
         result.textContent = "Result: " + (entry.result || "No result details supplied.");
+        const ruleAssessment = entry.assessment || assessSecurityEvent(entry);
+        const ruleHistory = document.createElement("p");
+        ruleHistory.className = "activity-rule-history";
+        ruleHistory.textContent = "Rules Engine: " + ruleAssessment.risk.toUpperCase() + " · " + ruleAssessment.rule + " · " + ruleAssessment.action + " — " + ruleAssessment.reason;
         const investigate = document.createElement("button");
         investigate.type = "button";
         investigate.className = "investigate-button";
@@ -337,7 +341,7 @@
           investigate.textContent = "Investigation complete";
           investigate.disabled = true;
         });
-        details.append(detailText, detailMeta, result, investigate);
+        details.append(detailText, detailMeta, result, ruleHistory, investigate);
         item.append(details);
       }
       list.append(item);
