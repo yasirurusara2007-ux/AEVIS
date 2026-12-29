@@ -20,6 +20,7 @@
   const $ = selector => document.querySelector(selector);
   const permissionInputs = [...document.querySelectorAll("[data-permission]")];
   const providerInputs = [...document.querySelectorAll("[data-provider]")];
+  let selectedEvent = null;
 
   function loadState() {
     try {
@@ -108,10 +109,24 @@
 
     const list = $("#activityList");
     list.replaceChildren();
+    const filter = $("#logFilter").value;
+    const query = $("#logSearch").value.trim().toLowerCase();
+    const matchingLogs = state.logs.filter(entry => {
+      const category = entry.category || "Security";
+      const matchesFilter = filter === "All" || category === filter;
+      const searchable = [entry.title, entry.detail, category, entry.status, entry.time].join(" ").toLowerCase();
+      return matchesFilter && searchable.includes(query);
+    });
     $("#emptyLogs").hidden = state.logs.length > 0;
-    state.logs.forEach(entry => {
+    $("#noMatchingLogs").hidden = state.logs.length === 0 || matchingLogs.length > 0;
+    matchingLogs.forEach(entry => {
       const item = document.createElement("li");
       item.className = "activity-item";
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "activity-open";
+      open.setAttribute("aria-label", "View details for " + entry.title);
+      open.addEventListener("click", () => showEventDetails(entry));
       const icon = document.createElement("span");
       icon.className = "activity-icon";
       icon.textContent = "◆";
@@ -134,10 +149,34 @@
       time.textContent = entry.time;
       meta.append(category, statusLabel, time);
       copy.append(title, detail, meta);
-      item.append(icon, copy);
+      open.append(icon, copy);
+      item.append(open);
       list.append(item);
     });
   }
+
+  function showEventDetails(entry) {
+    selectedEvent = entry;
+    $("#eventDialogTitle").textContent = entry.title || "Activity event";
+    $("#eventDialogDescription").textContent = entry.detail || "No additional details recorded.";
+    const meta = $("#eventDialogMeta");
+    meta.replaceChildren();
+    [entry.category || "Security", entry.status || "Recorded", entry.time || "Time unavailable"].forEach(value => {
+      const tag = document.createElement("span");
+      tag.textContent = value;
+      meta.append(tag);
+    });
+    const dialog = $("#eventDialog");
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+  }
+
+  $("#logSearch").addEventListener("input", render);
+  $("#logFilter").addEventListener("change", render);
+  $("#closeEventDialog").addEventListener("click", () => $("#eventDialog").close());
+  $("#eventDialog").addEventListener("click", event => {
+    if (event.target === $("#eventDialog")) $("#eventDialog").close();
+  });
 
   $("#modeToggle").addEventListener("click", () => {
     state.mode = resolvedMode() === "dark" ? "light" : "dark";
