@@ -264,7 +264,10 @@
           nav.classList.toggle("is-open", !expanded);
         });
         nav.addEventListener("click", event => {
-          if (event.target.closest("a")) {
+          const link = event.target.closest("a");
+          if (link) {
+            nav.querySelectorAll("a").forEach(item => item.classList.remove("active"));
+            link.classList.add("active");
             nav.classList.remove("is-open");
             toggle.setAttribute("aria-expanded", "false");
           }
