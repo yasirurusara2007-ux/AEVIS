@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06101f">
   <title>AEVIS · Security Gateway</title>
-  <link rel="stylesheet" href="security.css?v=securitysuite19">
+  <link rel="stylesheet" href="security.css?v=securitysuite20">
 </head>
 <body>
   <main class="app-shell">
@@ -50,7 +50,20 @@
 
     <section class="security-alert-banner" id="securityAlertBanner" aria-live="assertive" hidden><div><strong id="securityAlertTitle">SECURITY ALERT</strong><p id="securityAlertText"></p></div><span id="securityAlertLevel">CRITICAL</span></section>
 
-    <section class="status-card panel" id="overview">
+
+    <section class="mobile-sector-hub" id="mobileSectorHub" aria-label="Security workspace sectors">
+      <div class="sector-hub-heading"><p class="eyebrow">YOUR SECURITY WORKSPACE</p><h2>Choose a sector</h2><p>Open one area at a time. Your settings and records stay saved.</p></div>
+      <div class="sector-grid">
+        <button class="sector-card sector-access" type="button" data-open-sector="access"><span class="sector-symbol">⌑</span><span class="sector-card-copy"><b>Access & Identity</b><small>Permissions, providers and trusted devices</small></span><span class="sector-arrow">↗</span></button>
+        <button class="sector-card sector-monitor" type="button" data-open-sector="monitor"><span class="sector-symbol">◉</span><span class="sector-card-copy"><b>Monitoring & Intelligence</b><small>Alerts, activity, risks and reports</small></span><span class="sector-arrow">↗</span></button>
+        <button class="sector-card sector-response" type="button" data-open-sector="response"><span class="sector-symbol">⬡</span><span class="sector-card-copy"><b>Response & Incidents</b><small>Approvals, incident cases and emergency stop</small></span><span class="sector-arrow">↗</span></button>
+        <button class="sector-card sector-data" type="button" data-open-sector="data"><span class="sector-symbol">▤</span><span class="sector-card-copy"><b>Data & Recovery</b><small>Encryption preferences, privacy and backups</small></span><span class="sector-arrow">↗</span></button>
+        <button class="sector-card sector-governance" type="button" data-open-sector="governance"><span class="sector-symbol">✧</span><span class="sector-card-copy"><b>Security Controls & Health</b><small>Protection profile and system health checks</small></span><span class="sector-arrow">↗</span></button>
+      </div>
+    </section>
+    <div class="mobile-sector-toolbar" id="mobileSectorToolbar" hidden><button type="button" id="sectorBackButton">← All sectors</button><span id="mobileSectorTitle">Workspace</span></div>
+
+    <section class="status-card panel" id="overview" data-sector="access">
       <div class="section-heading">
         <div><p class="eyebrow">PROTECTION STATUS</p><h2>Gateway overview</h2></div>
         <span class="status-pill" id="gatewayStatus"><i></i> ACTIVE</span>
@@ -63,7 +76,7 @@
       <p class="status-footnote">Status reflects this prototype's controls, not a verified security assessment.</p>
     </section>
 
-    <section class="panel" id="permissions">
+    <section class="panel" id="permissions" data-sector="access">
       <div class="section-heading"><div><p class="eyebrow">ACCESS CONTROL</p><h2>App permissions</h2></div><span class="section-index">01</span></div>
       <p class="section-description">Prototype switches for future, individually granted permissions.</p>
       <div class="permission-list" id="permissionList">
@@ -75,7 +88,7 @@
       </div>
     </section>
 
-    <section class="panel" id="providers">
+    <section class="panel" id="providers" data-sector="access">
       <div class="section-heading"><div><p class="eyebrow">EXTERNAL AI</p><h2>Provider data sharing</h2></div><span class="section-index">02</span></div>
       <div class="policy-banner"><span>◉</span><p><b>Controlled sharing</b><small>Ordinary task-relevant data may be shared when needed. Sensitive information requires your approval.</small></p></div>
       <p class="section-description">Choose which providers the future AEVIS backend may use. These switches are preferences only; no provider is connected by this prototype.</p>
@@ -86,9 +99,9 @@
       </div>
     </section>
 
-    <section class="panel alert-center-panel" id="alerts"><div class="section-heading"><div><p class="eyebrow">SECURITY ALERT SYSTEM 1.0</p><h2>Alert center</h2></div><div class="alert-heading-actions"><span class="alert-count" id="alertCount">0 alerts</span><button class="notification-enable" id="enableNotifications" type="button">Enable device alerts</button></div></div><p class="section-description">High-risk and critical assessments appear here. Alerts are local to this browser prototype.</p><ul class="alert-feed" id="alertFeed"><li class="alert-empty">No elevated-risk alerts.</li></ul></section>
+    <section class="panel alert-center-panel" id="alerts" data-sector="monitor"><div class="section-heading"><div><p class="eyebrow">SECURITY ALERT SYSTEM 1.0</p><h2>Alert center</h2></div><div class="alert-heading-actions"><span class="alert-count" id="alertCount">0 alerts</span><button class="notification-enable" id="enableNotifications" type="button">Enable device alerts</button></div></div><p class="section-description">High-risk and critical assessments appear here. Alerts are local to this browser prototype.</p><ul class="alert-feed" id="alertFeed"><li class="alert-empty">No elevated-risk alerts.</li></ul></section>
 
-    <section class="panel rules-engine-panel" id="risk">
+    <section class="panel rules-engine-panel" id="risk" data-sector="monitor">
       <div class="section-heading"><div><p class="eyebrow">SECURITY RULES ENGINE 1.0</p><h2>Risk assessment</h2></div><span class="section-index">04</span></div>
       <p class="section-description">New recorded events are checked against local rules. Review the risk level, trigger and suggested response.</p>
       <div class="rules-assessment" id="rulesAssessment" aria-live="polite">
@@ -100,7 +113,7 @@
       <p class="rules-disclaimer">Rule-based guidance only. Recommendations are recorded for review; this prototype does not allow, warn, require approval or block real actions.</p>
     </section>
 
-    <section class="panel" id="activity">
+    <section class="panel" id="activity" data-sector="monitor">
       <div class="section-heading"><div><p class="eyebrow">UNIFIED ACTIVITY RECORD</p><h2>Activity monitor</h2></div><span class="section-index">03</span></div>
       <div class="log-toolbar"><p class="section-description">Assistant, agent, tool and security events received by this prototype.</p><button class="text-button" id="clearLogs">Clear history</button></div>
       <div class="log-controls">
@@ -115,14 +128,14 @@
     </section>
 
 
-    <section class="panel threat-intel-panel" id="threats">
+    <section class="panel threat-intel-panel" id="threats" data-sector="monitor">
       <div class="section-heading"><div><p class="eyebrow">THREAT INTELLIGENCE 1.0</p><h2>Threat intelligence</h2></div><span class="section-index">05</span></div>
       <p class="section-description">Local pattern correlation across recorded events. Related events are grouped for review; this is not live threat intelligence.</p>
       <div id="threatIntelSummary" class="threat-summary"></div>
       <div id="threatIntelList" class="threat-list"><p class="empty-state">No correlated patterns yet.</p></div>
     </section>
 
-    <section class="panel audit-reports-panel" id="reports">
+    <section class="panel audit-reports-panel" id="reports" data-sector="monitor">
       <div class="section-heading"><div><p class="eyebrow">SECURITY AUDIT & REPORTS 1.0</p><h2>Audit reports</h2></div><span class="section-index">06</span></div>
       <p class="section-description">Review local incident timelines, recent activity summaries and unresolved elevated-risk events.</p>
       <div class="report-actions">
@@ -137,7 +150,7 @@
       <div id="unresolvedRisks" class="unresolved-risks"></div>
     </section>
 
-    <section class="panel access-manager-panel" id="access">
+    <section class="panel access-manager-panel" id="access" data-sector="access">
       <div class="section-heading"><div><p class="eyebrow">PERMISSION & ACCESS MANAGER 1.0</p><h2>Agent & tool access</h2></div><span class="section-index">07</span></div>
       <p class="section-description">Set prototype access preferences for each AEVIS agent and tool. Temporary access expires locally when this dashboard next checks it.</p>
       <div id="accessManagerList" class="access-manager-list"></div>
@@ -147,19 +160,19 @@
     </section>
 
 
-    <section class="panel approval-center-panel" id="approvals">
+    <section class="panel approval-center-panel" id="approvals" data-sector="response">
       <div class="section-heading"><div><p class="eyebrow">SECURITY APPROVAL CENTER 1.0</p><h2>Approval center</h2></div><span class="section-index">08</span></div>
       <p class="section-description">Review locally recorded requests that the rules engine recommends for approval. Decisions are audited but never execute the underlying action.</p>
       <div id="approvalQueue" class="approval-queue"></div>
     </section>
 
-    <section class="panel incident-management-panel" id="incidents">
+    <section class="panel incident-management-panel" id="incidents" data-sector="response">
       <div class="section-heading"><div><p class="eyebrow">INCIDENT MANAGEMENT 1.0</p><h2>Incident cases</h2></div><span class="section-index">09</span></div>
       <p class="section-description">High and critical events can be tracked as local cases. Add notes and update investigation status.</p>
       <div id="incidentCases" class="incident-cases"></div>
     </section>
 
-    <section class="panel policy-manager-panel" id="profile">
+    <section class="panel policy-manager-panel" id="profile" data-sector="governance">
       <div class="section-heading"><div><p class="eyebrow">SECURITY POLICY MANAGER 1.0</p><h2>Security profile</h2></div><span class="section-index">10</span></div>
       <p class="section-description">Choose how cautious the prototype's local rules engine should be when recommending action.</p>
       <label class="policy-profile-label" for="securityProfile">Active protection profile</label>
@@ -173,7 +186,7 @@
     </section>
 
 
-    <section class="panel advanced-security-panel" id="identityTrustPanel">
+    <section class="panel advanced-security-panel" id="identityTrustPanel" data-sector="access">
       <div class="section-heading"><div><p class="eyebrow">IDENTITY & DEVICE TRUST 1.0</p><h2>Identity & device trust</h2></div><span class="section-index">11</span></div>
       <p class="section-description">Plan app locks, identity checks and trusted-device controls. Real biometrics and device authentication require native Android integration.</p>
       <div class="advanced-grid">
@@ -187,7 +200,7 @@
       <p class="manager-disclaimer">Prototype preferences only. This page does not authenticate you, read biometrics, create a PIN or secure device sessions.</p>
     </section>
 
-    <section class="panel advanced-security-panel" id="dataProtectionPanel">
+    <section class="panel advanced-security-panel" id="dataProtectionPanel" data-sector="data">
       <div class="section-heading"><div><p class="eyebrow">DATA PROTECTION & ENCRYPTION MANAGER 1.0</p><h2>Data protection</h2></div><span class="section-index">12</span></div>
       <p class="section-description">Choose future protection requirements for AEVIS data. Encryption is not active in this browser prototype.</p>
       <div class="protection-status"><span class="status-dot pending"></span><div><b>Encryption status: Not implemented</b><small>Requires Android Keystore, vetted cryptographic libraries and secure backend key handling.</small></div></div>
@@ -200,7 +213,7 @@
       <p class="manager-disclaimer">These switches record desired policy only. They do not encrypt, decrypt, rotate or store cryptographic keys.</p>
     </section>
 
-    <section class="panel advanced-security-panel" id="privacyLifecyclePanel">
+    <section class="panel advanced-security-panel" id="privacyLifecyclePanel" data-sector="data">
       <div class="section-heading"><div><p class="eyebrow">PRIVACY & DATA LIFECYCLE MANAGER 1.0</p><h2>Privacy & data lifecycle</h2></div><span class="section-index">13</span></div>
       <p class="section-description">Set retention preferences separately for memories, activity logs, files and temporary data.</p>
       <div class="retention-grid">
@@ -215,7 +228,7 @@
       <p class="manager-disclaimer">Retention choices are stored locally and are not enforced on remote data or backups. Demo recovery items contain no personal files.</p>
     </section>
 
-    <section class="panel advanced-security-panel" id="backupRecoveryPanel">
+    <section class="panel advanced-security-panel" id="backupRecoveryPanel" data-sector="data">
       <div class="section-heading"><div><p class="eyebrow">BACKUP & RECOVERY CENTER 1.0</p><h2>Backup & recovery</h2></div><span class="section-index">14</span></div>
       <p class="section-description">Manage backup plans and local recovery-point records. Encrypted automatic backups need a secure backend and are not available here.</p>
       <div class="protection-status"><span class="status-dot pending"></span><div><b>Encrypted backup: Not connected</b><small>No AEVIS memories, files, credentials or private data are uploaded or backed up by this prototype.</small></div></div>
@@ -226,7 +239,7 @@
       <p class="manager-disclaimer">A snapshot stores only this dashboard's backup preferences and timestamp. It is not an encrypted backup and cannot restore AEVIS data.</p>
     </section>
 
-    <section class="panel advanced-security-panel" id="securityHealthPanel">
+    <section class="panel advanced-security-panel" id="securityHealthPanel" data-sector="governance">
       <div class="section-heading"><div><p class="eyebrow">SECURITY TESTING & HEALTH CENTER 1.0</p><h2>Security testing & health</h2></div><span class="section-index">15</span></div>
       <p class="section-description">Run a manual prototype health check and choose a future daily or weekly schedule. Scheduled checks are preferences only; no background scheduler is connected.</p>
       <div class="advanced-inline"><span><b>Automatic check schedule</b><small>Future scheduled test preference</small></span><select id="securityTestSchedule" class="compact-select"><option value="daily">Daily</option><option value="weekly" selected>Weekly</option><option value="off">Off</option></select></div>
@@ -236,7 +249,7 @@
       <p class="manager-disclaimer">This is a limited local self-check, not a penetration test, independent audit or security certification. Serious findings require real implementation and independent review.</p>
     </section>
 
-    <section class="emergency-card" id="emergency">
+    <section class="emergency-card" id="emergency" data-sector="response">
       <div><p class="eyebrow">LAST RESORT PROTECTION</p><h2>Emergency stop</h2><p>Pause the prototype's permission and provider controls. This does not revoke real external sessions or stop other apps.</p></div>
       <button id="emergencyButton" class="danger-button">ACTIVATE STOP</button>
     </section>
@@ -249,6 +262,43 @@
     (() => {
       const toggle = document.getElementById("mobileNavToggle");
       const nav = document.getElementById("dashboardNav");
+      const hub = document.getElementById("mobileSectorHub");
+      const toolbar = document.getElementById("mobileSectorToolbar");
+      const title = document.getElementById("mobileSectorTitle");
+      const back = document.getElementById("sectorBackButton");
+      const sectorNames = {
+        access:"Access & Identity", monitor:"Monitoring & Intelligence",
+        response:"Response & Incidents", data:"Data & Recovery",
+        governance:"Security Controls & Health"
+      };
+      const mobileOnly = window.matchMedia("(max-width: 900px)");
+      let activeSector = null;
+      function showSector(sector) {
+        activeSector = sector;
+        document.querySelectorAll("[data-sector]").forEach(panel => {
+          panel.hidden = !!sector && panel.dataset.sector !== sector;
+        });
+        if (hub) hub.hidden = !!sector;
+        if (toolbar) toolbar.hidden = !sector;
+        if (title) title.textContent = sectorNames[sector] || "Workspace";
+        if (sector) window.scrollTo({top:0,behavior:"smooth"});
+      }
+      document.querySelectorAll("[data-open-sector]").forEach(button => {
+        button.addEventListener("click", () => showSector(button.dataset.openSector));
+      });
+      if (back) back.addEventListener("click", () => showSector(null));
+      function syncMobileLayout() {
+        if (mobileOnly.matches) showSector(activeSector);
+        else {
+          document.querySelectorAll("[data-sector]").forEach(panel => panel.hidden = false);
+          if (hub) hub.hidden = true;
+          if (toolbar) toolbar.hidden = true;
+          activeSector = null;
+        }
+      }
+      if (mobileOnly.addEventListener) mobileOnly.addEventListener("change", syncMobileLayout);
+      else if (mobileOnly.addListener) mobileOnly.addListener(syncMobileLayout);
+      syncMobileLayout();
       if (toggle && nav) {
         toggle.addEventListener("click", () => {
           const expanded = toggle.getAttribute("aria-expanded") === "true";
@@ -267,7 +317,7 @@
       }
     })();
   </script>
-  <script src="security.js?v=securitysuite17"></script>
-  <script src="security-advanced.js?v=securitysuite17"></script>
+  <script src="security.js?v=securitysuite20"></script>
+  <script src="security-advanced.js?v=securitysuite20"></script>
 </body>
 </html>
