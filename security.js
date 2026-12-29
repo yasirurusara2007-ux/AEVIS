@@ -51,11 +51,14 @@
   }
 
   function record(title, detail) {
-    state.logs.unshift({
-      title,
-      detail,
-      time: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
-    });
+    const category = title.includes("Permission") ? "Access" :
+      title.includes("Provider") ? "Provider" :
+      title.includes("Emergency") || title.includes("Prototype controls") ? "Emergency" :
+      title.includes("Appearance") || title.includes("Accent") ? "Settings" : "Security";
+    const lower = detail.toLowerCase();
+    const status = lower.includes("disabled") || lower.includes("reset") || lower.includes("cleared") ? "Disabled" :
+      lower.includes("enabled") || lower.includes("allowed") || lower.includes("activated") || lower.includes("resumed") ? "Enabled" : "Recorded";
+    state.logs.unshift({ title, detail, category, status, time: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) });
     state.logs = state.logs.slice(0, 60);
   }
 
@@ -71,9 +74,6 @@
     const activeMode = resolvedMode();
     document.body.dataset.accent = state.accent;
     document.body.dataset.mode = activeMode;
-    const appearanceSelect = $("#appearanceSelect");
-    if (appearanceSelect) appearanceSelect.value = state.mode;
-
     const accentSelect = $("#accentSelect");
     if (accentSelect) accentSelect.value = state.accent;
 
@@ -120,8 +120,20 @@
       const title = document.createElement("b");
       title.textContent = entry.title;
       const detail = document.createElement("small");
-      detail.textContent = entry.detail + " · " + entry.time;
-      copy.append(title, detail);
+      detail.textContent = entry.detail;
+      const meta = document.createElement("div");
+      meta.className = "activity-meta";
+      const category = document.createElement("span");
+      category.className = "activity-category";
+      category.textContent = entry.category || "Security";
+      const statusLabel = document.createElement("span");
+      statusLabel.className = "activity-status" + (entry.status === "Disabled" ? " disabled" : "");
+      statusLabel.textContent = entry.status || "Recorded";
+      const time = document.createElement("span");
+      time.className = "activity-time";
+      time.textContent = entry.time;
+      meta.append(category, statusLabel, time);
+      copy.append(title, detail, meta);
       item.append(icon, copy);
       list.append(item);
     });
@@ -134,30 +146,21 @@
     showToast(state.mode === "light" ? "Daylight mode enabled." : "Night light mode enabled.");
   });
 
-  $("#appearanceSelect").addEventListener("change", event => {
-    const selected = event.target.value;
-    if (!["system", "light", "dark"].includes(selected)) return render();
-    state.mode = selected;
-    const label = selected === "system" ? "Device appearance" : (selected === "light" ? "Daylight" : "Night light");
-    record("Appearance preference changed", label + " selected.");
-    persist();
-    showToast(label + " appearance selected.");
-  });
-
-  $("#resetAppearance").addEventListener("click", () => {
-    state.accent = "blue";
-    state.mode = "dark";
-    record("Appearance reset", "Original blue night theme restored.");
-    persist();
-    showToast("Original blue night theme restored.");
+  $("#accentToggle").addEventListener("click", () => {
+    const select = $("#accentSelect");
+    select.hidden = !select.hidden;
+    $("#accentToggle").setAttribute("aria-expanded", String(!select.hidden));
+    if (!select.hidden) select.focus();
   });
 
   $("#accentSelect").addEventListener("change", event => {
     const selected = event.target.value;
     if (!["blue", "cyan", "violet", "green"].includes(selected)) return render();
     state.accent = selected;
-    record("Dashboard appearance changed", selected.charAt(0).toUpperCase() + selected.slice(1) + " accent selected.");
+    record("Accent colour changed", selected.charAt(0).toUpperCase() + selected.slice(1) + " accent selected.");
     persist();
+    event.target.hidden = true;
+    $("#accentToggle").setAttribute("aria-expanded", "false");
     showToast("Dashboard accent updated.");
   });
 
