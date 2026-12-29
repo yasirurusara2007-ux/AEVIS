@@ -28,7 +28,7 @@
       const saved = JSON.parse(raw);
       return {
         stopped: Boolean(saved.stopped),
-        accent: ["blue", "cyan", "violet", "green"].includes(saved.accent) ? saved.accent : "blue",
+        accent: ["blue", "cyan", "violet", "green", "red"].includes(saved.accent) ? saved.accent : "blue",
         mode: saved.mode === "system" ? "system" : (saved.mode === "light" ? "light" : "dark"),
         permissions: { ...defaults.permissions, ...(saved.permissions || {}) },
         providers: { ...defaults.providers, ...(saved.providers || {}) },
@@ -155,7 +155,7 @@
 
   $("#accentSelect").addEventListener("change", event => {
     const selected = event.target.value;
-    if (!["blue", "cyan", "violet", "green"].includes(selected)) return render();
+    if (!["blue", "cyan", "violet", "green", "red"].includes(selected)) return render();
     state.accent = selected;
     record("Accent colour changed", selected.charAt(0).toUpperCase() + selected.slice(1) + " accent selected.");
     persist();
