@@ -224,3 +224,14 @@ body[data-mode="dark"]{
 body[data-mode="light"] .log-search,body[data-mode="light"] .log-filter{background:#fff;color:#172536;border-color:#dce5ed}
 body[data-mode="light"] .event-dialog{background:#fff;color:#172536}
 @media(max-width:380px){.log-controls{grid-template-columns:1fr}.log-filter{width:100%}}
+
+
+/* Activity Monitoring 1.0 — event source and severity */
+.activity-source{font-size:9px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:3px 6px}
+.activity-severity{font-size:9px;font-weight:800;letter-spacing:.35px;border-radius:5px;padding:3px 6px;background:#1c2d3e;color:#b9d8ef;border:1px solid #34516a}
+.activity-severity.warning{background:#382b17;color:#ffd28a;border-color:#80602b}
+.activity-severity.critical{background:#3b1720;color:#ff9baa;border-color:#8d3548}
+.event-dialog-result{font-size:11px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:14px 0 0}
+body[data-mode="light"] .activity-severity{background:#edf3f8;color:#49647a;border-color:#d3e0e9}
+body[data-mode="light"] .activity-severity.warning{background:#fff5df;color:#805a19;border-color:#ead2a4}
+body[data-mode="light"] .activity-severity.critical{background:#fff0f2;color:#a13c50;border-color:#f0cbd2}
