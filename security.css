@@ -388,3 +388,34 @@ body[data-mode="light"] .response-block{background:#fff0f2;color:#9c3044;border-
 body[data-mode="light"] .threat-stat,body[data-mode="light"] .audit-stat,body[data-mode="light"] .threat-item,body[data-mode="light"] .timeline-item,body[data-mode="light"] .unresolved-item,body[data-mode="light"] .access-row,body[data-mode="light"] .approval-item{background:#f4f8fb}
 body[data-mode="light"] .access-controls select,body[data-mode="light"] .access-controls input{background:white;color:#172536;border-color:#dce5ed}
 @media(max-width:390px){.threat-summary,.audit-summary{gap:5px}.threat-stat,.audit-stat{padding:9px 6px}.threat-stat strong,.audit-stat strong{font-size:17px}.access-row{grid-template-columns:1fr}.report-button.export{margin-left:0}}
+
+
+/* Security Approval Center 1.0 */
+.approval-card{padding:12px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--accent) 5%,var(--panel));margin:8px 0}
+.approval-card h3{font-size:12px;margin:0 0 6px}
+.approval-card p{font-size:10px;line-height:1.5;color:var(--muted);margin:5px 0}
+.approval-card small{font-size:9px;color:var(--muted)}
+.approval-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.approval-card-actions button,.incident-actions button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:7px;padding:8px 10px;font-size:9px;font-weight:800;cursor:pointer}
+.approval-card-actions .approve{border-color:#287d60;color:#80e5bd}
+.approval-card-actions .reject{border-color:#82404d;color:#ffabb8}
+.approval-card-actions .defer{border-color:#80602b;color:#ffd28a}
+.approval-decision{font-size:9px;font-weight:800;color:var(--accent);margin-top:8px}
+.incident-card{padding:12px;border:1px solid var(--line);border-left:3px solid #d58a42;border-radius:10px;margin:8px 0;background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+.incident-card.critical{border-left-color:#e35d73}
+.incident-card h3{font-size:12px;margin:0 0 6px}
+.incident-card p{font-size:10px;line-height:1.5;color:var(--muted);margin:5px 0}
+.incident-card small{font-size:9px;color:var(--muted)}
+.incident-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.incident-actions select,.incident-note-input{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px;font:inherit;font-size:10px;min-width:0}
+.incident-note-row{display:flex;gap:7px;margin-top:8px}
+.incident-note-input{flex:1;width:100%}
+.incident-notes{border-top:1px solid var(--line);padding-top:7px;margin-top:8px}
+.incident-notes li{font-size:9px;line-height:1.5;color:var(--muted);margin:4px 0}
+.policy-profile-label{display:block;font-size:10px;color:var(--muted);margin:12px 0 6px}
+.security-profile-select{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--accent-border);border-radius:9px;padding:11px;font:inherit;font-size:11px}
+.policy-description{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+.policy-description strong{display:block;font-size:11px;color:var(--accent);margin-bottom:5px}
+.policy-description p{font-size:10px;line-height:1.5;color:var(--muted);margin:0}
+body[data-mode="light"] .approval-card,body[data-mode="light"] .incident-card,body[data-mode="light"] .policy-description{background:#f4f8fb}
+body[data-mode="light"] .incident-actions select,body[data-mode="light"] .incident-note-input,body[data-mode="light"] .security-profile-select{background:#fff;color:#172536;border-color:#dce5ed}
