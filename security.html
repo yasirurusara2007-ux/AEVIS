@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06101f">
   <title>AEVIS · Security Gateway</title>
-  <link rel="stylesheet" href="security.css?v=activityresponse10">
+  <link rel="stylesheet" href="security.css?v=rulesengine10">
 </head>
 <body>
   <main class="app-shell">
@@ -64,6 +64,18 @@
       </div>
     </section>
 
+    <section class="panel rules-engine-panel">
+      <div class="section-heading"><div><p class="eyebrow">SECURITY RULES ENGINE 1.0</p><h2>Risk assessment</h2></div><span class="section-index">04</span></div>
+      <p class="section-description">New recorded events are checked against local rules. Review the risk level, trigger and suggested response.</p>
+      <div class="rules-assessment" id="rulesAssessment" aria-live="polite">
+        <span class="rules-risk low" id="rulesRisk">WAITING</span>
+        <h3 id="rulesTitle">No event assessed yet</h3>
+        <p id="rulesReason">When an event is recorded, its assessment will appear here.</p>
+        <div class="rules-meta"><span id="rulesTrigger">Rule: —</span><span id="rulesAction">Recommendation: —</span></div>
+      </div>
+      <p class="rules-disclaimer">Rule-based guidance only. Recommendations are recorded for review; this prototype does not allow, warn, require approval or block real actions.</p>
+    </section>
+
     <section class="panel">
       <div class="section-heading"><div><p class="eyebrow">UNIFIED ACTIVITY RECORD</p><h2>Activity monitor</h2></div><span class="section-index">03</span></div>
       <div class="log-toolbar"><p class="section-description">Assistant, agent, tool and security events received by this prototype.</p><button class="text-button" id="clearLogs">Clear history</button></div>
@@ -86,6 +98,6 @@
     <footer>AEVIS SECURITY GATEWAY · MILESTONE 1 · LOCAL PROTOTYPE</footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="security.js?v=activityresponse10"></script>
+  <script src="security.js?v=rulesengine10"></script>
 </body>
 </html>
