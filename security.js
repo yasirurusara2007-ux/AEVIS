@@ -98,7 +98,10 @@
       time: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }),
       timestamp: Date.now()
     };
-    entry.assessment = assessSecurityEvent(entry);\n    const profile = state.securityProfile || "normal";\n    if (profile === "strict" && ["Medium","High","Critical"].includes(entry.assessment.risk)) entry.assessment = { ...entry.assessment, action: "Require approval", policy: "Strict" };\n    if (profile === "maximum" && entry.assessment.risk !== "Critical") entry.assessment = { ...entry.assessment, action: entry.assessment.risk === "Low" ? "Warn" : "Require approval", policy: "Maximum" };
+    entry.assessment = assessSecurityEvent(entry);
+    const profile = state.securityProfile || "normal";
+    if (profile === "strict" && ["Medium","High","Critical"].includes(entry.assessment.risk)) entry.assessment = { ...entry.assessment, action: "Require approval", policy: "Strict" };
+    if (profile === "maximum" && entry.assessment.risk !== "Critical") entry.assessment = { ...entry.assessment, action: entry.assessment.risk === "Low" ? "Warn" : "Require approval", policy: "Maximum" };
     state.logs.unshift(entry);
     state.logs = state.logs.slice(0, 100);
     return entry;
@@ -222,7 +225,10 @@
 
     renderThreatIntelligence();
     renderAuditReports();
-    renderAccessManager();\n    renderApprovalCenter();\n    renderIncidentCases();\n    renderPolicyManager();
+    renderAccessManager();
+    renderApprovalCenter();
+    renderIncidentCases();
+    renderPolicyManager();
 
     const elevated = state.logs.filter(entry => {
       const risk = (entry.assessment || assessSecurityEvent(entry)).risk;
@@ -684,7 +690,13 @@
   });
 
   document.querySelectorAll("[data-report-range]").forEach(button => button.addEventListener("click", () => { state.reportRange=button.dataset.reportRange==="week"?"week":"day"; persist(); }));
-  $("#exportAudit").addEventListener("click", exportAuditCsv);\n  $("#securityProfile").addEventListener("change", event => {\n    if(state.stopped){render();return showToast("Resume the prototype before changing security profile.");}\n    state.securityProfile=["normal","strict","maximum"].includes(event.target.value)?event.target.value:"normal";\n    appendActivity({title:"Security profile changed",detail:"Active profile set to "+state.securityProfile+".",category:"Security",status:"Updated",source:"Policy Manager 1.0",severity:"info",result:"Local recommendation profile changed; no real enforcement was applied."});\n    persist();showToast("Security profile updated.");\n  });
+  $("#exportAudit").addEventListener("click", exportAuditCsv);
+  $("#securityProfile").addEventListener("change", event => {
+    if(state.stopped){render();return showToast("Resume the prototype before changing security profile.");}
+    state.securityProfile=["normal","strict","maximum"].includes(event.target.value)?event.target.value:"normal";
+    appendActivity({title:"Security profile changed",detail:"Active profile set to "+state.securityProfile+".",category:"Security",status:"Updated",source:"Policy Manager 1.0",severity:"info",result:"Local recommendation profile changed; no real enforcement was applied."});
+    persist();showToast("Security profile updated.");
+  });
 
   $("#logSearch").addEventListener("input", render);
   $("#logFilter").addEventListener("change", render);
