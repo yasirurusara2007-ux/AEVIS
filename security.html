@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06101f">
   <title>AEVIS · Security Gateway</title>
-  <link rel="stylesheet" href="security.css?v=rulesengine10">
+  <link rel="stylesheet" href="security.css?v=securityresponse10">
 </head>
 <body>
   <main class="app-shell">
@@ -27,6 +27,8 @@
       <strong>Prototype mode</strong>
       <p>This dashboard currently demonstrates local settings and controls only. It does not yet encrypt data, authenticate your identity, control Android permissions, or block real AI/network activity.</p>
     </section>
+
+    <section class="security-alert-banner" id="securityAlertBanner" aria-live="assertive" hidden><div><strong id="securityAlertTitle">SECURITY ALERT</strong><p id="securityAlertText"></p></div><span id="securityAlertLevel">CRITICAL</span></section>
 
     <section class="status-card panel">
       <div class="section-heading">
@@ -64,6 +66,8 @@
       </div>
     </section>
 
+    <section class="panel alert-center-panel"><div class="section-heading"><div><p class="eyebrow">SECURITY ALERT SYSTEM 1.0</p><h2>Alert center</h2></div><span class="alert-count" id="alertCount">0 alerts</span></div><p class="section-description">High-risk and critical assessments appear here. Alerts are local to this browser prototype.</p><ul class="alert-feed" id="alertFeed"><li class="alert-empty">No elevated-risk alerts.</li></ul></section>
+
     <section class="panel rules-engine-panel">
       <div class="section-heading"><div><p class="eyebrow">SECURITY RULES ENGINE 1.0</p><h2>Risk assessment</h2></div><span class="section-index">04</span></div>
       <p class="section-description">New recorded events are checked against local rules. Review the risk level, trigger and suggested response.</p>
@@ -98,6 +102,6 @@
     <footer>AEVIS SECURITY GATEWAY · MILESTONE 1 · LOCAL PROTOTYPE</footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="security.js?v=rulesengine10"></script>
+  <script src="security.js?v=securityresponse10"></script>
 </body>
 </html>
