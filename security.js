@@ -20,7 +20,7 @@
   const $ = selector => document.querySelector(selector);
   const permissionInputs = [...document.querySelectorAll("[data-permission]")];
   const providerInputs = [...document.querySelectorAll("[data-provider]")];
-  let selectedEvent = null;
+  const ACTIVITY_CATEGORIES = ["Assistant", "Agent", "Tool", "Error", "Security", "Access", "Provider", "Emergency", "Settings"];
 
   function loadState() {
     try {
@@ -51,6 +51,26 @@
     render();
   }
 
+  function appendActivity(event) {
+    const safeText = (value, fallback, max) => String(value == null ? fallback : value).trim().slice(0, max);
+    const category = ACTIVITY_CATEGORIES.includes(event.category) ? event.category : "Security";
+    const severity = ["info", "warning", "critical"].includes(event.severity) ? event.severity : "info";
+    const entry = {
+      id: (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8),
+      title: safeText(event.title, "Activity recorded", 100),
+      detail: safeText(event.detail, "No additional details provided.", 500),
+      category,
+      status: safeText(event.status, "Recorded", 32),
+      source: safeText(event.source, "AEVIS component", 64),
+      severity,
+      result: safeText(event.result, "No result details supplied.", 240),
+      time: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+    };
+    state.logs.unshift(entry);
+    state.logs = state.logs.slice(0, 100);
+    return entry;
+  }
+
   function record(title, detail) {
     const category = title.includes("Permission") ? "Access" :
       title.includes("Provider") ? "Provider" :
@@ -59,9 +79,28 @@
     const lower = detail.toLowerCase();
     const status = lower.includes("disabled") || lower.includes("reset") || lower.includes("cleared") ? "Disabled" :
       lower.includes("enabled") || lower.includes("allowed") || lower.includes("activated") || lower.includes("resumed") ? "Enabled" : "Recorded";
-    state.logs.unshift({ title, detail, category, status, time: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) });
-    state.logs = state.logs.slice(0, 60);
+    appendActivity({ title, detail, category, status, source: "Security Gateway", severity: "info", result: status });
   }
+
+  function receiveExternalActivity(event) {
+    if (!event || typeof event !== "object" || state.stopped) return false;
+    appendActivity(event);
+    persist();
+    return true;
+  }
+
+  // Integration bridge for future AEVIS core, agents and tool adapters.
+  // This API records events only; it does not monitor other apps or systems by itself.
+  window.AEVISActivity = Object.freeze({
+    record: receiveExternalActivity,
+    taskStarted: data => receiveExternalActivity({ ...data, category: "Assistant", status: "Running", severity: data && data.severity || "info" }),
+    agentAction: data => receiveExternalActivity({ ...data, category: "Agent", status: data && data.status || "Recorded" }),
+    toolAction: data => receiveExternalActivity({ ...data, category: "Tool", status: data && data.status || "Recorded" }),
+    error: data => receiveExternalActivity({ ...data, category: "Error", severity: data && data.severity || "warning", status: "Failed" }),
+    securityEvent: data => receiveExternalActivity({ ...data, category: "Security", severity: data && data.severity || "warning" })
+  });
+
+  window.addEventListener("aevis:activity", event => receiveExternalActivity(event.detail));
 
   function showToast(message) {
     const toast = $("#toast");
@@ -114,7 +153,7 @@
     const matchingLogs = state.logs.filter(entry => {
       const category = entry.category || "Security";
       const matchesFilter = filter === "All" || category === filter;
-      const searchable = [entry.title, entry.detail, category, entry.status, entry.time].join(" ").toLowerCase();
+      const searchable = [entry.title, entry.detail, category, entry.status, entry.source, entry.severity, entry.result, entry.time].join(" ").toLowerCase();
       return matchesFilter && searchable.includes(query);
     });
     $("#emptyLogs").hidden = state.logs.length > 0;
@@ -144,10 +183,16 @@
       const statusLabel = document.createElement("span");
       statusLabel.className = "activity-status" + (entry.status === "Disabled" ? " disabled" : "");
       statusLabel.textContent = entry.status || "Recorded";
+      const source = document.createElement("span");
+      source.className = "activity-source";
+      source.textContent = entry.source || "Unknown source";
+      const severity = document.createElement("span");
+      severity.className = "activity-severity" + (entry.severity === "critical" ? " critical" : entry.severity === "warning" ? " warning" : "");
+      severity.textContent = (entry.severity || "info").toUpperCase();
       const time = document.createElement("span");
       time.className = "activity-time";
       time.textContent = entry.time;
-      meta.append(category, statusLabel, time);
+      meta.append(category, statusLabel, source, severity, time);
       copy.append(title, detail, meta);
       open.append(icon, copy);
       item.append(open);
@@ -161,11 +206,12 @@
     $("#eventDialogDescription").textContent = entry.detail || "No additional details recorded.";
     const meta = $("#eventDialogMeta");
     meta.replaceChildren();
-    [entry.category || "Security", entry.status || "Recorded", entry.time || "Time unavailable"].forEach(value => {
+    [entry.category || "Security", entry.status || "Recorded", entry.source || "Unknown source", (entry.severity || "info").toUpperCase(), entry.time || "Time unavailable"].forEach(value => {
       const tag = document.createElement("span");
       tag.textContent = value;
       meta.append(tag);
     });
+    $("#eventDialogResult").textContent = "Result: " + (entry.result || "No result details supplied.");
     const dialog = $("#eventDialog");
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
