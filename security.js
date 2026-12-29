@@ -447,6 +447,16 @@
     };
   }
 
+  $("#enableNotifications").addEventListener("click", async () => {
+    if (!("Notification" in window)) return showToast("Device notifications are not supported by this browser.");
+    if (Notification.permission === "granted") return showToast("Device alerts are already enabled.");
+    if (Notification.permission === "denied") return showToast("Notifications are blocked in browser settings.");
+    try {
+      const permission = await Notification.requestPermission();
+      showToast(permission === "granted" ? "Device security alerts enabled." : "Device alerts were not enabled.");
+    } catch (_) { showToast("Could not enable device notifications here."); }
+  });
+
   $("#logSearch").addEventListener("input", render);
   $("#logFilter").addEventListener("change", render);
   $("#modeToggle").addEventListener("click", () => {
