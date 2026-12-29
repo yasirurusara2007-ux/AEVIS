@@ -192,3 +192,5 @@ body[data-mode="light"] .accent-toggle,body[data-mode="light"] .accent-select{ba
 body[data-mode="light"] .activity-status{background:#e8f7ef;color:#216c4a;border-color:#c4e6d2}
 body[data-mode="light"] .activity-status.disabled{background:#fff0f2;color:#a13c50;border-color:#f0cbd2}
 @media(max-width:430px){.topbar-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}.accent-toggle{padding:7px 8px;font-size:10px}.accent-select{max-width:104px;padding:7px 4px;font-size:10px}}
+
+body[data-accent="red"]{--accent:#ff496c;--accent-strong:#ff174f;--accent-soft:#4a1426;--accent-border:#a52b4b}
