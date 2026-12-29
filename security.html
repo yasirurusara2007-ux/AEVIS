@@ -5,12 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06101f">
   <title>AEVIS · Security Gateway</title>
-  <link rel="stylesheet" href="security.css?v=securitysuite16">
+  <link rel="stylesheet" href="security.css?v=securitysuite18">
 </head>
 <body>
   <main class="app-shell">
+    <aside class="dashboard-sidebar" aria-label="Security Gateway navigation">
+      <a class="sidebar-brand" href="index.html"><span class="brand-mark">A</span><span><b>AEVIS</b><small>SECURITY GATEWAY</small></span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="dashboardNav">☰ Navigation</button>
+      <nav class="dashboard-nav" id="dashboardNav" aria-label="Dashboard sections">
+        <a href="#overview" class="active"><span class="nav-index">01</span>Gateway overview</a>
+        <a href="#permissions"><span class="nav-index">02</span>App permissions</a>
+        <a href="#providers"><span class="nav-index">03</span>Provider data sharing</a>
+        <a href="#alerts"><span class="nav-index">04</span>Alert center</a>
+        <a href="#risk"><span class="nav-index">05</span>Risk assessment</a>
+        <a href="#activity"><span class="nav-index">06</span>Activity monitor</a>
+        <a href="#threats"><span class="nav-index">07</span>Threat intelligence</a>
+        <a href="#reports"><span class="nav-index">08</span>Audit reports</a>
+        <a href="#access"><span class="nav-index">09</span>Agent & tool access</a>
+        <a href="#approvals"><span class="nav-index">10</span>Approval center</a>
+        <a href="#incidents"><span class="nav-index">11</span>Incident cases</a>
+        <a href="#profile"><span class="nav-index">12</span>Security profile</a>
+        <a href="#identity"><span class="nav-index">13</span>Identity & device trust</a>
+        <a href="#data-protection"><span class="nav-index">14</span>Data protection</a>
+        <a href="#privacy"><span class="nav-index">15</span>Privacy & data lifecycle</a>
+        <a href="#backup"><span class="nav-index">16</span>Backup & recovery</a>
+        <a href="#health"><span class="nav-index">17</span>Security testing & health</a>
+        <a href="#emergency"><span class="nav-index">18</span>Emergency stop</a>
+      </nav>
+      <div class="sidebar-foot"><span class="sidebar-status-dot"></span> LOCAL PROTOTYPE</div>
+    </aside>
+    <div class="dashboard-content">
     <header class="topbar">
       <a class="back-link" href="index.html" aria-label="Back to AEVIS">← AEVIS</a>
+      <span class="topbar-context">PROTECTION CENTER <i></i> CONTROL PANEL</span>
       <div class="topbar-actions"><button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to daylight mode">☀ Daylight</button><button class="accent-toggle" id="accentToggle" type="button" aria-expanded="false" aria-controls="accentSelect">Accent colour</button><select class="accent-select" id="accentSelect" aria-label="Dashboard accent colour" hidden><option value="blue">Blue accent</option><option value="cyan">Cyan accent</option><option value="violet">Violet accent</option><option value="green">Green accent</option><option value="red">Neon red accent</option></select></div>
     </header>
 
@@ -30,7 +58,7 @@
 
     <section class="security-alert-banner" id="securityAlertBanner" aria-live="assertive" hidden><div><strong id="securityAlertTitle">SECURITY ALERT</strong><p id="securityAlertText"></p></div><span id="securityAlertLevel">CRITICAL</span></section>
 
-    <section class="status-card panel">
+    <section class="status-card panel" id="overview">
       <div class="section-heading">
         <div><p class="eyebrow">PROTECTION STATUS</p><h2>Gateway overview</h2></div>
         <span class="status-pill" id="gatewayStatus"><i></i> ACTIVE</span>
@@ -43,7 +71,7 @@
       <p class="status-footnote">Status reflects this prototype's controls, not a verified security assessment.</p>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="permissions">
       <div class="section-heading"><div><p class="eyebrow">ACCESS CONTROL</p><h2>App permissions</h2></div><span class="section-index">01</span></div>
       <p class="section-description">Prototype switches for future, individually granted permissions.</p>
       <div class="permission-list" id="permissionList">
@@ -55,7 +83,7 @@
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="providers">
       <div class="section-heading"><div><p class="eyebrow">EXTERNAL AI</p><h2>Provider data sharing</h2></div><span class="section-index">02</span></div>
       <div class="policy-banner"><span>◉</span><p><b>Controlled sharing</b><small>Ordinary task-relevant data may be shared when needed. Sensitive information requires your approval.</small></p></div>
       <p class="section-description">Choose which providers the future AEVIS backend may use. These switches are preferences only; no provider is connected by this prototype.</p>
@@ -66,9 +94,9 @@
       </div>
     </section>
 
-    <section class="panel alert-center-panel"><div class="section-heading"><div><p class="eyebrow">SECURITY ALERT SYSTEM 1.0</p><h2>Alert center</h2></div><div class="alert-heading-actions"><span class="alert-count" id="alertCount">0 alerts</span><button class="notification-enable" id="enableNotifications" type="button">Enable device alerts</button></div></div><p class="section-description">High-risk and critical assessments appear here. Alerts are local to this browser prototype.</p><ul class="alert-feed" id="alertFeed"><li class="alert-empty">No elevated-risk alerts.</li></ul></section>
+    <section class="panel alert-center-panel" id="alerts"><div class="section-heading"><div><p class="eyebrow">SECURITY ALERT SYSTEM 1.0</p><h2>Alert center</h2></div><div class="alert-heading-actions"><span class="alert-count" id="alertCount">0 alerts</span><button class="notification-enable" id="enableNotifications" type="button">Enable device alerts</button></div></div><p class="section-description">High-risk and critical assessments appear here. Alerts are local to this browser prototype.</p><ul class="alert-feed" id="alertFeed"><li class="alert-empty">No elevated-risk alerts.</li></ul></section>
 
-    <section class="panel rules-engine-panel">
+    <section class="panel rules-engine-panel" id="risk">
       <div class="section-heading"><div><p class="eyebrow">SECURITY RULES ENGINE 1.0</p><h2>Risk assessment</h2></div><span class="section-index">04</span></div>
       <p class="section-description">New recorded events are checked against local rules. Review the risk level, trigger and suggested response.</p>
       <div class="rules-assessment" id="rulesAssessment" aria-live="polite">
@@ -80,7 +108,7 @@
       <p class="rules-disclaimer">Rule-based guidance only. Recommendations are recorded for review; this prototype does not allow, warn, require approval or block real actions.</p>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="activity">
       <div class="section-heading"><div><p class="eyebrow">UNIFIED ACTIVITY RECORD</p><h2>Activity monitor</h2></div><span class="section-index">03</span></div>
       <div class="log-toolbar"><p class="section-description">Assistant, agent, tool and security events received by this prototype.</p><button class="text-button" id="clearLogs">Clear history</button></div>
       <div class="log-controls">
@@ -95,14 +123,14 @@
     </section>
 
 
-    <section class="panel threat-intel-panel">
+    <section class="panel threat-intel-panel" id="threats">
       <div class="section-heading"><div><p class="eyebrow">THREAT INTELLIGENCE 1.0</p><h2>Threat intelligence</h2></div><span class="section-index">05</span></div>
       <p class="section-description">Local pattern correlation across recorded events. Related events are grouped for review; this is not live threat intelligence.</p>
       <div id="threatIntelSummary" class="threat-summary"></div>
       <div id="threatIntelList" class="threat-list"><p class="empty-state">No correlated patterns yet.</p></div>
     </section>
 
-    <section class="panel audit-reports-panel">
+    <section class="panel audit-reports-panel" id="reports">
       <div class="section-heading"><div><p class="eyebrow">SECURITY AUDIT & REPORTS 1.0</p><h2>Audit reports</h2></div><span class="section-index">06</span></div>
       <p class="section-description">Review local incident timelines, recent activity summaries and unresolved elevated-risk events.</p>
       <div class="report-actions">
@@ -117,7 +145,7 @@
       <div id="unresolvedRisks" class="unresolved-risks"></div>
     </section>
 
-    <section class="panel access-manager-panel">
+    <section class="panel access-manager-panel" id="access">
       <div class="section-heading"><div><p class="eyebrow">PERMISSION & ACCESS MANAGER 1.0</p><h2>Agent & tool access</h2></div><span class="section-index">07</span></div>
       <p class="section-description">Set prototype access preferences for each AEVIS agent and tool. Temporary access expires locally when this dashboard next checks it.</p>
       <div id="accessManagerList" class="access-manager-list"></div>
@@ -127,19 +155,19 @@
     </section>
 
 
-    <section class="panel approval-center-panel">
+    <section class="panel approval-center-panel" id="approvals">
       <div class="section-heading"><div><p class="eyebrow">SECURITY APPROVAL CENTER 1.0</p><h2>Approval center</h2></div><span class="section-index">08</span></div>
       <p class="section-description">Review locally recorded requests that the rules engine recommends for approval. Decisions are audited but never execute the underlying action.</p>
       <div id="approvalQueue" class="approval-queue"></div>
     </section>
 
-    <section class="panel incident-management-panel">
+    <section class="panel incident-management-panel" id="incidents">
       <div class="section-heading"><div><p class="eyebrow">INCIDENT MANAGEMENT 1.0</p><h2>Incident cases</h2></div><span class="section-index">09</span></div>
       <p class="section-description">High and critical events can be tracked as local cases. Add notes and update investigation status.</p>
       <div id="incidentCases" class="incident-cases"></div>
     </section>
 
-    <section class="panel policy-manager-panel">
+    <section class="panel policy-manager-panel" id="profile">
       <div class="section-heading"><div><p class="eyebrow">SECURITY POLICY MANAGER 1.0</p><h2>Security profile</h2></div><span class="section-index">10</span></div>
       <p class="section-description">Choose how cautious the prototype's local rules engine should be when recommending action.</p>
       <label class="policy-profile-label" for="securityProfile">Active protection profile</label>
@@ -216,14 +244,34 @@
       <p class="manager-disclaimer">This is a limited local self-check, not a penetration test, independent audit or security certification. Serious findings require real implementation and independent review.</p>
     </section>
 
-    <section class="emergency-card">
+    <section class="emergency-card" id="emergency">
       <div><p class="eyebrow">LAST RESORT PROTECTION</p><h2>Emergency stop</h2><p>Pause the prototype's permission and provider controls. This does not revoke real external sessions or stop other apps.</p></div>
       <button id="emergencyButton" class="danger-button">ACTIVATE STOP</button>
     </section>
 
     <footer>AEVIS SECURITY GATEWAY · MILESTONE 1 · LOCAL PROTOTYPE</footer>
+    </div>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const toggle = document.getElementById("mobileNavToggle");
+      const nav = document.getElementById("dashboardNav");
+      if (toggle && nav) {
+        toggle.addEventListener("click", () => {
+          const expanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!expanded));
+          nav.classList.toggle("is-open", !expanded);
+        });
+        nav.addEventListener("click", event => {
+          if (event.target.closest("a")) {
+            nav.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+    })();
+  </script>
   <script src="security.js?v=securitysuite17"></script>
   <script src="security-advanced.js?v=securitysuite17"></script>
 </body>
