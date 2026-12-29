@@ -419,3 +419,51 @@ body[data-mode="light"] .access-controls select,body[data-mode="light"] .access-
 .policy-description p{font-size:10px;line-height:1.5;color:var(--muted);margin:0}
 body[data-mode="light"] .approval-card,body[data-mode="light"] .incident-card,body[data-mode="light"] .policy-description{background:#f4f8fb}
 body[data-mode="light"] .incident-actions select,body[data-mode="light"] .incident-note-input,body[data-mode="light"] .security-profile-select{background:#fff;color:#172536;border-color:#dce5ed}
+
+/* Security Gateway updates 08–12 */
+.topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.advanced-security-panel{overflow:hidden}
+.advanced-grid{display:grid;gap:0;margin-top:10px}
+.advanced-setting{position:relative;display:flex;align-items:center;gap:12px;padding:13px 2px;border-top:1px solid #183247;cursor:pointer}
+.advanced-setting>span{display:grid;gap:4px;flex:1}
+.advanced-setting b,.advanced-inline b{font-size:12px}
+.advanced-setting small,.advanced-inline small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:3px}
+.advanced-setting input{position:absolute;right:2px;width:42px;height:25px;opacity:0;cursor:pointer;z-index:2}
+.advanced-setting input:checked+.switch{background:#075b70;border-color:#21b9d7}
+.advanced-setting input:checked+.switch:after{transform:translateX(17px);background:#a2f5ff}
+.advanced-setting input:focus-visible+.switch{outline:2px solid white;outline-offset:3px}
+.advanced-field{display:grid;gap:7px;color:#a9c1d1;font-size:11px;margin:13px 0}
+.advanced-field select,.compact-select{width:100%;background:#091a29;border:1px solid #28506a;color:var(--text);border-radius:9px;padding:11px;font:inherit;font-size:12px}
+.advanced-inline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #183247}
+.advanced-inline>span:first-child{min-width:0}
+.advanced-inline .compact-select{width:auto;min-width:112px}
+.advanced-button{border:1px solid #247b96;background:#0c3445;color:#a9f1ff;border-radius:9px;padding:10px 12px;font-size:11px;font-weight:750;cursor:pointer}
+.advanced-button.secondary{border-color:#3a5264;background:#142331;color:#b6c8d5}
+.advanced-remove{border:1px solid #71404a;background:#2a1720;color:#ffabb7;border-radius:8px;padding:7px 10px;font-size:10px;cursor:pointer}
+.advanced-list{display:grid;gap:8px}
+.advanced-list-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid #1b3a50;background:#091a29;border-radius:10px}
+.advanced-list-copy{display:grid;gap:4px;min-width:0}
+.advanced-list-copy b{font-size:11px}
+.advanced-list-copy small,.advanced-empty{font-size:10px;color:var(--muted);line-height:1.45}
+.advanced-empty{text-align:center;padding:12px;margin:0}
+.advanced-status{font-size:9px;font-weight:800;letter-spacing:.7px;color:#f0c77d;border:1px solid #70582f;background:#2a2114;border-radius:7px;padding:6px 8px;white-space:nowrap}
+.protection-status{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #65512f;background:#282012;border-radius:10px;margin:14px 0}
+.protection-status>div{display:grid;gap:4px}
+.protection-status b{font-size:11px;color:#f2d29a}
+.protection-status small{font-size:10px;line-height:1.45;color:#cbb78f}
+.status-dot{width:8px;height:8px;border-radius:50%;margin-top:4px;flex:0 0 auto;background:#e9b95d;box-shadow:0 0 8px #e9b95d66}
+.retention-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.advanced-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 13px}
+.backup-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.backup-stat{padding:11px;border:1px solid #1b3a50;background:#091a29;border-radius:10px;display:grid;gap:4px}
+.backup-stat b{font-size:15px;color:var(--cyan);text-transform:capitalize}
+.backup-stat small{font-size:10px;color:var(--muted)}
+.run-test-button{width:100%;margin:10px 0}
+.health-overview{display:grid;gap:5px;padding:13px;border:1px solid #28506a;background:#0b2131;border-radius:10px;margin:10px 0}
+.health-overview b{font-size:12px}
+.health-overview small{font-size:10px;color:var(--muted);line-height:1.45}
+.test-status{font-size:9px;font-weight:800;letter-spacing:.4px;padding:5px 7px;border-radius:7px;white-space:nowrap}
+.test-status.pass{color:#83eac6;background:#10352d;border:1px solid #276b59}
+.test-status.not.implemented{color:#f2cc8c;background:#352a18;border:1px solid #70582f}
+.subsection-title{font-size:12px;margin:16px 0 9px;color:#b8d7e7}
+@media(max-width:440px){.retention-grid{grid-template-columns:1fr}.advanced-inline{align-items:flex-start}.advanced-inline .compact-select{max-width:125px}.topbar-actions{gap:5px}.advanced-button{padding:9px 10px}}
