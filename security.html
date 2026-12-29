@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06101f">
   <title>AEVIS · Security Gateway</title>
-  <link rel="stylesheet" href="security.css?v=investigation10">
+  <link rel="stylesheet" href="security.css?v=activityinline11">
 </head>
 <body>
   <main class="app-shell">
@@ -85,20 +85,7 @@
 
     <footer>AEVIS SECURITY GATEWAY · MILESTONE 1 · LOCAL PROTOTYPE</footer>
   </main>
-  <dialog class="event-dialog" id="eventDialog" aria-labelledby="eventDialogTitle">
-    <div class="event-dialog-card">
-      <div class="event-dialog-heading"><h2 id="eventDialogTitle">Event details</h2><button class="dialog-close" id="closeEventDialog" type="button" aria-label="Close event details">×</button></div>
-      <p id="eventDialogDescription"></p><div class="event-dialog-meta" id="eventDialogMeta"></div><p class="event-dialog-result" id="eventDialogResult"></p>
-      <div class="investigation-actions"><button class="investigate-button" id="investigateEvent" type="button">Investigate event</button><span class="investigation-note">Local diagnostic rules · No automatic changes</span></div>
-      <section class="investigation-panel" id="investigationPanel" hidden aria-live="polite">
-        <p class="eyebrow">INVESTIGATION REPORT</p><h3 id="investigationHeading">Preliminary findings</h3>
-        <p id="investigationCause"></p><div class="investigation-meta" id="investigationMeta"></div>
-        <div class="investigation-next"><b>Recommended next step</b><p id="investigationNext"></p></div>
-        <p class="investigation-disclaimer">This is a basic pattern-based assessment of the event details, not a verified diagnosis or a live system scan.</p>
-      </section>
-    </div>
-  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="security.js?v=investigation10"></script>
+  <script src="security.js?v=activityinline11"></script>
 </body>
 </html>
