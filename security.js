@@ -166,7 +166,16 @@
       open.type = "button";
       open.className = "activity-open";
       open.setAttribute("aria-label", "View details for " + entry.title);
-      open.addEventListener("click", () => showEventDetails(entry));
+      open.setAttribute("aria-expanded", activeEvent && activeEvent.id === entry.id ? "true" : "false");
+      open.addEventListener("click", () => {
+        if (activeEvent && activeEvent.id === entry.id) {
+          activeEvent = null;
+          render();
+        } else {
+          activeEvent = entry;
+          render();
+        }
+      });
       const icon = document.createElement("span");
       icon.className = "activity-icon";
       icon.textContent = "◆";
@@ -197,114 +206,111 @@
       copy.append(title, detail, meta);
       open.append(icon, copy);
       item.append(open);
+      if (activeEvent && activeEvent.id === entry.id) {
+        const details = document.createElement("div");
+        details.className = "activity-inline-details";
+        const detailText = document.createElement("p");
+        detailText.textContent = entry.detail || "No additional details recorded.";
+        const detailMeta = document.createElement("div");
+        detailMeta.className = "activity-inline-meta";
+        [entry.category || "Security", entry.status || "Recorded", entry.source || "Unknown source", (entry.severity || "info").toUpperCase(), entry.time || "Time unavailable"].forEach(value => {
+          const tag = document.createElement("span");
+          tag.textContent = value;
+          detailMeta.append(tag);
+        });
+        const result = document.createElement("p");
+        result.className = "activity-inline-result";
+        result.textContent = "Result: " + (entry.result || "No result details supplied.");
+        const investigate = document.createElement("button");
+        investigate.type = "button";
+        investigate.className = "investigate-button";
+        investigate.textContent = "Investigate event";
+        investigate.addEventListener("click", () => {
+          const report = buildInvestigation(entry);
+          const panel = document.createElement("section");
+          panel.className = "investigation-panel";
+          const eyebrow = document.createElement("p");
+          eyebrow.className = "eyebrow";
+          eyebrow.textContent = "INVESTIGATION REPORT";
+          const heading = document.createElement("h3");
+          heading.textContent = report.heading;
+          const cause = document.createElement("p");
+          cause.textContent = report.cause;
+          const nextTitle = document.createElement("b");
+          nextTitle.textContent = "Recommended next step";
+          const next = document.createElement("p");
+          next.textContent = report.next;
+          const confidence = document.createElement("p");
+          confidence.className = "investigation-disclaimer";
+          confidence.textContent = report.confidence + " · " + (entry.source || "Unknown source") + ". Pattern-based assessment only; not a live scan.";
+          panel.append(eyebrow, heading, cause, nextTitle, next, confidence);
+          const previous = details.querySelector(".investigation-panel");
+          if (previous) previous.remove();
+          details.append(panel);
+          investigate.textContent = "Investigation complete";
+          investigate.disabled = true;
+        });
+        details.append(detailText, detailMeta, result, investigate);
+        item.append(details);
+      }
       list.append(item);
     });
   }
 
-  function investigateEvent(entry) {
+  function buildInvestigation(entry) {
     const evidence = [entry.title, entry.detail, entry.result, entry.status].join(" ").toLowerCase();
-    let finding;
-
-    if (/timeout|timed out|network|offline|fetch failed|connection|dns/.test(evidence)) {
-      finding = {
-        heading: "Possible connection problem",
-        cause: "The event contains wording commonly associated with a network connection, unavailable service or request timeout.",
-        confidence: "Pattern match · Not verified",
-        next: "Check whether the device is online, then retry the task once. If it repeats, record the time and service name. Do not share API keys or passwords."
-      };
-    } else if (/permission denied|unauthori[sz]ed|forbidden|access denied|401|403/.test(evidence)) {
-      finding = {
-        heading: "Possible access or permission issue",
-        cause: "The event suggests that a component may not have permission or valid authorisation for the requested action.",
-        confidence: "Pattern match · Not verified",
-        next: "Check which component requested access and whether that permission was intentionally granted. Do not broaden permissions just to make the error disappear."
-      };
-    } else if (/rate limit|too many requests|\b429\b|quota exceeded|usage limit/.test(evidence)) {
-      finding = {
-        heading: "Possible usage limit",
-        cause: "The event contains wording associated with provider rate limits, request quotas or usage caps.",
-        confidence: "Pattern match · Not verified",
-        next: "Wait before retrying and review the provider's usage status. Avoid automatic repeated retries or enabling paid usage without approval."
-      };
-    } else if (/api key|invalid key|authentication|token expired|invalid token|credential/.test(evidence)) {
-      finding = {
-        heading: "Possible credential or session issue",
-        cause: "The event may involve an expired, invalid or unavailable credential or session.",
-        confidence: "Pattern match · Not verified",
-        next: "Check the connection status through the provider's official settings. Never paste a secret key, password or token into the activity log."
-      };
-    } else if (/storage|quota.*exceed|localstorage|save failed|could not save|database/.test(evidence)) {
-      finding = {
-        heading: "Possible local storage problem",
-        cause: "The event may relate to browser storage, saved data or a storage quota.",
-        confidence: "Pattern match · Not verified",
-        next: "Check available device/browser storage. Before clearing browser data, export or back up anything important because clearing it may remove local settings and history."
-      };
-    } else if (/crash|exception|typeerror|referenceerror|syntaxerror|failed|failure|error/.test(evidence) || entry.category === "Error") {
-      finding = {
-        heading: "An error was recorded, but its cause is unclear",
-        cause: "The event indicates a failure, but the available description does not identify a reliable cause.",
-        confidence: "Insufficient diagnostic detail",
-        next: "Capture the full error message, affected component and action that triggered it. Check the latest related event before attempting a fix."
-      };
-    } else if (entry.severity === "critical") {
-      finding = {
-        heading: "Critical-severity event needs review",
-        cause: "This event was marked critical by its sender. The prototype cannot independently verify whether it represents a real threat.",
-        confidence: "Sender-assigned severity · Not verified",
-        next: "Pause the affected workflow if it is safe to do so, preserve the event details and have the event source reviewed. Do not assume the prototype has blocked the activity."
-      };
-    } else {
-      finding = {
-        heading: "No clear problem pattern found",
-        cause: "The recorded details do not contain enough evidence to identify a fault or security issue.",
-        confidence: "No diagnosis available",
-        next: "If something went wrong, add a specific error message, affected component and expected versus actual result to the event record."
-      };
-    }
-
-    $("#investigationHeading").textContent = finding.heading;
-    $("#investigationCause").textContent = finding.cause;
-    $("#investigationNext").textContent = finding.next;
-    const meta = $("#investigationMeta");
-    meta.replaceChildren();
-    [finding.confidence, "Source: " + (entry.source || "Unknown")].forEach(value => {
-      const tag = document.createElement("span");
-      tag.textContent = value;
-      meta.append(tag);
-    });
-    $("#investigationPanel").hidden = false;
+    if (/timeout|timed out|network|offline|fetch failed|connection|dns/.test(evidence)) return {
+      heading: "Possible connection problem",
+      cause: "The event contains wording commonly associated with a network connection, unavailable service or request timeout.",
+      confidence: "Pattern match · Not verified",
+      next: "Check whether the device is online, then retry the task once. If it repeats, record the time and service name. Do not share API keys or passwords."
+    };
+    if (/permission denied|unauthori[sz]ed|forbidden|access denied|401|403/.test(evidence)) return {
+      heading: "Possible access or permission issue",
+      cause: "The event suggests that a component may not have permission or valid authorisation for the requested action.",
+      confidence: "Pattern match · Not verified",
+      next: "Check which component requested access and whether that permission was intentionally granted. Do not broaden permissions just to make the error disappear."
+    };
+    if (/rate limit|too many requests|\\b429\\b|quota exceeded|usage limit/.test(evidence)) return {
+      heading: "Possible usage limit",
+      cause: "The event contains wording associated with provider rate limits, request quotas or usage caps.",
+      confidence: "Pattern match · Not verified",
+      next: "Wait before retrying and review the provider's usage status. Avoid automatic repeated retries or enabling paid usage without approval."
+    };
+    if (/api key|invalid key|authentication|token expired|invalid token|credential/.test(evidence)) return {
+      heading: "Possible credential or session issue",
+      cause: "The event may involve an expired, invalid or unavailable credential or session.",
+      confidence: "Pattern match · Not verified",
+      next: "Check the connection status through the provider's official settings. Never paste a secret key, password or token into the activity log."
+    };
+    if (/storage|quota.*exceed|localstorage|save failed|could not save|database/.test(evidence)) return {
+      heading: "Possible local storage problem",
+      cause: "The event may relate to browser storage, saved data or a storage quota.",
+      confidence: "Pattern match · Not verified",
+      next: "Check available device/browser storage. Before clearing browser data, export or back up anything important because clearing it may remove local settings and history."
+    };
+    if (/crash|exception|typeerror|referenceerror|syntaxerror|failed|failure|error/.test(evidence) || entry.category === "Error") return {
+      heading: "An error was recorded, but its cause is unclear",
+      cause: "The event indicates a failure, but the available description does not identify a reliable cause.",
+      confidence: "Insufficient diagnostic detail",
+      next: "Capture the full error message, affected component and action that triggered it. Check the latest related event before attempting a fix."
+    };
+    if (entry.severity === "critical") return {
+      heading: "Critical-severity event needs review",
+      cause: "This event was marked critical by its sender. The prototype cannot independently verify whether it represents a real threat.",
+      confidence: "Sender-assigned severity · Not verified",
+      next: "Pause the affected workflow if it is safe to do so, preserve the event details and have the event source reviewed. Do not assume the prototype has blocked the activity."
+    };
+    return {
+      heading: "No clear problem pattern found",
+      cause: "The recorded details do not contain enough evidence to identify a fault or security issue.",
+      confidence: "No diagnosis available",
+      next: "If something went wrong, add a specific error message, affected component and expected versus actual result to the event record."
+    };
   }
-
-  function showEventDetails(entry) {
-    activeEvent = entry;
-    $("#investigationPanel").hidden = true;
-    $("#eventDialogTitle").textContent = entry.title || "Activity event";
-    $("#eventDialogDescription").textContent = entry.detail || "No additional details recorded.";
-    const meta = $("#eventDialogMeta");
-    meta.replaceChildren();
-    [entry.category || "Security", entry.status || "Recorded", entry.source || "Unknown source", (entry.severity || "info").toUpperCase(), entry.time || "Time unavailable"].forEach(value => {
-      const tag = document.createElement("span");
-      tag.textContent = value;
-      meta.append(tag);
-    });
-    $("#eventDialogResult").textContent = "Result: " + (entry.result || "No result details supplied.");
-    const dialog = $("#eventDialog");
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
-  }
-
-  $("#investigateEvent").addEventListener("click", () => {
-    if (activeEvent) investigateEvent(activeEvent);
-  });
 
   $("#logSearch").addEventListener("input", render);
   $("#logFilter").addEventListener("change", render);
-  $("#closeEventDialog").addEventListener("click", () => $("#eventDialog").close());
-  $("#eventDialog").addEventListener("click", event => {
-    if (event.target === $("#eventDialog")) $("#eventDialog").close();
-  });
-
   $("#modeToggle").addEventListener("click", () => {
     state.mode = resolvedMode() === "dark" ? "light" : "dark";
     record("Appearance mode changed", state.mode === "light" ? "Daylight mode enabled." : "Night light mode enabled.");
