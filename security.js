@@ -21,6 +21,7 @@
   const permissionInputs = [...document.querySelectorAll("[data-permission]")];
   const providerInputs = [...document.querySelectorAll("[data-provider]")];
   const ACTIVITY_CATEGORIES = ["Assistant", "Agent", "Tool", "Error", "Security", "Access", "Provider", "Emergency", "Settings"];
+  let activeEvent = null;
 
   function loadState() {
     try {
@@ -200,8 +201,84 @@
     });
   }
 
+  function investigateEvent(entry) {
+    const evidence = [entry.title, entry.detail, entry.result, entry.status].join(" ").toLowerCase();
+    let finding;
+
+    if (/timeout|timed out|network|offline|fetch failed|connection|dns/.test(evidence)) {
+      finding = {
+        heading: "Possible connection problem",
+        cause: "The event contains wording commonly associated with a network connection, unavailable service or request timeout.",
+        confidence: "Pattern match · Not verified",
+        next: "Check whether the device is online, then retry the task once. If it repeats, record the time and service name. Do not share API keys or passwords."
+      };
+    } else if (/permission denied|unauthori[sz]ed|forbidden|access denied|401|403/.test(evidence)) {
+      finding = {
+        heading: "Possible access or permission issue",
+        cause: "The event suggests that a component may not have permission or valid authorisation for the requested action.",
+        confidence: "Pattern match · Not verified",
+        next: "Check which component requested access and whether that permission was intentionally granted. Do not broaden permissions just to make the error disappear."
+      };
+    } else if (/rate limit|too many requests|\b429\b|quota exceeded|usage limit/.test(evidence)) {
+      finding = {
+        heading: "Possible usage limit",
+        cause: "The event contains wording associated with provider rate limits, request quotas or usage caps.",
+        confidence: "Pattern match · Not verified",
+        next: "Wait before retrying and review the provider's usage status. Avoid automatic repeated retries or enabling paid usage without approval."
+      };
+    } else if (/api key|invalid key|authentication|token expired|invalid token|credential/.test(evidence)) {
+      finding = {
+        heading: "Possible credential or session issue",
+        cause: "The event may involve an expired, invalid or unavailable credential or session.",
+        confidence: "Pattern match · Not verified",
+        next: "Check the connection status through the provider's official settings. Never paste a secret key, password or token into the activity log."
+      };
+    } else if (/storage|quota.*exceed|localstorage|save failed|could not save|database/.test(evidence)) {
+      finding = {
+        heading: "Possible local storage problem",
+        cause: "The event may relate to browser storage, saved data or a storage quota.",
+        confidence: "Pattern match · Not verified",
+        next: "Check available device/browser storage. Before clearing browser data, export or back up anything important because clearing it may remove local settings and history."
+      };
+    } else if (/crash|exception|typeerror|referenceerror|syntaxerror|failed|failure|error/.test(evidence) || entry.category === "Error") {
+      finding = {
+        heading: "An error was recorded, but its cause is unclear",
+        cause: "The event indicates a failure, but the available description does not identify a reliable cause.",
+        confidence: "Insufficient diagnostic detail",
+        next: "Capture the full error message, affected component and action that triggered it. Check the latest related event before attempting a fix."
+      };
+    } else if (entry.severity === "critical") {
+      finding = {
+        heading: "Critical-severity event needs review",
+        cause: "This event was marked critical by its sender. The prototype cannot independently verify whether it represents a real threat.",
+        confidence: "Sender-assigned severity · Not verified",
+        next: "Pause the affected workflow if it is safe to do so, preserve the event details and have the event source reviewed. Do not assume the prototype has blocked the activity."
+      };
+    } else {
+      finding = {
+        heading: "No clear problem pattern found",
+        cause: "The recorded details do not contain enough evidence to identify a fault or security issue.",
+        confidence: "No diagnosis available",
+        next: "If something went wrong, add a specific error message, affected component and expected versus actual result to the event record."
+      };
+    }
+
+    $("#investigationHeading").textContent = finding.heading;
+    $("#investigationCause").textContent = finding.cause;
+    $("#investigationNext").textContent = finding.next;
+    const meta = $("#investigationMeta");
+    meta.replaceChildren();
+    [finding.confidence, "Source: " + (entry.source || "Unknown")].forEach(value => {
+      const tag = document.createElement("span");
+      tag.textContent = value;
+      meta.append(tag);
+    });
+    $("#investigationPanel").hidden = false;
+  }
+
   function showEventDetails(entry) {
-    selectedEvent = entry;
+    activeEvent = entry;
+    $("#investigationPanel").hidden = true;
     $("#eventDialogTitle").textContent = entry.title || "Activity event";
     $("#eventDialogDescription").textContent = entry.detail || "No additional details recorded.";
     const meta = $("#eventDialogMeta");
@@ -216,6 +293,10 @@
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
   }
+
+  $("#investigateEvent").addEventListener("click", () => {
+    if (activeEvent) investigateEvent(activeEvent);
+  });
 
   $("#logSearch").addEventListener("input", render);
   $("#logFilter").addEventListener("change", render);
