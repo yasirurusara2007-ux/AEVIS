@@ -311,3 +311,5 @@ body[data-mode="light"] .rules-risk.low{background:#e6f7f0;color:#176b50;border-
 body[data-mode="light"] .rules-risk.medium{background:#fff5df;color:#805a19;border-color:#ead2a4}
 body[data-mode="light"] .rules-risk.high{background:#fff0e8;color:#93451e;border-color:#efc2a8}
 body[data-mode="light"] .rules-risk.critical{background:#fff0f2;color:#9c3044;border-color:#e8bfc6}
+
+.activity-rule-history{font-size:10px;line-height:1.5;color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-left:2px solid var(--accent);padding:8px 9px;margin:10px 0;border-radius:0 7px 7px 0}
