@@ -152,6 +152,70 @@
       <p class="manager-disclaimer">A profile changes local recommendations only. It does not enforce controls on real agents, tools, apps or network requests.</p>
     </section>
 
+
+    <section class="panel advanced-security-panel" id="identityTrustPanel">
+      <div class="section-heading"><div><p class="eyebrow">IDENTITY & DEVICE TRUST 1.0</p><h2>Identity & device trust</h2></div><span class="section-index">11</span></div>
+      <p class="section-description">Plan app locks, identity checks and trusted-device controls. Real biometrics and device authentication require native Android integration.</p>
+      <div class="advanced-grid">
+        <label class="advanced-setting"><span><b>Lock when AEVIS opens</b><small>Require identity verification at app launch</small></span><input type="checkbox" id="idLockOpen"><i class="switch"></i></label>
+        <label class="advanced-setting"><span><b>Inactivity lock</b><small>Lock after an idle period</small></span><input type="checkbox" id="idLockIdle"><i class="switch"></i></label>
+        <label class="advanced-setting"><span><b>Sensitive-action verification</b><small>Re-authenticate before critical actions</small></span><input type="checkbox" id="idSensitive"><i class="switch"></i></label>
+      </div>
+      <label class="advanced-field">Preferred verification method<select id="identityMethod"><option value="fingerprint">Fingerprint (when supported)</option><option value="face">Face authentication (when supported)</option><option value="pin">AEVIS PIN (future native implementation)</option><option value="device">Device passcode fallback</option></select></label>
+      <div class="advanced-inline"><span><b>Trusted devices</b><small id="trustedDeviceCount">No devices registered</small></span><button type="button" class="advanced-button" id="trustThisDevice">Register this device</button></div>
+      <div id="trustedDeviceList" class="advanced-list"></div>
+      <p class="manager-disclaimer">Prototype preferences only. This page does not authenticate you, read biometrics, create a PIN or secure device sessions.</p>
+    </section>
+
+    <section class="panel advanced-security-panel" id="dataProtectionPanel">
+      <div class="section-heading"><div><p class="eyebrow">DATA PROTECTION & ENCRYPTION MANAGER 1.0</p><h2>Data protection</h2></div><span class="section-index">12</span></div>
+      <p class="section-description">Choose future protection requirements for AEVIS data. Encryption is not active in this browser prototype.</p>
+      <div class="protection-status"><span class="status-dot pending"></span><div><b>Encryption status: Not implemented</b><small>Requires Android Keystore, vetted cryptographic libraries and secure backend key handling.</small></div></div>
+      <div class="advanced-grid">
+        <label class="advanced-setting"><span><b>Protect sensitive memories</b><small>Require additional protection for sensitive memory records</small></span><input type="checkbox" id="protectMemories" checked><i class="switch"></i></label>
+        <label class="advanced-setting"><span><b>Protect private files</b><small>Require stronger access controls for private files</small></span><input type="checkbox" id="protectFiles" checked><i class="switch"></i></label>
+        <label class="advanced-setting"><span><b>Protect account credentials</b><small>Keep API keys and credentials in secure storage</small></span><input type="checkbox" id="protectCredentials" checked><i class="switch"></i></label>
+      </div>
+      <div class="advanced-inline"><span><b>Key management</b><small>Future design: device-bound key + protected backend key</small></span><span class="advanced-status">NOT CONNECTED</span></div>
+      <p class="manager-disclaimer">These switches record desired policy only. They do not encrypt, decrypt, rotate or store cryptographic keys.</p>
+    </section>
+
+    <section class="panel advanced-security-panel" id="privacyLifecyclePanel">
+      <div class="section-heading"><div><p class="eyebrow">PRIVACY & DATA LIFECYCLE MANAGER 1.0</p><h2>Privacy & data lifecycle</h2></div><span class="section-index">13</span></div>
+      <p class="section-description">Set retention preferences separately for memories, activity logs, files and temporary data.</p>
+      <div class="retention-grid">
+        <label class="advanced-field">Memories<select data-retention="memories"><option value="30">30 days</option><option value="90" selected>90 days</option><option value="365">1 year</option><option value="forever">Until manually deleted</option></select></label>
+        <label class="advanced-field">Activity logs<select data-retention="logs"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option></select></label>
+        <label class="advanced-field">Files<select data-retention="files"><option value="30">30 days</option><option value="90">90 days</option><option value="365" selected>1 year</option><option value="forever">Until manually deleted</option></select></label>
+        <label class="advanced-field">Temporary data<select data-retention="temporary"><option value="1">1 day</option><option value="7" selected>7 days</option><option value="30">30 days</option></select></label>
+      </div>
+      <div class="advanced-inline"><span><b>Recovery area</b><small>Items staged for review before permanent deletion</small></span><span id="recoveryItemCount" class="advanced-status">0 ITEMS</span></div>
+      <div class="advanced-actions"><button type="button" class="advanced-button" id="stageSampleRecovery">Add demo recovery item</button><button type="button" class="advanced-button secondary" id="clearRecovery">Clear recovery area</button></div>
+      <div id="recoveryAreaList" class="advanced-list"></div>
+      <p class="manager-disclaimer">Retention choices are stored locally and are not enforced on remote data or backups. Demo recovery items contain no personal files.</p>
+    </section>
+
+    <section class="panel advanced-security-panel" id="backupRecoveryPanel">
+      <div class="section-heading"><div><p class="eyebrow">BACKUP & RECOVERY CENTER 1.0</p><h2>Backup & recovery</h2></div><span class="section-index">14</span></div>
+      <p class="section-description">Manage backup plans and local recovery-point records. Encrypted automatic backups need a secure backend and are not available here.</p>
+      <div class="protection-status"><span class="status-dot pending"></span><div><b>Encrypted backup: Not connected</b><small>No AEVIS memories, files, credentials or private data are uploaded or backed up by this prototype.</small></div></div>
+      <div class="advanced-inline"><span><b>Backup policy</b><small>Preferred backup schedule</small></span><select id="backupSchedule" class="compact-select"><option value="daily">Daily</option><option value="weekly" selected>Weekly</option><option value="manual">Manual only</option></select></div>
+      <div class="advanced-actions"><button type="button" class="advanced-button" id="createRecoveryPoint">Create local plan snapshot</button><button type="button" class="advanced-button secondary" id="exportBackupHistory">Export history</button></div>
+      <div class="backup-stats" id="backupStats"></div>
+      <h3 class="subsection-title">Recovery points</h3><div id="backupHistory" class="advanced-list"></div>
+      <p class="manager-disclaimer">A snapshot stores only this dashboard's backup preferences and timestamp. It is not an encrypted backup and cannot restore AEVIS data.</p>
+    </section>
+
+    <section class="panel advanced-security-panel" id="securityHealthPanel">
+      <div class="section-heading"><div><p class="eyebrow">SECURITY TESTING & HEALTH CENTER 1.0</p><h2>Security testing & health</h2></div><span class="section-index">15</span></div>
+      <p class="section-description">Run a manual prototype health check and choose a future daily or weekly schedule. Scheduled checks are preferences only; no background scheduler is connected.</p>
+      <div class="advanced-inline"><span><b>Automatic check schedule</b><small>Future scheduled test preference</small></span><select id="securityTestSchedule" class="compact-select"><option value="daily">Daily</option><option value="weekly" selected>Weekly</option><option value="off">Off</option></select></div>
+      <button type="button" class="advanced-button run-test-button" id="runSecurityTests">RUN MANUAL SECURITY CHECK</button>
+      <div class="health-overview" id="securityHealthOverview"><b>Awaiting first check</b><small>Run a manual check to inspect this prototype's local configuration.</small></div>
+      <div id="securityTestResults" class="advanced-list"></div>
+      <p class="manager-disclaimer">This is a limited local self-check, not a penetration test, independent audit or security certification. Serious findings require real implementation and independent review.</p>
+    </section>
+
     <section class="emergency-card">
       <div><p class="eyebrow">LAST RESORT PROTECTION</p><h2>Emergency stop</h2><p>Pause the prototype's permission and provider controls. This does not revoke real external sessions or stop other apps.</p></div>
       <button id="emergencyButton" class="danger-button">ACTIVATE STOP</button>
@@ -160,6 +224,6 @@
     <footer>AEVIS SECURITY GATEWAY · MILESTONE 1 · LOCAL PROTOTYPE</footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="security.js?v=securitysuite16"></script>
+  <script src="security.js?v=securitysuite17"></script>
 </body>
 </html>
