@@ -313,3 +313,37 @@ body[data-mode="light"] .rules-risk.high{background:#fff0e8;color:#93451e;border
 body[data-mode="light"] .rules-risk.critical{background:#fff0f2;color:#9c3044;border-color:#e8bfc6}
 
 .activity-rule-history{font-size:10px;line-height:1.5;color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-left:2px solid var(--accent);padding:8px 9px;margin:10px 0;border-radius:0 7px 7px 0}
+
+
+/* Security Alert System 1.0 */
+.security-alert-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;padding:14px 15px;border:1px solid #a94355;border-radius:13px;background:linear-gradient(110deg,#45131f,#24121b);color:#ffe4e8;box-shadow:0 0 24px #ff334422}
+.security-alert-banner[hidden]{display:none}
+.security-alert-banner strong{font-size:12px;letter-spacing:1px;color:#ff9baa}
+.security-alert-banner p{font-size:11px;line-height:1.45;margin:5px 0 0;color:#f0c4cb}
+.security-alert-banner>span{font-size:9px;font-weight:900;letter-spacing:1px;padding:7px 8px;border-radius:7px;background:#8e263a;color:white}
+.security-alert-banner.high{border-color:#98512d;background:linear-gradient(110deg,#422418,#241710)}
+.security-alert-banner.high strong{color:#ffbd8c}
+.alert-count{font-size:10px;color:var(--accent);border:1px solid var(--line);padding:6px 8px;border-radius:99px}
+.alert-feed{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.alert-empty{font-size:11px;color:var(--muted);padding:9px 0}
+.alert-feed-item{padding:11px 12px;border-radius:10px;border:1px solid #8d3548;background:#30151e}
+.alert-feed-item.high{border-color:#98512d;background:#2c1b14}
+.alert-feed-item strong{font-size:11px;color:#ff9baa}
+.alert-feed-item.high strong{color:#ffbd8c}
+.alert-feed-item p{font-size:10px;line-height:1.45;color:var(--text);margin:5px 0}
+.alert-feed-item small{font-size:9px;color:var(--muted)}
+body[data-mode="light"] .alert-feed-item{background:#fff0f2}
+body[data-mode="light"] .alert-feed-item strong{color:#9c3044}
+body[data-mode="light"] .alert-feed-item.high{background:#fff3e9}
+body[data-mode="light"] .alert-feed-item.high strong{color:#93451e}
+body[data-mode="light"] .security-alert-banner{background:#fff0f2;color:#642331}
+body[data-mode="light"] .security-alert-banner p{color:#743c48}
+body[data-mode="light"] .security-alert-banner.high{background:#fff3e9}
+body[data-mode="light"] .security-alert-banner.high p{color:#80502e}
+
+/* Threat Investigation 2.0 */
+.investigation-evidence-title{display:block;font-size:11px;color:var(--accent);margin-top:12px}
+.investigation-evidence{padding-left:18px;margin:7px 0 12px}
+.investigation-evidence li{font-size:10px;line-height:1.5;color:var(--muted);margin:4px 0;overflow-wrap:anywhere}
+.response-block{border:1px solid #a94355;background:#521c2a;color:#ffdce2}
+body[data-mode="light"] .response-block{background:#fff0f2;color:#9c3044;border-color:#e8bfc6}
