@@ -700,3 +700,29 @@ body[data-mode="light"]:after{border-color:#428ba322;box-shadow:0 0 0 34px #428b
 body[data-mode="light"] .dashboard-sidebar{background:linear-gradient(160deg,#fffffffa,#edf5f9fa);border-color:#c9dce8;box-shadow:0 18px 42px #31556b20}
 body[data-mode="light"] .panel{background:linear-gradient(145deg,#fffffffa,#f1f7fbfa);border-color:#d0e0e9;box-shadow:0 14px 34px #31556b18}
 body[data-mode="light"] .panel:before{opacity:.38}
+
+
+/* Mobile-only sector workspace — desktop navigation and layout stay intact */
+.mobile-sector-hub,.mobile-sector-toolbar{display:none}
+@media(max-width:900px){
+  .mobile-nav-toggle{display:none!important}
+  .dashboard-nav{display:none!important}
+  .mobile-sector-hub{display:block;margin:0 0 14px;padding:17px;border:1px solid color-mix(in srgb,var(--accent) 34%,#24445d);border-radius:17px;background:linear-gradient(150deg,#10283df2,#081625f7);box-shadow:0 18px 42px #0005,inset 0 1px #ffffff10}
+  .sector-hub-heading{margin-bottom:14px}
+  .sector-hub-heading h2{margin:4px 0 6px;font-size:23px;letter-spacing:-.6px}
+  .sector-hub-heading>p:last-child{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+  .sector-grid{display:grid;grid-template-columns:1fr;gap:9px}
+  .sector-card{--sector:#58c9f5;display:grid;grid-template-columns:42px minmax(0,1fr) 18px;align-items:center;gap:11px;width:100%;min-height:76px;padding:12px;text-align:left;border:1px solid color-mix(in srgb,var(--sector) 27%,#29445a);border-radius:13px;color:var(--text);background:linear-gradient(115deg,color-mix(in srgb,var(--sector) 12%,#102438),#0a1928 78%);box-shadow:inset 3px 0 var(--sector),0 8px 20px #0002}
+  .sector-symbol{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--sector);font-size:21px;background:color-mix(in srgb,var(--sector) 13%,#0b1a29);border:1px solid color-mix(in srgb,var(--sector) 30%,transparent)}
+  .sector-card-copy b{display:block;font-size:12px;font-weight:850;letter-spacing:.1px}
+  .sector-card-copy small{display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.4}
+  .sector-arrow{color:var(--sector);font-size:17px}
+  .sector-monitor{--sector:#63d8c0}.sector-response{--sector:#ff777e}.sector-data{--sector:#a99aff}.sector-governance{--sector:#f3c66d}
+  .sector-card:active{transform:scale(.985)}
+  .mobile-sector-toolbar{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:9px 0}
+  .mobile-sector-toolbar button{padding:9px 12px;border:1px solid var(--accent-border);border-radius:9px;background:var(--accent-soft);color:var(--text);font-size:10px;font-weight:800}
+  .mobile-sector-toolbar span{font-size:12px;font-weight:850;color:var(--text)}
+  [data-sector][hidden],.mobile-sector-hub[hidden],.mobile-sector-toolbar[hidden]{display:none!important}
+  body[data-mode="light"] .mobile-sector-hub{background:linear-gradient(150deg,#ffffff,#edf5fa);border-color:#c9dce7;box-shadow:0 14px 32px #24465b18}
+  body[data-mode="light"] .sector-card{background:linear-gradient(115deg,color-mix(in srgb,var(--sector) 10%,#f7fbfd),#edf4f8);border-color:color-mix(in srgb,var(--sector) 28%,#d7e5ec);box-shadow:inset 3px 0 var(--sector),0 6px 16px #24465b0c}
+}
