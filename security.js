@@ -52,6 +52,24 @@
     render();
   }
 
+  function assessSecurityEvent(event) {
+    const text = [event.title, event.detail, event.result, event.status, event.category, event.source].join(" ").toLowerCase();
+    const senderSeverity = ["info", "warning", "critical"].includes(event.severity) ? event.severity : "info";
+    const rules = [
+      { id: "R-01", test: /credential leak|secret exposed|api key exposed|password exposed|token exposed|private key exposed/, risk: "Critical", action: "Recommend blocking", reason: "The event text suggests a credential or secret may have been exposed." },
+      { id: "R-02", test: /unauthori[sz]ed access|account takeover|session hijack|permission bypass|privilege escalation|malware|data exfiltration/, risk: "Critical", action: "Recommend blocking", reason: "The event contains indicators associated with unauthorised access or data compromise." },
+      { id: "R-03", test: /delete.*(important|personal|user|backup)|payment|purchase|send.*(private|personal)|publish|external share/, risk: "High", action: "Require approval", reason: "The described action may be consequential, sensitive or difficult to reverse." },
+      { id: "R-04", test: /permission denied|unauthori[sz]ed|forbidden|access denied|401|403/, risk: "High", action: "Require approval", reason: "The event suggests an access or authorisation boundary was reached." },
+      { id: "R-05", test: /repeated failure|too many requests|rate limit|quota exceeded|suspicious|unexpected access/, risk: "Medium", action: "Warn", reason: "The event suggests unusual or repeated behaviour that merits review." },
+      { id: "R-06", test: /timeout|network|offline|fetch failed|connection|dns|storage|save failed/, risk: "Low", action: "Allow", reason: "The event resembles a routine availability or local storage issue." }
+    ];
+    const matched = rules.find(rule => rule.test.test(text));
+    if (matched) return { risk: matched.risk, action: matched.action, rule: matched.id, reason: matched.reason };
+    if (senderSeverity === "critical") return { risk: "High", action: "Require approval", rule: "R-07", reason: "The event source marked this event critical; the prototype cannot independently verify that label." };
+    if (senderSeverity === "warning" || event.category === "Error") return { risk: "Medium", action: "Warn", rule: "R-08", reason: "The event was marked as a warning or error and should be reviewed." };
+    return { risk: "Low", action: "Allow", rule: "R-09", reason: "No higher-risk pattern matched the available event details." };
+  }
+
   function appendActivity(event) {
     const safeText = (value, fallback, max) => String(value == null ? fallback : value).trim().slice(0, max);
     const category = ACTIVITY_CATEGORIES.includes(event.category) ? event.category : "Security";
@@ -67,6 +85,7 @@
       result: safeText(event.result, "No result details supplied.", 240),
       time: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
     };
+    entry.assessment = assessSecurityEvent(entry);
     state.logs.unshift(entry);
     state.logs = state.logs.slice(0, 100);
     return entry;
@@ -146,6 +165,28 @@
     $("#emergencyButton").textContent = state.stopped ? "RESUME PROTOTYPE" : "ACTIVATE STOP";
     $("#emergencyButton").classList.toggle("active", state.stopped);
     document.body.classList.toggle("gateway-stopped", state.stopped);
+
+    const latestAssessment = state.logs[0] && state.logs[0].assessment;
+    const riskEl = $("#rulesRisk");
+    const titleEl = $("#rulesTitle");
+    const reasonEl = $("#rulesReason");
+    const triggerEl = $("#rulesTrigger");
+    const actionEl = $("#rulesAction");
+    if (latestAssessment) {
+      riskEl.textContent = latestAssessment.risk.toUpperCase() + " RISK";
+      riskEl.className = "rules-risk " + latestAssessment.risk.toLowerCase();
+      titleEl.textContent = "Latest event: " + (state.logs[0].title || "Activity recorded");
+      reasonEl.textContent = latestAssessment.reason;
+      triggerEl.textContent = "Triggered rule: " + latestAssessment.rule;
+      actionEl.textContent = "Recommended response: " + latestAssessment.action;
+    } else {
+      riskEl.textContent = "WAITING";
+      riskEl.className = "rules-risk low";
+      titleEl.textContent = "No event assessed yet";
+      reasonEl.textContent = "When an event is recorded, its assessment will appear here.";
+      triggerEl.textContent = "Rule: —";
+      actionEl.textContent = "Recommendation: —";
+    }
 
     const list = $("#activityList");
     list.replaceChildren();
