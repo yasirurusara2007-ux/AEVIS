@@ -194,3 +194,10 @@ body[data-mode="light"] .activity-status.disabled{background:#fff0f2;color:#a13c
 @media(max-width:430px){.topbar-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}.accent-toggle{padding:7px 8px;font-size:10px}.accent-select{max-width:104px;padding:7px 4px;font-size:10px}}
 
 body[data-accent="red"]{--accent:#ff496c;--accent-strong:#ff174f;--accent-soft:#4a1426;--accent-border:#a52b4b}
+
+
+/* Header alignment and restored navy-blue night background */
+.topbar-actions{margin-left:auto;justify-content:flex-end}
+body[data-mode="dark"]{
+  background:linear-gradient(145deg,#0a2b5b 0%,#071a38 52%,#06132b 100%) !important;
+}
