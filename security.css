@@ -347,3 +347,5 @@ body[data-mode="light"] .security-alert-banner.high p{color:#80502e}
 .investigation-evidence li{font-size:10px;line-height:1.5;color:var(--muted);margin:4px 0;overflow-wrap:anywhere}
 .response-block{border:1px solid #a94355;background:#521c2a;color:#ffdce2}
 body[data-mode="light"] .response-block{background:#fff0f2;color:#9c3044;border-color:#e8bfc6}
+
+.alert-heading-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.notification-enable{border:1px solid var(--accent-border);background:var(--accent-soft);color:var(--text);border-radius:8px;padding:7px 9px;font-size:9px;font-weight:750;cursor:pointer}.notification-enable:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.response-risk.critical{color:#ff9baa;background:#35151e;border-color:#a94355}body[data-mode="light"] .response-risk.critical{background:#fff0f2;color:#9c3044;border-color:#e8bfc6}
