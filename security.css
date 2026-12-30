@@ -739,3 +739,66 @@ body[data-mode="light"] .panel:before{opacity:.38}
   body[data-mode="light"] .mobile-sector-nav{background:linear-gradient(120deg,#fff,#edf5fa);border-color:#cbdde7}
   body[data-mode="light"] .mobile-sector-nav-links button{background:#edf5fa;border-color:#d2e2ea;color:#38596d}
 }
+
+
+/* Version 22 — clearer sector identities and richer ambient background */
+@media(max-width:900px){
+  .sector-card{
+    border-color:color-mix(in srgb,var(--sector) 48%,#29445a);
+    background:
+      radial-gradient(ellipse at 92% 12%,color-mix(in srgb,var(--sector) 22%,transparent),transparent 58%),
+      linear-gradient(115deg,color-mix(in srgb,var(--sector) 16%,#102438),#091827 82%);
+    box-shadow:inset 4px 0 var(--sector),0 9px 23px #0004,0 0 18px color-mix(in srgb,var(--sector) 9%,transparent);
+  }
+  .sector-access{--sector:#49c8ff}
+  .sector-monitor{--sector:#4ce0c0}
+  .sector-response{--sector:#ff7188}
+  .sector-data{--sector:#b69aff}
+  .sector-governance{--sector:#ffc766}
+  .sector-symbol{background:color-mix(in srgb,var(--sector) 19%,#0b1a29)}
+  .mobile-sector-nav-links button:nth-child(1){--nav-tone:#49c8ff}
+  .mobile-sector-nav-links button:nth-child(2){--nav-tone:#4ce0c0}
+  .mobile-sector-nav-links button:nth-child(3){--nav-tone:#ff7188}
+  .mobile-sector-nav-links button:nth-child(4){--nav-tone:#b69aff}
+  .mobile-sector-nav-links button:nth-child(5){--nav-tone:#ffc766}
+  .mobile-sector-nav-links button{
+    border-color:color-mix(in srgb,var(--nav-tone) 48%,#28506a);
+    color:var(--nav-tone);
+    background:linear-gradient(155deg,color-mix(in srgb,var(--nav-tone) 17%,#0b1c2b),#0b1c2b);
+    box-shadow:inset 0 2px color-mix(in srgb,var(--nav-tone) 24%,transparent);
+  }
+  body[data-mode="light"] .sector-card{
+    background:radial-gradient(ellipse at 92% 12%,color-mix(in srgb,var(--sector) 20%,transparent),transparent 58%),linear-gradient(115deg,color-mix(in srgb,var(--sector) 12%,#fff),#f0f5f9 82%);
+    box-shadow:inset 4px 0 var(--sector),0 7px 17px #24465b18;
+  }
+  body[data-mode="light"] .mobile-sector-nav-links button{
+    color:color-mix(in srgb,var(--nav-tone) 72%,#173047);
+    background:linear-gradient(155deg,color-mix(in srgb,var(--nav-tone) 16%,#fff),#edf4f8);
+    border-color:color-mix(in srgb,var(--nav-tone) 40%,#d2e2ea);
+  }
+}
+/* More visible layered lighting, restrained so the phone stays responsive */
+body[data-mode="dark"]{
+  background-image:
+    radial-gradient(ellipse 620px 440px at 88% 5%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 72%),
+    radial-gradient(ellipse 520px 520px at 2% 48%,#167fc044,transparent 72%),
+    radial-gradient(ellipse 700px 420px at 58% 96%,#2259a044,transparent 76%),
+    radial-gradient(ellipse 340px 260px at 48% 38%,#1a477022,transparent 75%),
+    linear-gradient(125deg,#040b18 0%,#0a2140 47%,#050d1c 100%) !important;
+  background-size:140% 140%;
+  animation:aevisAmbientShift 24s ease-in-out infinite alternate;
+}
+@keyframes aevisAmbientShift{
+  from{background-position:0% 0%,0% 50%,100% 100%,50% 35%,0% 0%}
+  to{background-position:100% 25%,35% 70%,65% 75%,65% 55%,100% 100%}
+}
+body[data-mode="light"]{
+  background-image:
+    radial-gradient(ellipse 620px 440px at 88% 5%,#8bdcf066,transparent 72%),
+    radial-gradient(ellipse 520px 520px at 2% 48%,#9ac9ef66,transparent 72%),
+    radial-gradient(ellipse 700px 420px at 58% 96%,#a8c8ee66,transparent 76%),
+    linear-gradient(125deg,#eaf3fa 0%,#fbfdff 48%,#e5eff8 100%) !important;
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-mode="dark"]{animation:none}
+}
