@@ -16,7 +16,7 @@ This milestone must not imply that a browser prototype can secure external appli
 - The Security Gateway already exposes `window.AEVISActivity` and listens for the `aevis:activity` browser event. These are activity-recording interfaces only.
 - Security preferences, risk assessments, approval decisions, and audit records are currently local browser-prototype data.
 - The existing Activity bridge does not authorise or block an action.
-- The Security Gateway and Main Assistant currently run as separate pages in the same web project. They do not share a trusted backend security service.
+- The Security Gateway and Main Assistant currently run as separate pages in the same web project. They do not share a trusted backend security service. The Main Assistant currently emits browser-local events; these do not automatically reach the separately opened Security Gateway dashboard.
 
 ## 3. Target architecture
 
@@ -194,7 +194,7 @@ Rules:
 
 1. Freeze and document the versioned event schema.
 2. Add and load the standalone v1.0 Security Gateway Client adapter; keep it fail-closed and non-authoritative.
-3. Connect Main Assistant lifecycle events to the Activity Event Interface.
+3. Connect Main Assistant lifecycle events to the Activity Event Interface. (Implemented for the current web prototype; events contain no message text.)
 4. Introduce permission checks around real tool adapters.
 5. Add approval requests and execution-time decision validation.
 6. Move authoritative policy, approval state, credentials, and audit storage into trusted native/backend services.
@@ -206,7 +206,7 @@ Rules:
 |---|---|
 | Activity event recording | Prototype interface exists |
 | Versioned event contract | v1.0 client-side envelope implemented; local-only |
-| Main Assistant event connection | Client module loaded by Main Assistant; event forwarding remains browser-local |
+| Main Assistant event connection | User-message start, response completion/failure, pending-response cancellation, and conversation-clear events are emitted through the v1.0 client; browser-local only |
 | Permission check interface | v1.0 client stub implemented; returns deny until trusted service exists |
 | Trusted permission enforcement | Not implemented |
 | Approval UI records | Local prototype only; client stub reports service unavailable |
