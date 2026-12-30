@@ -1,0 +1,226 @@
+# AEVIS Security Gateway — Integration Readiness
+
+Status: Architecture preparation only  
+Target branch: `security-gateway-milestone-1`  
+Current implementation: Browser-based prototype; no production security enforcement.
+
+## 1. Purpose
+
+Prepare stable, versioned integration contracts between the AEVIS Main Assistant and the Security Gateway before connecting real task execution, agents, tools, native Android permissions, or a backend.
+
+This milestone must not imply that a browser prototype can secure external applications, network requests, device storage, or backend services.
+
+## 2. Current baseline
+
+- The Main Assistant is currently a small browser prototype. Its response logic is local and rule-based; it does not yet have a real task planner, agent coordinator, tool execution engine, or provider API connection.
+- The Security Gateway already exposes `window.AEVISActivity` and listens for the `aevis:activity` browser event. These are activity-recording interfaces only.
+- Security preferences, risk assessments, approval decisions, and audit records are currently local browser-prototype data.
+- The existing Activity bridge does not authorise or block an action.
+- The Security Gateway and Main Assistant currently run as separate pages in the same web project. They do not share a trusted backend security service.
+
+## 3. Target architecture
+
+```text
+AEVIS Main Assistant
+  -> Task Planner / Reasoning
+  -> Agent Coordinator
+  -> Security Gateway Client (versioned integration contract)
+       -> Permission Check
+       -> Risk Assessment
+       -> Approval Request / Decision
+       -> Security Event & Audit
+  -> Execution Adapter
+  -> Result Verification
+  -> Completion Report
+
+Trusted Security Service (future native app/backend)
+  -> authoritative policy and permission decisions
+  -> approval state and identity verification
+  -> protected audit storage
+  -> credential/session controls
+```
+
+The Security Gateway Client is an integration boundary, not the ultimate security authority. In production, security-sensitive decisions must be enforced by trusted native/backend components immediately before execution, not only by UI checks.
+
+## 4. Integration points
+
+### A. Activity Event Interface
+
+Purpose: let the Main Assistant, agents, tools, and security components report lifecycle events to the Gateway.
+
+Current prototype entry points:
+- `window.AEVISActivity.record(event)`
+- `taskStarted(data)`
+- `agentAction(data)`
+- `toolAction(data)`
+- `error(data)`
+- `securityEvent(data)`
+- Browser custom event: `aevis:activity`
+
+Recommended versioned event envelope:
+
+```js
+{
+  schemaVersion: "1.0",
+  eventId: "unique-event-id",
+  timestamp: "ISO-8601 UTC timestamp",
+  category: "Assistant | Agent | Tool | Error | Security | Access | Provider | Emergency | Settings",
+  type: "task.started",
+  source: {
+    component: "main-assistant",
+    instanceId: "runtime-instance-id"
+  },
+  taskId: "optional-task-id",
+  agentId: "optional-agent-id",
+  actionId: "optional-action-id",
+  severity: "info | warning | critical",
+  status: "started | succeeded | failed | blocked | pending | recorded",
+  title: "Short human-readable summary",
+  detail: "Sanitised, non-secret detail",
+  result: "Optional safe outcome summary",
+  correlationId: "optional-trace-id"
+}
+```
+
+Rules:
+- Treat all event fields as untrusted input; validate types, lengths, enums, and timestamps.
+- Never put passwords, API keys, access tokens, private file contents, or unnecessary personal data in event details.
+- Use stable event IDs and correlation IDs to support deduplication and task tracing.
+- An event is evidence for monitoring, not proof that an action was authorised or blocked.
+- Do not allow event text to set authoritative risk or permission decisions.
+
+### B. Permission Check Interface
+
+Purpose: check whether a component may access a resource or perform an operation before it attempts the operation.
+
+Planned client contract:
+
+```ts
+type PermissionCheckRequest = {
+  schemaVersion: "1.0";
+  requestId: string;
+  actor: { type: "assistant" | "agent" | "tool"; id: string };
+  resource: { type: string; id?: string; sensitivity: "normal" | "sensitive" | "critical" };
+  operation: "read" | "create" | "edit" | "delete" | "share" | "execute";
+  purpose: string;
+  taskId?: string;
+};
+
+type PermissionCheckResult = {
+  decision: "allow" | "deny" | "approval_required";
+  reasonCode: string;
+  policyVersion: string;
+  expiresAt?: string;
+  approvalRequestId?: string;
+};
+```
+
+Rules:
+- Default to deny when the permission service is unavailable, the response is invalid, or the policy cannot be verified for a sensitive operation.
+- Permission is scoped to actor, resource, operation, purpose, and task; do not treat a broad agent permission as unlimited access.
+- Temporary grants must expire and be checked at execution time.
+- Re-check immediately before the protected operation to reduce time-of-check/time-of-use gaps.
+- Permanent preference does not remove approval requirements for sensitive or consequential actions.
+- Agents cannot create or expand their own permissions.
+
+### C. Security Approval Interface
+
+Purpose: pause a sensitive or consequential operation until the user makes an explicit decision.
+
+Planned lifecycle:
+1. Assistant requests an approval using a unique request ID.
+2. Gateway records the request and presents the user with the exact action, data scope, destination, and consequences.
+3. User chooses approve, reject, or defer.
+4. Trusted service records the decision and returns a signed or otherwise verifiable decision reference.
+5. Execution layer validates the decision, scope, expiry, and one-time use before proceeding.
+6. Final outcome is recorded as a separate activity event.
+
+Rules:
+- Approval is bound to the exact action, actor, resource, destination, and parameters shown to the user.
+- Any material change invalidates the approval and requires a new request.
+- No response, timeout, malformed response, or expired approval means do not execute.
+- Approval UI state in the current prototype is only a local record and must never be treated as production authorisation.
+- Payment, external sending/sharing, publishing, important deletion, and other irreversible actions require explicit confirmation at execution time.
+
+### D. Security Decision & Audit Interface
+
+Purpose: return an explainable policy decision and preserve a traceable record of the decision and outcome.
+
+Planned decision envelope:
+
+```json
+{
+  "schemaVersion": "1.0",
+  "decisionId": "unique-decision-id",
+  "requestId": "original-request-id",
+  "decision": "allow | deny | approval_required",
+  "riskLevel": "low | medium | high | critical",
+  "reasonCode": "POLICY_REASON_CODE",
+  "policyVersion": "policy-version",
+  "createdAt": "ISO-8601 UTC timestamp",
+  "approvalRequestId": null
+}
+```
+
+Rules:
+- Record request, decision, approval, execution attempt, and final outcome as distinct events.
+- Preserve actor, task, action, resource, destination, policy version, and correlation identifiers where applicable.
+- Audit records must be append-oriented and protected from modification by ordinary agents.
+- The production audit store must not rely solely on browser localStorage.
+- Provide safe user-facing reasons without leaking secrets or sensitive data.
+
+## 5. Trust boundaries
+
+- Main Assistant and agent code are requesters, not policy authorities.
+- Tool adapters must not bypass the Security Gateway Client.
+- The client-side UI is not a security boundary; native Android/backend enforcement is required.
+- API keys and provider credentials must remain in protected storage and must never be sent to browser logs or activity events.
+- The execution layer must reject stale, replayed, mismatched, or expired approval references.
+- Emergency stop and revocation must be enforced by the trusted execution/backend layer; hiding or disabling UI controls is insufficient.
+
+## 6. Failure behaviour
+
+| Condition | Required behaviour |
+|---|---|
+| Security service unavailable | Deny sensitive/consequential action; allow only explicitly classified safe local operations |
+| Permission missing or expired | Deny and explain the missing permission |
+| Approval pending, rejected, or expired | Do not execute |
+| Invalid or mismatched decision | Deny and record a security error |
+| Duplicate event | Deduplicate by event ID where supported |
+| Audit write failure | Do not silently claim the action was audited; apply the configured fail-safe policy |
+| Emergency stop active | Stop new protected actions and invoke trusted revocation/stop controls |
+
+## 7. Integration sequence
+
+1. Freeze and document the versioned event schema.
+2. Add a standalone Security Gateway Client adapter with no authority to bypass policy.
+3. Connect Main Assistant lifecycle events to the Activity Event Interface.
+4. Introduce permission checks around real tool adapters.
+5. Add approval requests and execution-time decision validation.
+6. Move authoritative policy, approval state, credentials, and audit storage into trusted native/backend services.
+7. Test denial, timeout, replay, expiry, revocation, duplicate events, and audit failure paths.
+
+## 8. Readiness status
+
+| Capability | Current state |
+|---|---|
+| Activity event recording | Prototype interface exists |
+| Versioned event contract | Defined in this document; not implemented |
+| Main Assistant event connection | Not connected |
+| Permission check interface | Design only |
+| Trusted permission enforcement | Not implemented |
+| Approval UI records | Local prototype only |
+| Trusted approval validation | Not implemented |
+| Security decision API | Design only |
+| Protected audit service | Not implemented |
+| Native Android/backend enforcement | Not implemented |
+
+## 9. Acceptance criteria for this readiness milestone
+
+- Integration contracts are versioned and documented.
+- Existing prototype behaviour remains unchanged.
+- Main Assistant and Security Gateway responsibilities are clearly separated.
+- Sensitive actions have a defined deny-by-default failure path.
+- Approval cannot be reused for a changed action or replayed after expiry.
+- No claim is made that local browser settings provide real security.
+- The design supports later native Android and backend integration without coupling the Main Assistant directly to dashboard UI code.
