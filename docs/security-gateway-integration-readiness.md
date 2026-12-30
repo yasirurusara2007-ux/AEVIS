@@ -193,7 +193,7 @@ Rules:
 ## 7. Integration sequence
 
 1. Freeze and document the versioned event schema.
-2. Add a standalone Security Gateway Client adapter with no authority to bypass policy.
+2. Add and load the standalone v1.0 Security Gateway Client adapter; keep it fail-closed and non-authoritative.
 3. Connect Main Assistant lifecycle events to the Activity Event Interface.
 4. Introduce permission checks around real tool adapters.
 5. Add approval requests and execution-time decision validation.
@@ -205,13 +205,13 @@ Rules:
 | Capability | Current state |
 |---|---|
 | Activity event recording | Prototype interface exists |
-| Versioned event contract | Defined in this document; not implemented |
-| Main Assistant event connection | Not connected |
-| Permission check interface | Design only |
+| Versioned event contract | v1.0 client-side envelope implemented; local-only |
+| Main Assistant event connection | Client module loaded by Main Assistant; event forwarding remains browser-local |
+| Permission check interface | v1.0 client stub implemented; returns deny until trusted service exists |
 | Trusted permission enforcement | Not implemented |
-| Approval UI records | Local prototype only |
+| Approval UI records | Local prototype only; client stub reports service unavailable |
 | Trusted approval validation | Not implemented |
-| Security decision API | Design only |
+| Security decision API | Client validation stub implemented; no trusted validator connected |
 | Protected audit service | Not implemented |
 | Native Android/backend enforcement | Not implemented |
 
