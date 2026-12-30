@@ -1,11 +1,12 @@
 
-const CACHE_NAME = "aevis-cache-v1";
+const CACHE_NAME = "aevis-cache-v2";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
+  "./security-client.js?v=1.0",
   "./manifest.json"
 ];
 
