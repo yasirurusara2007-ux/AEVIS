@@ -35,7 +35,7 @@
     </header>
 
     <nav class="mobile-sector-nav" id="mobileSectorNav" aria-label="Security workspace navigation">
-      <button class="sector-navigation-toggle" id="sectorNavigationToggle" type="button" aria-expanded="false" aria-controls="sectorNavigationMenu">☰ Navigation bar <span aria-hidden="true">⌄</span></button>
+      <button class="sector-navigation-toggle" id="sectorNavigationToggle" type="button" aria-expanded="false" aria-controls="sectorNavigationMenu"><span class="nav-toggle-title">☰ Navigation bar</span><small id="activeSectorLabel">MAIN · ALL SECTORS</small><span class="nav-toggle-arrow" aria-hidden="true">⌄</span></button>
       <div class="mobile-sector-nav-links" id="sectorNavigationMenu" hidden>
         <button type="button" data-open-sector="all">00 Main · All sectors</button>
         <button type="button" data-open-sector="access">01 Access & Identity</button>
@@ -285,6 +285,8 @@
           button.setAttribute("aria-pressed", String(active));
           button.setAttribute("aria-label", sectorNames[button.dataset.openSector] || button.textContent.trim());
         });
+        const activeLabel = document.getElementById("activeSectorLabel");
+        if (activeLabel) activeLabel.textContent = (sectorNames[sector] || "All sectors").toUpperCase();
         if (sectorMenu) sectorMenu.hidden = true;
         if (sectorToggle) sectorToggle.setAttribute("aria-expanded","false");
         window.scrollTo({top:0,behavior:"smooth"});
