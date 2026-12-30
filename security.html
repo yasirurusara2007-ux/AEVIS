@@ -356,7 +356,22 @@
         mobileToggle.setAttribute("aria-expanded",String(!open));
         mobileMenu.hidden=open;
       });
-      showSector("all");
+      function resetToAllSectors() {
+        // A fresh load or browser refresh always starts on the complete dashboard.
+        if (desktopNav) desktopNav.hidden = true;
+        if (desktopToggle) desktopToggle.setAttribute("aria-expanded","false");
+        document.querySelectorAll(".sidebar-subtopics").forEach(list => list.hidden = true);
+        document.querySelectorAll("[data-sidebar-sector]").forEach(button => {
+          button.classList.remove("expanded");
+          const mark = button.querySelector("i");
+          if (mark) mark.textContent = "＋";
+        });
+        document.querySelectorAll(".sidebar-subtopic").forEach(link => link.classList.remove("active"));
+        showSector("all", false);
+      }
+      resetToAllSectors();
+      // Also reset after a browser restores this page from its back-forward cache.
+      window.addEventListener("pageshow", resetToAllSectors);
     })();
   </script>
   <script src="security.js?v=securitysuite25"></script>
