@@ -1,4 +1,4 @@
-
+ 
 /* ==========================================
    AEVIS PROTOTYPE 0.2
    VERSION 4.0
@@ -23,6 +23,31 @@ const MEMORY_KEY = "AEVIS_CONVERSATION_MEMORY";
 
 let conversation = [];
 let pendingReplyTimer = null;
+
+// SECURITY ACTIVITY INTEGRATION
+
+let activeTaskId = null;
+
+function emitSecurityActivity(input) {
+  const client = window.AEVISSecurityClient;
+
+  if (!client || typeof client.emitActivity !== "function") {
+    return { accepted: false, reason: "SECURITY_CLIENT_UNAVAILABLE" };
+  }
+
+  try {
+    return client.emitActivity({
+      source: {
+        component: "main-assistant",
+        instanceId: "aevis-web-prototype"
+      },
+      ...input
+    });
+  } catch (error) {
+    console.warn("AEVIS security activity could not be emitted:", error);
+    return { accepted: false, reason: "CLIENT_ERROR" };
+  }
+}
 
 // MEMORY STATUS
 
@@ -168,6 +193,17 @@ function sendMessage() {
   if (userMessage === "" || sendButton.disabled) return;
 
   const userTime = getTime();
+  activeTaskId = "task-" + Date.now().toString(36);
+
+  emitSecurityActivity({
+    category: "Assistant",
+    type: "assistant.task.started",
+    taskId: activeTaskId,
+    severity: "info",
+    status: "Running",
+    title: "Assistant message started",
+    detail: "A new user message was received. Message content was not included."
+  });
 
   conversation.push({
     text: userMessage,
@@ -189,25 +225,50 @@ function sendMessage() {
   sendButton.disabled = true;
 
   pendingReplyTimer = setTimeout(function() {
-    const reply = getReply(userMessage);
-    const replyTime = getTime();
+    try {
+      const reply = getReply(userMessage);
+      const replyTime = getTime();
 
-    thinking.remove();
+      thinking.remove();
 
-    conversation.push({
-      text: reply,
-      sender: "assistant",
-      time: replyTime
-    });
+      conversation.push({
+        text: reply,
+        sender: "assistant",
+        time: replyTime
+      });
 
-    saveMemory();
-    addMessage(reply, "assistant", replyTime);
+      saveMemory();
+      addMessage(reply, "assistant", replyTime);
 
-    sendButton.disabled = false;
-    messageInput.focus();
+      emitSecurityActivity({
+        category: "Assistant",
+        type: "assistant.response.completed",
+        taskId: activeTaskId,
+        severity: "info",
+        status: "Completed",
+        title: "Assistant response completed",
+        detail: "AEVIS generated a response. Message content was not included."
+      });
+    } catch (error) {
+      thinking.remove();
 
-    pendingReplyTimer = null;
+      emitSecurityActivity({
+        category: "Error",
+        type: "assistant.response.failed",
+        taskId: activeTaskId,
+        severity: "warning",
+        status: "Failed",
+        title: "Assistant response failed",
+        detail: "An error occurred while generating the assistant response."
+      });
 
+      console.error("AEVIS response generation failed:", error);
+    } finally {
+      sendButton.disabled = false;
+      messageInput.focus();
+      pendingReplyTimer = null;
+      activeTaskId = null;
+    }
   }, 1000);
 }
 
@@ -234,6 +295,18 @@ clearChatButton.addEventListener("click", function() {
     if (pendingReplyTimer !== null) {
       clearTimeout(pendingReplyTimer);
       pendingReplyTimer = null;
+
+      emitSecurityActivity({
+        category: "Assistant",
+        type: "assistant.task.cancelled",
+        taskId: activeTaskId,
+        severity: "info",
+        status: "Cancelled",
+        title: "Pending assistant response cancelled",
+        detail: "The pending response was cancelled because the conversation was cleared."
+      });
+
+      activeTaskId = null;
     }
 
     conversation = [];
@@ -243,6 +316,15 @@ clearChatButton.addEventListener("click", function() {
     chat.innerHTML = "";
     sendButton.disabled = false;
     messageInput.focus();
+
+    emitSecurityActivity({
+      category: "Assistant",
+      type: "conversation.cleared",
+      severity: "info",
+      status: "Completed",
+      title: "Conversation cleared",
+      detail: "The local conversation history was cleared by the user."
+    });
   }
 });
 
