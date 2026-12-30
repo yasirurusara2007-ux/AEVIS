@@ -31,7 +31,7 @@
     <header class="topbar">
       <a class="back-link" href="index.html" aria-label="Back to AEVIS">← AEVIS</a>
       <span class="topbar-context">PROTECTION CENTER <i></i> CONTROL PANEL</span>
-      <div class="topbar-actions"><button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to daylight mode">☀ Daylight</button><button class="accent-toggle" id="accentToggle" type="button" aria-expanded="false" aria-controls="accentSelect">Accent colour</button><select class="accent-select" id="accentSelect" aria-label="Dashboard accent colour" hidden><option value="blue">Blue accent</option><option value="cyan">Cyan accent</option><option value="violet">Violet accent</option><option value="green">Green accent</option><option value="red">Neon red accent</option></select></div>
+      <div class="topbar-actions"><button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to daylight mode">☀ Daylight</button><button class="accent-toggle" id="accentToggle" type="button" aria-expanded="false" aria-controls="accentSelect">Accent colour</button><select class="accent-select" id="accentSelect" aria-label="Dashboard accent colour" hidden><option value="cyan">Cyan accent</option><option value="green">Deep green accent</option><option value="violet">Purple accent</option><option value="pink">Pink accent</option><option value="orange">Orange accent</option></select></div>
     </header>
 
     <nav class="mobile-sector-nav" id="mobileSectorNav" aria-label="Security workspace navigation">
@@ -275,6 +275,7 @@
       let activeSector = "access";
       function showSector(sector) {
         activeSector = sector;
+        document.body.dataset.sectorAccent = sector;
         document.querySelectorAll("[data-sector]").forEach(panel => {
           panel.hidden = mobileOnly.matches && sector !== "all" && panel.dataset.sector !== sector;
         });
@@ -300,7 +301,10 @@
       });
       function syncMobileLayout() {
         if (mobileOnly.matches) showSector(activeSector);
-        else document.querySelectorAll("[data-sector]").forEach(panel => panel.hidden = false);
+        else {
+          delete document.body.dataset.sectorAccent;
+          document.querySelectorAll("[data-sector]").forEach(panel => panel.hidden = false);
+        }
       }
       if (mobileOnly.addEventListener) mobileOnly.addEventListener("change", syncMobileLayout);
       else if (mobileOnly.addListener) mobileOnly.addListener(syncMobileLayout);
