@@ -1,7 +1,7 @@
 /* =====================================================
    AEVIS SECURITY GATEWAY CLIENT
    Integration contract: v1.0
-   Readiness adapter only — no trusted security service.
+   Browser prototype bridge — not a trusted security service.
 ===================================================== */
 (function () {
   "use strict";
@@ -10,6 +10,7 @@
 
   const CONTRACT_VERSION = "1.0";
   const MAX_TEXT = 240;
+  const ACTIVITY_BRIDGE_KEY = "AEVIS_SECURITY_ACTIVITY_BRIDGE_V1";
   let sequence = 0;
 
   function text(value, fallback) {
@@ -46,12 +47,27 @@
       correlationId: text(input.correlationId, "")
     };
 
-    // Browser-local notification only. This does not transmit to another page,
-    // tab, device, server, or the Security Gateway dashboard.
+    // Same-page event path.
     window.dispatchEvent(new CustomEvent("aevis:security:activity", { detail: event }));
     window.dispatchEvent(new CustomEvent("aevis:activity", { detail: event }));
 
-    return { accepted: true, eventId: event.eventId, schemaVersion: CONTRACT_VERSION };
+    // Same-origin cross-tab/page bridge. The Security Gateway listens for
+    // the storage event. This is a convenience transport, never an authority.
+    let crossTabAccepted = false;
+    try {
+      localStorage.setItem(ACTIVITY_BRIDGE_KEY, JSON.stringify(event));
+      crossTabAccepted = true;
+    } catch (error) {
+      console.warn("AEVIS cross-tab activity bridge unavailable:", error);
+    }
+
+    return {
+      accepted: true,
+      eventId: event.eventId,
+      schemaVersion: CONTRACT_VERSION,
+      transport: crossTabAccepted ? "same-origin-localstorage-event" : "browser-local-events-only",
+      crossTabAccepted
+    };
   }
 
   async function checkPermission(request) {
@@ -76,7 +92,6 @@
   }
 
   function validateDecision() {
-    // No client-generated or local UI decision is trusted as authorisation.
     return { valid: false, reasonCode: "TRUSTED_DECISION_VALIDATOR_NOT_CONNECTED" };
   }
 
@@ -87,7 +102,7 @@
       trustedSecurityService: "not-connected",
       permissionEnforcement: "not-available",
       approvalValidation: "not-available",
-      activityTransport: "browser-local-events-only"
+      activityTransport: "same-origin-localstorage-event-and-browser-local-events"
     });
   }
 
@@ -100,5 +115,5 @@
     getStatus
   });
 
-  console.info("AEVIS Security Gateway Client v" + CONTRACT_VERSION + " ready (readiness-only).");
+  console.info("AEVIS Security Gateway Client v" + CONTRACT_VERSION + " ready (browser bridge only).");
 })();
