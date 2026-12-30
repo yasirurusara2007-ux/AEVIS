@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06101f">
   <title>AEVIS · Security Gateway</title>
-  <link rel="stylesheet" href="security.css?v=securitysuite24">
+  <link rel="stylesheet" href="security.css?v=securitysuite25">
 </head>
 <body>
   <main class="app-shell">
@@ -34,14 +34,14 @@
       <div class="topbar-actions"><button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to daylight mode">☀ Daylight</button><button class="accent-toggle" id="accentToggle" type="button" aria-expanded="false" aria-controls="accentSelect">Accent colour</button><select class="accent-select" id="accentSelect" aria-label="Dashboard accent colour" hidden><option value="blue">Blue accent</option><option value="cyan">Cyan accent</option><option value="violet">Violet accent</option><option value="green">Green accent</option><option value="red">Neon red accent</option></select></div>
     </header>
 
-    <nav class="mobile-sector-nav" id="mobileSectorNav" aria-label="Security workspace sectors">
-      <span class="mobile-sector-nav-label">WORKSPACE</span>
-      <div class="mobile-sector-nav-links">
-        <button type="button" data-open-sector="access">01 Access</button>
-        <button type="button" data-open-sector="monitor">02 Monitor</button>
-        <button type="button" data-open-sector="response">03 Response</button>
-        <button type="button" data-open-sector="data">04 Data</button>
-        <button type="button" data-open-sector="governance">05 Controls</button>
+    <nav class="mobile-sector-nav" id="mobileSectorNav" aria-label="Security workspace navigation">
+      <button class="sector-navigation-toggle" id="sectorNavigationToggle" type="button" aria-expanded="false" aria-controls="sectorNavigationMenu">☰ Navigation <span aria-hidden="true">⌄</span></button>
+      <div class="mobile-sector-nav-links" id="sectorNavigationMenu" hidden>
+        <button type="button" data-open-sector="access">01 Access & Identity</button>
+        <button type="button" data-open-sector="monitor">02 Monitoring & Intelligence</button>
+        <button type="button" data-open-sector="response">03 Response & Incidents</button>
+        <button type="button" data-open-sector="data">04 Data & Recovery</button>
+        <button type="button" data-open-sector="governance">05 Security Controls & Health</button>
       </div>
     </nav>
 
@@ -263,6 +263,8 @@
       const toggle = document.getElementById("mobileNavToggle");
       const nav = document.getElementById("dashboardNav");
       const mobileNav = document.getElementById("mobileSectorNav");
+      const sectorToggle = document.getElementById("sectorNavigationToggle");
+      const sectorMenu = document.getElementById("sectorNavigationMenu");
       const mobileOnly = window.matchMedia("(max-width: 1100px)");
       const sectorNames = {
         access:"Access & Identity", monitor:"Monitoring & Intelligence",
@@ -275,12 +277,19 @@
         document.querySelectorAll("[data-sector]").forEach(panel => {
           panel.hidden = mobileOnly.matches && panel.dataset.sector !== sector;
         });
-        if (mobileNav) mobileNav.querySelectorAll("[data-open-sector]").forEach(button => {
+        if (sectorToggle && sectorMenu) sectorToggle.addEventListener("click", () => {
+        const expanded = sectorToggle.getAttribute("aria-expanded") === "true";
+        sectorToggle.setAttribute("aria-expanded",String(!expanded));
+        sectorMenu.hidden = expanded;
+      });
+      if (mobileNav) mobileNav.querySelectorAll("[data-open-sector]").forEach(button => {
           const active = button.dataset.openSector === sector;
           button.classList.toggle("active", active);
           button.setAttribute("aria-pressed", String(active));
           button.setAttribute("aria-label", sectorNames[button.dataset.openSector] || button.textContent.trim());
         });
+        if (sectorMenu) sectorMenu.hidden = true;
+        if (sectorToggle) sectorToggle.setAttribute("aria-expanded","false");
         if (mobileOnly.matches) window.scrollTo({top:0,behavior:"smooth"});
       }
       if (mobileNav) mobileNav.querySelectorAll("[data-open-sector]").forEach(button => {
@@ -311,7 +320,7 @@
       }
     })();
   </script>
-  <script src="security.js?v=securitysuite24"></script>
-  <script src="security-advanced.js?v=securitysuite24"></script>
+  <script src="security.js?v=securitysuite25"></script>
+  <script src="security-advanced.js?v=securitysuite25"></script>
 </body>
 </html>
