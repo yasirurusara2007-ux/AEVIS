@@ -16,7 +16,7 @@ This milestone must not imply that a browser prototype can secure external appli
 - The Security Gateway already exposes `window.AEVISActivity` and listens for the `aevis:activity` browser event. These are activity-recording interfaces only.
 - Security preferences, risk assessments, approval decisions, and audit records are currently local browser-prototype data.
 - The existing Activity bridge does not authorise or block an action.
-- The Security Gateway and Main Assistant currently run as separate pages in the same web project. They do not share a trusted backend security service. The Main Assistant currently emits browser-local events; these do not automatically reach the separately opened Security Gateway dashboard.
+- The Security Gateway and Main Assistant currently run as separate pages in the same web project. They do not share a trusted backend security service. The Main Assistant and Gateway now have a same-origin, same-browser cross-tab activity bridge using the browser storage event. The dashboard must be open in another tab in the same browser profile to receive live events; events are not queued for later replay.
 
 ## 3. Target architecture
 
@@ -56,6 +56,7 @@ Current prototype entry points:
 - `error(data)`
 - `securityEvent(data)`
 - Browser custom event: `aevis:activity`
+- Same-origin cross-tab transport: `localStorage` key `AEVIS_SECURITY_ACTIVITY_BRIDGE_V1` (storage events only; live delivery while the dashboard tab is open)
 
 Recommended versioned event envelope:
 
@@ -195,10 +196,11 @@ Rules:
 1. Freeze and document the versioned event schema.
 2. Add and load the standalone v1.0 Security Gateway Client adapter; keep it fail-closed and non-authoritative.
 3. Connect Main Assistant lifecycle events to the Activity Event Interface. (Implemented for the current web prototype; events contain no message text.)
-4. Introduce permission checks around real tool adapters.
-5. Add approval requests and execution-time decision validation.
-6. Move authoritative policy, approval state, credentials, and audit storage into trusted native/backend services.
-7. Test denial, timeout, replay, expiry, revocation, duplicate events, and audit failure paths.
+4. Add a same-origin cross-tab transport so an open Security Gateway tab can receive live events. (Implemented as a browser convenience bridge; not trusted or durable.)
+5. Introduce permission checks around real tool adapters.
+6. Add approval requests and execution-time decision validation.
+7. Move authoritative policy, approval state, credentials, and audit storage into trusted native/backend services.
+8. Test denial, timeout, replay, expiry, revocation, duplicate events, and audit failure paths.
 
 ## 8. Readiness status
 
@@ -206,7 +208,8 @@ Rules:
 |---|---|
 | Activity event recording | Prototype interface exists |
 | Versioned event contract | v1.0 client-side envelope implemented; local-only |
-| Main Assistant event connection | User-message start, response completion/failure, pending-response cancellation, and conversation-clear events are emitted through the v1.0 client; browser-local only |
+| Main Assistant event connection | User-message start, response completion/failure, pending-response cancellation, and conversation-clear events are emitted through the v1.0 client; message text is excluded |
+| Cross-tab activity delivery | Same-origin localStorage storage-event bridge implemented; live only while the dashboard tab is open in the same browser profile; not a trusted/durable queue |
 | Permission check interface | v1.0 client stub implemented; returns deny until trusted service exists |
 | Trusted permission enforcement | Not implemented |
 | Approval UI records | Local prototype only; client stub reports service unavailable |
