@@ -11,7 +11,7 @@
   <main class="app-shell">
     <aside class="dashboard-sidebar" aria-label="Security Gateway navigation">
       <a class="sidebar-brand" href="index.html"><span class="brand-mark">A</span><span><b>AEVIS</b><small>SECURITY GATEWAY</small></span></a>
-      <div class="sidebar-label">WORKSPACE</div>
+      <div class="sidebar-label">NAVIGATION BAR</div>
       <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="dashboardNav">☰ Navigation</button>
       <nav class="dashboard-nav" id="dashboardNav" aria-label="Dashboard sections">
         <a href="#overview" class="active"><span class="nav-index">01</span>Gateway overview</a>
@@ -35,9 +35,9 @@
     </header>
 
     <nav class="mobile-sector-nav" id="mobileSectorNav" aria-label="Security workspace navigation">
-      <button class="sector-navigation-toggle" id="sectorNavigationToggle" type="button" aria-expanded="false" aria-controls="sectorNavigationMenu">☰ Navigation <span aria-hidden="true">⌄</span></button>
+      <button class="sector-navigation-toggle" id="sectorNavigationToggle" type="button" aria-expanded="false" aria-controls="sectorNavigationMenu">☰ Navigation bar <span aria-hidden="true">⌄</span></button>
       <div class="mobile-sector-nav-links" id="sectorNavigationMenu" hidden>
-        <button type="button" data-open-sector="all">All sectors</button>
+        <button type="button" data-open-sector="all">00 Main · All sectors</button>
         <button type="button" data-open-sector="access">01 Access & Identity</button>
         <button type="button" data-open-sector="monitor">02 Monitoring & Intelligence</button>
         <button type="button" data-open-sector="response">03 Response & Incidents</button>
@@ -277,7 +277,7 @@
         activeSector = sector;
         document.body.dataset.sectorAccent = sector;
         document.querySelectorAll("[data-sector]").forEach(panel => {
-          panel.hidden = mobileOnly.matches && sector !== "all" && panel.dataset.sector !== sector;
+          panel.hidden = sector !== "all" && panel.dataset.sector !== sector;
         });
         if (mobileNav) mobileNav.querySelectorAll("[data-open-sector]").forEach(button => {
           const active = button.dataset.openSector === sector;
@@ -287,7 +287,7 @@
         });
         if (sectorMenu) sectorMenu.hidden = true;
         if (sectorToggle) sectorToggle.setAttribute("aria-expanded","false");
-        if (mobileOnly.matches) window.scrollTo({top:0,behavior:"smooth"});
+        window.scrollTo({top:0,behavior:"smooth"});
       }
       if (sectorToggle && sectorMenu) {
         sectorToggle.addEventListener("click", () => {
@@ -300,11 +300,7 @@
         button.addEventListener("click", () => showSector(button.dataset.openSector));
       });
       function syncMobileLayout() {
-        if (mobileOnly.matches) showSector(activeSector);
-        else {
-          delete document.body.dataset.sectorAccent;
-          document.querySelectorAll("[data-sector]").forEach(panel => panel.hidden = false);
-        }
+        showSector(activeSector);
       }
       if (mobileOnly.addEventListener) mobileOnly.addEventListener("change", syncMobileLayout);
       else if (mobileOnly.addListener) mobileOnly.addListener(syncMobileLayout);
