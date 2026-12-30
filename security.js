@@ -86,17 +86,22 @@
     const safeText = (value, fallback, max) => String(value == null ? fallback : value).trim().slice(0, max);
     const category = ACTIVITY_CATEGORIES.includes(event.category) ? event.category : "Security";
     const severity = ["info", "warning", "critical"].includes(event.severity) ? event.severity : "info";
+    const eventSource = event.source && typeof event.source === "object"
+      ? event.source.component
+      : event.source;
+    const eventTimestamp = Date.parse(event.timestamp || "");
     const entry = {
       id: (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8),
+      sourceEventId: safeText(event.eventId, "", 100),
       title: safeText(event.title, "Activity recorded", 100),
       detail: safeText(event.detail, "No additional details provided.", 500),
       category,
       status: safeText(event.status, "Recorded", 32),
-      source: safeText(event.source, "AEVIS component", 64),
+      source: safeText(eventSource, "AEVIS component", 64),
       severity,
       result: safeText(event.result, "No result details supplied.", 240),
-      time: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }),
-      timestamp: Date.now()
+      time: new Date(Number.isFinite(eventTimestamp) ? eventTimestamp : Date.now()).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }),
+      timestamp: Number.isFinite(eventTimestamp) ? eventTimestamp : Date.now()
     };
     entry.assessment = assessSecurityEvent(entry);
     const profile = state.securityProfile || "normal";
@@ -120,8 +125,16 @@
   }
 
   function receiveExternalActivity(event) {
-    if (!event || typeof event !== "object" || state.stopped) return false;
-    const entry = appendActivity(event);
+    if (!event || typeof event !== "object" || Array.isArray(event) || state.stopped) return false;
+    if (event.schemaVersion && event.schemaVersion !== "1.0") return false;
+    if (event.eventId && state.logs.some(item => item.sourceEventId === event.eventId)) return false;
+    const safeEvent = {
+      ...event,
+      source: event.source && typeof event.source === "object"
+        ? event.source.component
+        : event.source
+    };
+    const entry = appendActivity(safeEvent);
     persist();
     announceSecurityAssessment(entry);
     return true;
@@ -138,7 +151,22 @@
     securityEvent: data => receiveExternalActivity({ ...data, category: "Security", severity: data && data.severity || "warning" })
   });
 
+  // Same-window event path plus same-origin cross-tab localStorage bridge.
   window.addEventListener("aevis:activity", event => receiveExternalActivity(event.detail));
+
+  const ACTIVITY_BRIDGE_KEY = "AEVIS_SECURITY_ACTIVITY_BRIDGE_V1";
+  window.addEventListener("storage", event => {
+    if (event.key !== ACTIVITY_BRIDGE_KEY || !event.newValue) return;
+    try {
+      const bridgedEvent = JSON.parse(event.newValue);
+      if (!bridgedEvent || bridgedEvent.schemaVersion !== "1.0" ||
+          typeof bridgedEvent.eventId !== "string" ||
+          typeof bridgedEvent.title !== "string") return;
+      receiveExternalActivity(bridgedEvent);
+    } catch (error) {
+      console.warn("Ignored invalid AEVIS activity bridge message.", error);
+    }
+  });
 
   function announceSecurityAssessment(entry) {
     const assessment = entry.assessment || assessSecurityEvent(entry);
