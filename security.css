@@ -726,3 +726,16 @@ body[data-mode="light"] .panel:before{opacity:.38}
   body[data-mode="light"] .mobile-sector-hub{background:linear-gradient(150deg,#ffffff,#edf5fa);border-color:#c9dce7;box-shadow:0 14px 32px #24465b18}
   body[data-mode="light"] .sector-card{background:linear-gradient(115deg,color-mix(in srgb,var(--sector) 10%,#f7fbfd),#edf4f8);border-color:color-mix(in srgb,var(--sector) 28%,#d7e5ec);box-shadow:inset 3px 0 var(--sector),0 6px 16px #24465b0c}
 }
+
+
+/* Compact mobile workspace navigation above the sector cards */
+.mobile-sector-nav{display:none}
+@media(max-width:900px){
+  .mobile-sector-nav{display:block;margin:0 0 13px;padding:10px 11px;border:1px solid #24465f;border-radius:13px;background:linear-gradient(120deg,#10283df2,#091827f7);box-shadow:0 10px 25px #0003,inset 0 1px #ffffff0b}
+  .mobile-sector-nav-label{display:block;margin:0 0 8px 2px;color:#75a8c0;font-size:8px;font-weight:900;letter-spacing:1.7px}
+  .mobile-sector-nav-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .mobile-sector-nav-links button{min-width:0;padding:8px 2px;border:1px solid #28506a;border-radius:8px;background:#0b1c2b;color:#b8d4e4;font-size:8px;font-weight:800;line-height:1.2}
+  .mobile-sector-nav-links button:active,.mobile-sector-nav-links button:focus-visible{outline:1px solid var(--accent);color:#eafaff;background:var(--accent-soft)}
+  body[data-mode="light"] .mobile-sector-nav{background:linear-gradient(120deg,#fff,#edf5fa);border-color:#cbdde7}
+  body[data-mode="light"] .mobile-sector-nav-links button{background:#edf5fa;border-color:#d2e2ea;color:#38596d}
+}
