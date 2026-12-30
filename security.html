@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06101f">
   <title>AEVIS · Security Gateway</title>
-  <link rel="stylesheet" href="security.css?v=securitysuite22">
+  <link rel="stylesheet" href="security.css?v=securitysuite23">
 </head>
 <body>
   <main class="app-shell">
@@ -61,18 +61,6 @@
         <button type="button" data-open-sector="governance">05 Controls</button>
       </div>
     </nav>
-    <section class="mobile-sector-hub" id="mobileSectorHub" aria-label="Security workspace sectors">
-      <div class="sector-hub-heading"><p class="eyebrow">YOUR SECURITY WORKSPACE</p><h2>Choose a sector</h2><p>Open one area at a time. Your settings and records stay saved.</p></div>
-      <div class="sector-grid">
-        <button class="sector-card sector-access" type="button" data-open-sector="access"><span class="sector-symbol">⌑</span><span class="sector-card-copy"><b>Access & Identity</b><small>Permissions, providers and trusted devices</small></span><span class="sector-arrow">↗</span></button>
-        <button class="sector-card sector-monitor" type="button" data-open-sector="monitor"><span class="sector-symbol">◉</span><span class="sector-card-copy"><b>Monitoring & Intelligence</b><small>Alerts, activity, risks and reports</small></span><span class="sector-arrow">↗</span></button>
-        <button class="sector-card sector-response" type="button" data-open-sector="response"><span class="sector-symbol">⬡</span><span class="sector-card-copy"><b>Response & Incidents</b><small>Approvals, incident cases and emergency stop</small></span><span class="sector-arrow">↗</span></button>
-        <button class="sector-card sector-data" type="button" data-open-sector="data"><span class="sector-symbol">▤</span><span class="sector-card-copy"><b>Data & Recovery</b><small>Encryption preferences, privacy and backups</small></span><span class="sector-arrow">↗</span></button>
-        <button class="sector-card sector-governance" type="button" data-open-sector="governance"><span class="sector-symbol">✧</span><span class="sector-card-copy"><b>Security Controls & Health</b><small>Protection profile and system health checks</small></span><span class="sector-arrow">↗</span></button>
-      </div>
-    </section>
-    <div class="mobile-sector-toolbar" id="mobileSectorToolbar" hidden><button type="button" id="sectorBackButton">← All sectors</button><span id="mobileSectorTitle">Workspace</span></div>
-
     <section class="status-card panel" id="overview" data-sector="access">
       <div class="section-heading">
         <div><p class="eyebrow">PROTECTION STATUS</p><h2>Gateway overview</h2></div>
@@ -272,39 +260,33 @@
     (() => {
       const toggle = document.getElementById("mobileNavToggle");
       const nav = document.getElementById("dashboardNav");
-      const hub = document.getElementById("mobileSectorHub");
-      const toolbar = document.getElementById("mobileSectorToolbar");
-      const title = document.getElementById("mobileSectorTitle");
-      const back = document.getElementById("sectorBackButton");
+      const mobileNav = document.getElementById("mobileSectorNav");
+      const mobileOnly = window.matchMedia("(max-width: 900px)");
       const sectorNames = {
         access:"Access & Identity", monitor:"Monitoring & Intelligence",
         response:"Response & Incidents", data:"Data & Recovery",
         governance:"Security Controls & Health"
       };
-      const mobileOnly = window.matchMedia("(max-width: 900px)");
-      let activeSector = null;
+      let activeSector = "access";
       function showSector(sector) {
         activeSector = sector;
         document.querySelectorAll("[data-sector]").forEach(panel => {
-          panel.hidden = !!sector && panel.dataset.sector !== sector;
+          panel.hidden = mobileOnly.matches && panel.dataset.sector !== sector;
         });
-        if (hub) hub.hidden = !!sector;
-        if (toolbar) toolbar.hidden = !sector;
-        if (title) title.textContent = sectorNames[sector] || "Workspace";
-        if (sector) window.scrollTo({top:0,behavior:"smooth"});
+        if (mobileNav) mobileNav.querySelectorAll("[data-open-sector]").forEach(button => {
+          const active = button.dataset.openSector === sector;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+          button.setAttribute("aria-label", sectorNames[button.dataset.openSector] || button.textContent.trim());
+        });
+        if (mobileOnly.matches) window.scrollTo({top:0,behavior:"smooth"});
       }
-      document.querySelectorAll("[data-open-sector]").forEach(button => {
+      if (mobileNav) mobileNav.querySelectorAll("[data-open-sector]").forEach(button => {
         button.addEventListener("click", () => showSector(button.dataset.openSector));
       });
-      if (back) back.addEventListener("click", () => showSector(null));
       function syncMobileLayout() {
         if (mobileOnly.matches) showSector(activeSector);
-        else {
-          document.querySelectorAll("[data-sector]").forEach(panel => panel.hidden = false);
-          if (hub) hub.hidden = true;
-          if (toolbar) toolbar.hidden = true;
-          activeSector = null;
-        }
+        else document.querySelectorAll("[data-sector]").forEach(panel => panel.hidden = false);
       }
       if (mobileOnly.addEventListener) mobileOnly.addEventListener("change", syncMobileLayout);
       else if (mobileOnly.addListener) mobileOnly.addListener(syncMobileLayout);
@@ -327,7 +309,7 @@
       }
     })();
   </script>
-  <script src="security.js?v=securitysuite22"></script>
-  <script src="security-advanced.js?v=securitysuite22"></script>
+  <script src="security.js?v=securitysuite23"></script>
+  <script src="security-advanced.js?v=securitysuite23"></script>
 </body>
 </html>
