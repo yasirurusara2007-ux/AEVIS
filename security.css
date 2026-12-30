@@ -963,3 +963,20 @@ body[data-mode="light"] .mobile-sector-nav-links button{background:linear-gradie
 body[data-mode="light"] .mobile-sector-nav-links button.active{color:#142d40}
 @media(max-width:900px){.mobile-sector-nav-links{grid-template-columns:1fr}.mobile-sector-nav-links button{min-height:40px}}
 @media(min-width:901px){.mobile-sector-nav{position:relative;top:auto;z-index:5}}
+
+
+/* Navigation polish — active sector and balanced desktop card rhythm */
+.sector-navigation-toggle{display:flex;align-items:center;gap:12px;min-height:46px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--accent) 36%,#31536b);border-radius:11px;background:linear-gradient(115deg,#10283df5,#0a1b2bf5);color:var(--text);font-size:12px;font-weight:850;letter-spacing:.25px;box-shadow:inset 0 1px #ffffff12,0 5px 16px #0002}
+.nav-toggle-title{white-space:nowrap}
+.sector-navigation-toggle small{margin-left:auto;padding:5px 9px;border:1px solid var(--accent-border);border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1px;line-height:1.2}
+.nav-toggle-arrow{font-size:17px;transition:transform .18s ease}
+.sector-navigation-toggle[aria-expanded=true] .nav-toggle-arrow{transform:rotate(180deg)}
+.mobile-sector-nav-links button{position:relative;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease}
+.mobile-sector-nav-links button.active{border-color:var(--nav-tone);color:#f7fcff;background:linear-gradient(135deg,color-mix(in srgb,var(--nav-tone) 30%,#10243a),color-mix(in srgb,var(--nav-tone) 12%,#091827));box-shadow:inset 4px 0 var(--nav-tone),0 0 0 1px color-mix(in srgb,var(--nav-tone) 25%,transparent),0 5px 16px color-mix(in srgb,var(--nav-tone) 10%,transparent)}
+.mobile-sector-nav-links button.active:after{content:"ACTIVE";float:right;margin-left:10px;color:var(--nav-tone);font-size:8px;font-weight:950;letter-spacing:1px}
+body[data-mode=light] .sector-navigation-toggle{background:linear-gradient(115deg,#fff,#edf5fa)}
+body[data-mode=light] .mobile-sector-nav-links button.active{color:#142d40}
+@media(min-width:1200px){.dashboard-content{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.dashboard-content>.topbar,.dashboard-content>.hero,.dashboard-content>.prototype-notice,.dashboard-content>.security-alert-banner,.dashboard-content>#overview,.dashboard-content>#activity,.dashboard-content>#threats,.dashboard-content>#reports,.dashboard-content>#emergency,.dashboard-content>footer{grid-column:1/-1}}
+@media(min-width:901px) and (max-width:1199px){.dashboard-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:900px){.sector-navigation-toggle{gap:8px;min-height:43px;padding:9px 11px}.nav-toggle-title{font-size:11px}.sector-navigation-toggle small{font-size:8px;padding:4px 6px;letter-spacing:.6px}.mobile-sector-nav-links button.active:after{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.mobile-sector-nav-links button,.nav-toggle-arrow{transition:none}}
