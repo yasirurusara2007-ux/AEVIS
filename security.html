@@ -37,6 +37,7 @@
     <nav class="mobile-sector-nav" id="mobileSectorNav" aria-label="Security workspace navigation">
       <button class="sector-navigation-toggle" id="sectorNavigationToggle" type="button" aria-expanded="false" aria-controls="sectorNavigationMenu">☰ Navigation <span aria-hidden="true">⌄</span></button>
       <div class="mobile-sector-nav-links" id="sectorNavigationMenu" hidden>
+        <button type="button" data-open-sector="all">All sectors</button>
         <button type="button" data-open-sector="access">01 Access & Identity</button>
         <button type="button" data-open-sector="monitor">02 Monitoring & Intelligence</button>
         <button type="button" data-open-sector="response">03 Response & Incidents</button>
@@ -269,13 +270,13 @@
       const sectorNames = {
         access:"Access & Identity", monitor:"Monitoring & Intelligence",
         response:"Response & Incidents", data:"Data & Recovery",
-        governance:"Security Controls & Health"
+        governance:"Security Controls & Health", all:"All sectors"
       };
       let activeSector = "access";
       function showSector(sector) {
         activeSector = sector;
         document.querySelectorAll("[data-sector]").forEach(panel => {
-          panel.hidden = mobileOnly.matches && panel.dataset.sector !== sector;
+          panel.hidden = mobileOnly.matches && sector !== "all" && panel.dataset.sector !== sector;
         });
         if (mobileNav) mobileNav.querySelectorAll("[data-open-sector]").forEach(button => {
           const active = button.dataset.openSector === sector;
