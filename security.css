@@ -802,3 +802,40 @@ body[data-mode="light"]{
 @media(prefers-reduced-motion:reduce){
   body[data-mode="dark"]{animation:none}
 }
+
+
+/* Version 23 — mobile navigation replaces the sector chooser */
+@media(max-width:900px){
+  .mobile-sector-nav{
+    position:sticky;
+    top:0;
+    z-index:30;
+    margin:0 0 15px;
+    padding:9px 8px 10px;
+    border-radius:0 0 14px 14px;
+    backdrop-filter:blur(14px);
+    background:linear-gradient(120deg,#0b2038f5,#071625f5);
+    box-shadow:0 12px 30px #0005,0 1px 0 #5acdf52a;
+  }
+  .mobile-sector-nav-links button{
+    min-height:38px;
+    font-size:9px;
+    transition:background .18s,border-color .18s,transform .18s;
+  }
+  .mobile-sector-nav-links button.active{
+    color:#f5fbff;
+    border-color:var(--nav-tone);
+    background:linear-gradient(155deg,color-mix(in srgb,var(--nav-tone) 35%,#10243a),color-mix(in srgb,var(--nav-tone) 14%,#0b1c2b));
+    box-shadow:inset 0 -2px var(--nav-tone),0 0 15px color-mix(in srgb,var(--nav-tone) 17%,transparent);
+  }
+  .mobile-sector-hub,.mobile-sector-toolbar{display:none!important}
+  [data-sector][hidden]{display:none!important}
+  body[data-mode="light"] .mobile-sector-nav{
+    background:linear-gradient(120deg,#fffffff2,#edf5faf2);
+    box-shadow:0 10px 25px #24465b20,0 1px 0 #6aaecb55;
+  }
+  body[data-mode="light"] .mobile-sector-nav-links button.active{
+    color:#142d40;
+    background:linear-gradient(155deg,color-mix(in srgb,var(--nav-tone) 25%,#fff),#eaf2f8);
+  }
+}
