@@ -90,7 +90,7 @@
     const actor = request.actor;
     const resource = request.resource;
     const valid =
-      (!request.schemaVersion || request.schemaVersion === CONTRACT_VERSION) &&
+      request.schemaVersion === CONTRACT_VERSION &&
       actor && typeof actor === "object" && actorTypes.includes(actor.type) &&
       typeof actor.id === "string" && actor.id.trim().length > 0 &&
       resource && typeof resource === "object" &&
