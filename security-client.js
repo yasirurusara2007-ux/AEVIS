@@ -137,10 +137,65 @@
   }
 
   async function requestApproval(request) {
+    const requestId = text(request && request.requestId, "") || makeId("approval");
+    const actor = request && request.actor;
+    const action = request && request.action;
+    const valid =
+      request && typeof request === "object" && !Array.isArray(request) &&
+      request.schemaVersion === CONTRACT_VERSION &&
+      actor && typeof actor === "object" &&
+      ["assistant", "agent", "tool"].includes(actor.type) &&
+      typeof actor.id === "string" && actor.id.trim().length > 0 &&
+      action && typeof action === "object" &&
+      typeof action.type === "string" && action.type.trim().length > 0 &&
+      typeof action.summary === "string" && action.summary.trim().length > 0 &&
+      typeof action.resource === "string" && action.resource.trim().length > 0 &&
+      typeof action.destination === "string" && action.destination.trim().length > 0 &&
+      typeof action.consequences === "string" && action.consequences.trim().length > 0 &&
+      (!request.taskId || typeof request.taskId === "string");
+
+    if (!valid) {
+      return { status: "unavailable", reasonCode: "INVALID_APPROVAL_REQUEST", requestId, authority: "client-fail-closed" };
+    }
+
+    const safeAction = {
+      type: text(action.type, "unspecified action"),
+      summary: text(action.summary, "No summary supplied"),
+      resource: text(action.resource, "unspecified resource"),
+      destination: text(action.destination, "unspecified destination"),
+      consequences: text(action.consequences, "Consequences not supplied")
+    };
+
+    emitActivity({
+      category: "Access",
+      type: "approval.requested",
+      source: { component: "security-gateway-client", instanceId: "browser-prototype" },
+      taskId: text(request.taskId, ""),
+      severity: "warning",
+      status: "Pending — local review only",
+      title: "Approval request received",
+      detail: "Requested action: " + safeAction.type + ". " + safeAction.summary +
+        " Resource: " + safeAction.resource + ". Destination: " + safeAction.destination +
+        ". Consequences: " + safeAction.consequences
+    });
+
+    emitActivity({
+      category: "Access",
+      type: "approval.service.unavailable",
+      source: { component: "security-gateway-client", instanceId: "browser-prototype" },
+      taskId: text(request.taskId, ""),
+      severity: "warning",
+      status: "Unavailable",
+      title: "Trusted approval service unavailable",
+      detail: "The request was recorded for local review only. No trusted decision was issued and no action may execute."
+    });
+
     return {
       status: "unavailable",
       reasonCode: "APPROVAL_SERVICE_NOT_CONNECTED",
-      requestId: text(request && request.requestId, "") || makeId("approval")
+      requestId,
+      authority: "client-fail-closed",
+      actionExecuted: false
     };
   }
 
