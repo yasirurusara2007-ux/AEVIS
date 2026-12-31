@@ -49,6 +49,28 @@ function emitSecurityActivity(input) {
   }
 }
 
+// Informational-only feedback from the Security Gateway tab.
+// This browser event is never treated as permission or execution authority.
+const handledApprovalFeedback = new Set();
+window.addEventListener("storage", function(event) {
+  if (event.key !== "AEVIS_SECURITY_ACTIVITY_BRIDGE_V1" || !event.newValue) return;
+  try {
+    const feedback = JSON.parse(event.newValue);
+    if (!feedback || feedback.schemaVersion !== "1.0" ||
+        feedback.type !== "approval.decision.recorded" ||
+        typeof feedback.eventId !== "string" ||
+        typeof feedback.correlationId !== "string" ||
+        !["Approved — not executed", "Rejected", "Deferred"].includes(feedback.status) ||
+        handledApprovalFeedback.has(feedback.eventId)) return;
+    handledApprovalFeedback.add(feedback.eventId);
+    const notice = "Security Gateway reported a local approval decision: " + feedback.status +
+      ". This is informational only; no permission was granted and no action was executed.";
+    addMessage(notice, "assistant");
+  } catch (error) {
+    console.warn("Ignored invalid approval feedback event.", error);
+  }
+});
+
 // MEMORY STATUS
 
 function updateMemoryStatus() {
