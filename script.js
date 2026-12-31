@@ -242,9 +242,9 @@ function sendMessage() {
             taskId: activeTaskId
           });
           reply = "Security permission test result: " + permissionResult.decision.toUpperCase() +
-            "\\nReason: " + permissionResult.reasonCode +
-            "\\nPolicy: " + permissionResult.policyVersion +
-            "\\nNo protected action was executed.";
+            "\nReason: " + permissionResult.reasonCode +
+            "\nPolicy: " + permissionResult.policyVersion +
+            "\nNo protected action was executed.";
         }
       } else {
         reply = getReply(userMessage);
