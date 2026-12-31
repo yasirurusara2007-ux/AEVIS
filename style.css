@@ -270,3 +270,29 @@ body.aevis-light .topbar-button{color:#171717}
  .theme-preview{height:58px}
  .appearance-section{padding:19px 0}
 }
+
+
+/* Circular floating controls, matching the ChatGPT-style top buttons */
+.aevis-topbar .topbar-button{
+  width:42px;
+  height:42px;
+  border:1px solid #383838;
+  border-radius:50%;
+  background:#151515;
+  color:#fff;
+  box-shadow:0 3px 14px #0008;
+  transition:background .18s ease,transform .18s ease,border-color .18s ease;
+}
+.aevis-topbar .topbar-button:hover{
+  background:#292929;
+  border-color:#555;
+  transform:scale(1.04);
+}
+.aevis-topbar .topbar-button:active{transform:scale(.96)}
+.aevis-topbar .settings-top-button{font-size:21px}
+body.aevis-light .aevis-topbar .topbar-button{
+  background:#fff;
+  border-color:#d0d0d0;
+  color:#171717;
+}
+body.aevis-light .aevis-topbar .topbar-button:hover{background:#ededed}
