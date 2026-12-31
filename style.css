@@ -409,3 +409,41 @@ body.aevis-light.chat-only .chat-box #attachButton{
   border-color:#aaa!important;
   color:#171717!important;
 }
+
+
+/* Attachment popup rows must not inherit the round send-button styling */
+body.chat-only .chat-box .attach-menu button{
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:34px!important;
+  height:34px!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  padding:7px 10px!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:#fff!important;
+  font-size:11px!important;
+  font-weight:500!important;
+  line-height:1.2!important;
+  letter-spacing:0!important;
+  text-align:left!important;
+  box-shadow:none!important;
+}
+body.chat-only .chat-box .attach-menu button:hover{
+  background:#303030!important;
+}
+body.aevis-light.chat-only .chat-box .attach-menu button{
+  color:#171717!important;
+}
+body.aevis-light.chat-only .chat-box .attach-menu button:hover{
+  background:#eee!important;
+}
+body.chat-only .chat-box .attach-menu{
+  display:block;
+  width:160px;
+  padding:6px;
+}
