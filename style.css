@@ -300,3 +300,44 @@ body.aevis-light .aevis-topbar .topbar-button:hover{background:#ededed}
 /* Softer grey outline for the circular top controls */
 .aevis-topbar .topbar-button{border-color:#626262;}
 .aevis-topbar .topbar-button:hover{border-color:#858585;}
+
+
+/* Chat composer attachment controls */
+.chat-only .chat-box{position:relative;gap:9px}
+.chat-only .attach-button{
+  flex:0 0 42px;width:42px;min-width:42px;height:42px;min-height:42px;
+  display:grid;place-items:center;padding:0;border:0;border-radius:50%;
+  background:#292929;color:#f5f5f5;font-size:29px;font-weight:300;line-height:1;
+}
+.chat-only .attach-button:hover{background:#3a3a3a;filter:none}
+.attach-menu{
+  position:absolute;z-index:50;left:7px;bottom:calc(100% + 11px);
+  width:190px;padding:7px;border:1px solid #505050;border-radius:15px;
+  background:#1b1b1b;box-shadow:0 14px 42px #000b;
+}
+.attach-menu button{
+  width:100%;display:flex;align-items:center;gap:12px;padding:11px 10px;
+  border:0;border-radius:9px;background:transparent;color:#f4f4f4;
+  text-align:left;font-size:13px;
+}
+.attach-menu button:hover{background:#303030;filter:none}
+.attach-menu-icon{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;font-size:15px;font-weight:700}
+.photos-icon{background:#293e58;color:#8dc4ff}
+.camera-icon{background:#24463c;color:#83dfb5}
+.video-icon{background:#4b3030;color:#ff9a9a}
+.files-icon{background:#493e27;color:#f1ca78}
+.file-picker{display:none!important}
+.attachment-preview{display:flex;flex-wrap:wrap;gap:7px;padding:3px 2px 0}
+.attachment-chip{max-width:100%;display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #454545;border-radius:10px;background:#191919;color:#ddd;font-size:11px}
+.attachment-chip-icon{color:#aaa}
+.attachment-chip-name{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attachment-remove{width:20px;height:20px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#333;color:#fff;font-size:16px}
+body.aevis-light .chat-only .attach-button{background:#e7e7e7;color:#171717}
+body.aevis-light .attach-menu{background:#fff;border-color:#ccc;color:#222}
+body.aevis-light .attach-menu button{color:#222}
+body.aevis-light .attach-menu button:hover{background:#eee}
+body.aevis-light .attachment-chip{background:#fff;border-color:#ccc;color:#222}
+@media(max-width:600px){
+ .chat-only .attach-button{flex-basis:39px;width:39px;min-width:39px;height:39px;min-height:39px}
+ .attach-menu{left:0}
+}
