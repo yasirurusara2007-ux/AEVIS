@@ -296,3 +296,7 @@ body.aevis-light .aevis-topbar .topbar-button{
   color:#171717;
 }
 body.aevis-light .aevis-topbar .topbar-button:hover{background:#ededed}
+
+/* Softer grey outline for the circular top controls */
+.aevis-topbar .topbar-button{border-color:#626262;}
+.aevis-topbar .topbar-button:hover{border-color:#858585;}
