@@ -612,6 +612,7 @@ function createNewChat(projectId = null) {
 (function initAevIsTopNavigation() {
   const menuButton = document.querySelector("#menuButton");
   const menu = document.querySelector("#mainMenu");
+  const menuBackdrop = document.querySelector("#menuBackdrop");
   const settingsButton = document.querySelector("#settingsButton");
   const settingsOverlay = document.querySelector("#settingsOverlay");
   const closeSettingsButton = document.querySelector("#closeSettingsButton");
@@ -626,12 +627,14 @@ function createNewChat(projectId = null) {
   function closeMenu() {
     if (!menu || !menuButton) return;
     menu.classList.add("hidden");
+    if (menuBackdrop) menuBackdrop.classList.add("hidden");
     menuButton.setAttribute("aria-expanded", "false");
   }
   function openMenu() {
     if (!menu || !menuButton) return;
     renderConversationMenu();
     menu.classList.remove("hidden");
+    if (menuBackdrop) menuBackdrop.classList.remove("hidden");
     menuButton.setAttribute("aria-expanded", "true");
   }
   function setTheme(theme, save = true) {
@@ -658,8 +661,10 @@ function createNewChat(projectId = null) {
     if (menu.classList.contains("hidden")) openMenu();
     else closeMenu();
   });
+  if (menuBackdrop) menuBackdrop.addEventListener("click", closeMenu);
   document.addEventListener("click", event => {
-    if (menu && menuButton && !menu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    if (menu && menuButton && !menu.contains(event.target) && !menuButton.contains(event.target) &&
+        (!menuBackdrop || event.target !== menuBackdrop)) closeMenu();
   });
   document.querySelectorAll("[data-destination='main']").forEach(item => item.addEventListener("click", () => {
     closeMenu();
