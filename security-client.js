@@ -171,6 +171,7 @@
       type: "approval.requested",
       source: { component: "security-gateway-client", instanceId: "browser-prototype" },
       taskId: text(request.taskId, ""),
+      correlationId: requestId,
       severity: "warning",
       status: "Pending — local review only",
       title: "Approval request received",
