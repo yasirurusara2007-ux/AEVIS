@@ -120,3 +120,19 @@ body.bright-mode .side-stat strong{color:#17364b}body.bright-mode .security-card
   .chat-box input{font-size:14px}
   .chat-box button{min-width:65px}
 }
+
+
+/* Minimal AEVIS chat-only screen */
+html,body.chat-only{width:100%;height:100%;min-height:100%;margin:0;background:#000;color:#f5f5f5}
+body.chat-only{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+.chat-only-shell{width:min(100%,900px);height:100dvh;min-height:0;margin:0 auto;padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.chat-only #chat{flex:1;min-height:0;max-height:none;width:100%;overflow-y:auto;padding:22px;border:0;border-radius:0;background:#000;box-shadow:none}
+.chat-only .chat-box{flex:0 0 auto;min-height:64px;margin:0;padding:8px 9px 8px 17px;border:1px solid #383838;border-radius:22px;background:#111;box-shadow:none}
+.chat-only .chat-box:focus-within{border-color:#666;box-shadow:0 0 0 2px #ffffff0b}
+.chat-only .chat-box input{font-size:15px;color:#f5f5f5}
+.chat-only .chat-box button{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:#eee;color:#111;font-size:25px;line-height:1}
+.chat-only .user-msg,.chat-only .aevis-msg{max-width:86%;padding:12px 15px;border-radius:17px;font-size:14px}
+.chat-only .user-msg{background:#252525;border-color:#383838}
+.chat-only .aevis-msg{background:#111;border-color:#292929}
+.chat-only .timestamp{color:#777}
+@media(max-width:600px){.chat-only-shell{padding:10px 10px 14px;gap:8px}.chat-only #chat{padding:14px 7px}.chat-only .chat-box{min-height:60px}.chat-only .user-msg,.chat-only .aevis-msg{max-width:92%}}
