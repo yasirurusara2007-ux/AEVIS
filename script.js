@@ -473,3 +473,40 @@ updateMemoryStatus();
 updateGreeting();
 
 console.log("AEVIS 0.2 - Version 4.0 online.");
+
+
+// HYBRID WORKSPACE NAVIGATION
+(function initWorkspaceNavigation() {
+  const navItems = Array.from(document.querySelectorAll(".nav-item[data-screen]"));
+  const screens = Array.from(document.querySelectorAll("[data-screen-panel]"));
+
+  function showScreen(name) {
+    screens.forEach(screen => {
+      const active = screen.dataset.screenPanel === name;
+      screen.classList.toggle("active-screen", active);
+      screen.setAttribute("aria-hidden", String(!active));
+    });
+    navItems.forEach(item => {
+      const active = item.dataset.screen === name;
+      item.classList.toggle("active", active);
+      if (active) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+    });
+    if (name === "memory") {
+      const count = document.querySelector("#memoryPageCount");
+      if (count) count.textContent = conversation.length;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  navItems.forEach(item => {
+    item.addEventListener("click", () => showScreen(item.dataset.screen));
+  });
+
+  document.querySelectorAll("[data-go-screen]").forEach(button => {
+    button.addEventListener("click", () => showScreen(button.dataset.goScreen));
+  });
+
+  const count = document.querySelector("#memoryPageCount");
+  if (count) count.textContent = conversation.length;
+})();
