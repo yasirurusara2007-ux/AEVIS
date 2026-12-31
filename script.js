@@ -671,6 +671,16 @@ function createNewChat(projectId = null) {
     mainChat.classList.remove("hidden");
     placeholder.classList.add("hidden");
   }));
+  document.querySelectorAll("[data-destination='plugins'],[data-destination='customize'],[data-destination='voice']").forEach(item => {
+    item.addEventListener("click", () => {
+      const destination = item.dataset.destination;
+      const titles = { plugins: "Plugins", customize: "Customize", voice: "Voice Mode" };
+      closeMenu();
+      if (workspaceTitle) workspaceTitle.textContent = titles[destination];
+      if (mainChat) mainChat.classList.add("hidden");
+      if (placeholder) placeholder.classList.remove("hidden");
+    });
+  });
   if (newChatButton) newChatButton.addEventListener("click", () => { closeMenu(); createNewChat(); });
   if (newProjectButton) newProjectButton.addEventListener("click", () => {
     const name = prompt("Enter a name for your new project:");
