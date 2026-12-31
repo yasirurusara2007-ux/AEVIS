@@ -76,6 +76,7 @@ window.addEventListener("storage", function(event) {
 function updateMemoryStatus() {
   const status = document.querySelector("#memoryStatus");
 
+  if (!status) return;
   status.innerHTML = "";
 
   const dot = document.createElement("span");
@@ -91,7 +92,7 @@ function updateMemoryStatus() {
   status.appendChild(dot);
   status.appendChild(label);
 
-  settingsMemoryCount.textContent = conversation.length;
+  if (settingsMemoryCount) settingsMemoryCount.textContent = conversation.length;
 }
 
 // LOAD MEMORY
@@ -412,6 +413,8 @@ function updateGreeting() {
     greeting = "Good evening!";
   }
 
+  if (!greetingElement) return;
+
   if (conversation.length > 0) {
     greetingElement.textContent =
       greeting +
@@ -425,7 +428,7 @@ function updateGreeting() {
 
 // SETTINGS PANEL
 
-settingsButton.addEventListener("click", function() {
+if (settingsButton && settingsPanel) settingsButton.addEventListener("click", function() {
   settingsPanel.classList.remove("hidden");
   updateMemoryStatus();
 
@@ -435,13 +438,13 @@ settingsButton.addEventListener("click", function() {
   });
 });
 
-closeSettingsButton.addEventListener("click", function() {
+if (closeSettingsButton && settingsPanel) closeSettingsButton.addEventListener("click", function() {
   settingsPanel.classList.add("hidden");
 });
 
 // APPEARANCE CONTROL
 
-themeButton.addEventListener("click", function() {
+if (themeButton) themeButton.addEventListener("click", function() {
   document.body.classList.toggle("bright-mode");
 
   if (document.body.classList.contains("bright-mode")) {
