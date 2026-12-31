@@ -371,3 +371,11 @@ body.aevis-light .attachment-chip{background:#fff;border-color:#ccc;color:#222}
   min-height:34px;
 }
 body.aevis-light .attach-menu button{color:#171717!important}
+
+.main-menu [data-destination="main"] .menu-icon{color:#58c4ff}
+.main-menu [data-destination="command"] .menu-icon{color:#a78bfa}
+.main-menu [data-destination="memory"] .menu-icon{color:#4ade80}
+.main-menu [data-destination="agents"] .menu-icon{color:#fbbf24}
+.main-menu [data-destination="tasks"] .menu-icon{color:#fb7185}
+.main-menu [data-destination="system"] .menu-icon{color:#38bdf8}
+.main-menu [data-destination="research"] .menu-icon{color:#f0abfc}
