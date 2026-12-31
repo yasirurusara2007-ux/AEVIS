@@ -345,3 +345,29 @@ body.aevis-light .attachment-chip{background:#fff;border-color:#ccc;color:#222}
 /* Keep selected attachment chips directly above the message composer */
 .chat-only #attachmentPreview{order:1}
 .chat-only .chat-box{order:2}
+
+
+/* Menu icon colours: coloured glyphs only, with no circular or boxed badges */
+.main-menu .menu-item .menu-icon{
+  width:22px;
+  min-width:22px;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  font-size:19px;
+}
+.main-menu .menu-item:nth-of-type(2) .menu-icon{color:#58c4ff}
+.main-menu .menu-item:nth-of-type(4) .menu-icon{color:#a78bfa}
+.main-menu .menu-item:nth-of-type(5) .menu-icon{color:#4ade80}
+.main-menu .menu-item:nth-of-type(6) .menu-icon{color:#fbbf24}
+.main-menu .menu-item:nth-of-type(7) .menu-icon{color:#fb7185}
+.main-menu .menu-item:nth-of-type(8) .menu-icon{color:#38bdf8}
+
+/* Attachment popup: text-only, smaller and clearly readable */
+.attach-menu button{
+  color:#fff!important;
+  font-size:11px;
+  padding:9px 10px;
+  min-height:34px;
+}
+body.aevis-light .attach-menu button{color:#171717!important}
