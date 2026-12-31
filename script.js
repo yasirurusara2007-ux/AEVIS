@@ -9,6 +9,10 @@
 const sendButton = document.querySelector("#sendButton");
 const messageInput = document.querySelector("#messageInput");
 const chat = document.querySelector("#chat");
+const attachButton = document.querySelector("#attachButton");
+const attachMenu = document.querySelector("#attachMenu");
+const attachmentPreview = document.querySelector("#attachmentPreview");
+const selectedAttachments = [];
 
 const clearChatButton = document.querySelector("#clearChatButton");
 const settingsButton = document.querySelector("#settingsButton");
@@ -211,9 +215,10 @@ function getReply(userMessage) {
 // SEND MESSAGE
 
 function sendMessage() {
-  const userMessage = messageInput.value.trim();
-
-  if (userMessage === "" || sendButton.disabled) return;
+  const typedMessage = messageInput.value.trim();
+  if ((!typedMessage && selectedAttachments.length === 0) || sendButton.disabled) return;
+  const attachmentNames = selectedAttachments.map(file => file.name);
+  const userMessage = [typedMessage, attachmentNames.length ? "Attachments: " + attachmentNames.join(", ") : ""].filter(Boolean).join("\\n");
 
   const userTime = getTime();
   activeTaskId = "task-" + Date.now().toString(36);
@@ -245,6 +250,8 @@ function sendMessage() {
   chat.scrollTop = chat.scrollHeight;
 
   messageInput.value = "";
+  selectedAttachments.splice(0, selectedAttachments.length);
+  renderAttachmentPreview();
   sendButton.disabled = true;
 
   pendingReplyTimer = setTimeout(async function() {
@@ -610,5 +617,71 @@ console.log("AEVIS 0.2 - Version 4.0 online.");
       closeMenu();
       if (settingsOverlay) settingsOverlay.classList.add("hidden");
     }
+  });
+})();
+
+
+// LOCAL ATTACHMENT PICKER (selection and preview only; no upload service connected)
+(function initAttachmentPicker() {
+  const pickers = {
+    photos: document.querySelector("#photoPicker"),
+    camera: document.querySelector("#cameraPicker"),
+    video: document.querySelector("#videoPicker"),
+    files: document.querySelector("#filePicker")
+  };
+  function renderAttachmentPreview() {
+    if (!attachmentPreview) return;
+    attachmentPreview.innerHTML = "";
+    attachmentPreview.classList.toggle("hidden", selectedAttachments.length === 0);
+    selectedAttachments.forEach((file, index) => {
+      const chip = document.createElement("div");
+      chip.className = "attachment-chip";
+      const icon = document.createElement("span");
+      icon.className = "attachment-chip-icon";
+      icon.textContent = file.type.startsWith("image/") ? "▧" : file.type.startsWith("video/") ? "▶" : "▤";
+      const name = document.createElement("span");
+      name.className = "attachment-chip-name";
+      name.textContent = file.name;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "attachment-remove";
+      remove.setAttribute("aria-label", "Remove " + file.name);
+      remove.textContent = "×";
+      remove.addEventListener("click", () => {
+        selectedAttachments.splice(index, 1);
+        renderAttachmentPreview();
+      });
+      chip.append(icon, name, remove);
+      attachmentPreview.appendChild(chip);
+    });
+  }
+  if (attachButton && attachMenu) {
+    attachButton.addEventListener("click", () => {
+      const opening = attachMenu.classList.contains("hidden");
+      attachMenu.classList.toggle("hidden", !opening);
+      attachButton.setAttribute("aria-expanded", String(opening));
+    });
+    attachMenu.querySelectorAll("[data-picker]").forEach(item => {
+      item.addEventListener("click", () => {
+        const picker = pickers[item.dataset.picker];
+        attachMenu.classList.add("hidden");
+        attachButton.setAttribute("aria-expanded", "false");
+        if (picker) picker.click();
+      });
+    });
+    document.addEventListener("click", event => {
+      if (!attachMenu.contains(event.target) && !attachButton.contains(event.target)) {
+        attachMenu.classList.add("hidden");
+        attachButton.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+  Object.values(pickers).forEach(picker => {
+    if (!picker) return;
+    picker.addEventListener("change", () => {
+      Array.from(picker.files || []).forEach(file => selectedAttachments.push(file));
+      renderAttachmentPreview();
+      picker.value = "";
+    });
   });
 })();
