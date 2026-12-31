@@ -502,3 +502,41 @@ body.aevis-light .menu-backdrop{background:rgba(0,0,0,.35)}
  .main-menu{width:min(330px,88vw)!important;border-radius:0 17px 17px 0!important}
  .menu-new-chat-button{min-height:56px;font-size:16px}
 }
+
+
+/* Refined menu order: actions first, Voice Mode, then Recent Chats only */
+.main-menu .menu-top-area{flex:0 0 auto}
+.main-menu .menu-action{min-height:43px}
+.main-menu .menu-voice-area{
+  flex:0 0 auto;
+  margin:17px 4px 13px;
+  padding:12px 0 15px;
+  border-top:1px solid #303030;
+  border-bottom:1px solid #303030;
+}
+.main-menu .voice-mode-button{
+  width:100%;min-height:64px;display:flex;align-items:center;gap:12px;
+  padding:10px 12px;border:1px solid #254c91;border-radius:13px;
+  background:linear-gradient(110deg,#102b55,#111d38);color:#f5f8ff;text-align:left;
+}
+.main-menu .voice-mode-icon{
+  width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;
+  border-radius:50%;background:#1769e8;color:#fff;font-size:22px;
+  box-shadow:0 0 18px #1769e855;
+}
+.main-menu .voice-mode-copy{display:flex;flex:1;flex-direction:column;gap:4px}
+.main-menu .voice-mode-copy b{font-size:13px;font-weight:700}
+.main-menu .voice-mode-copy small{font-size:10px;color:#a9c7f7}
+.main-menu .voice-mode-arrow{font-size:25px;color:#78aaff}
+.main-menu .voice-mode-button:hover{background:linear-gradient(110deg,#16396d,#17284b);filter:none}
+.main-menu .plugins-menu-icon{color:#65baff}
+.main-menu .customize-menu-icon{color:#c4b5fd}
+.main-menu .menu-scroll-area{padding-top:0}
+.main-menu .menu-scroll-area .menu-section-label{padding-top:10px}
+.main-menu .menu-scroll-area .recent-chat-item:last-child{margin-bottom:0}
+body.aevis-light .main-menu .menu-voice-area{border-color:#ddd}
+body.aevis-light .main-menu .voice-mode-button{
+  background:linear-gradient(110deg,#e5efff,#f1f5ff);border-color:#a9c8ff;color:#172b4d
+}
+body.aevis-light .main-menu .voice-mode-copy small{color:#45658f}
+body.aevis-light .main-menu .voice-mode-arrow{color:#1769e8}
