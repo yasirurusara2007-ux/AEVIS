@@ -355,7 +355,7 @@ messageInput.addEventListener("keydown", function(event) {
 
 // CLEAR CHAT
 
-clearChatButton.addEventListener("click", function() {
+if (clearChatButton) clearChatButton.addEventListener("click", function() {
   const confirmClear = confirm(
     "Are you sure you want to clear this conversation?"
   );
