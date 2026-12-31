@@ -30,9 +30,21 @@
   <main class="chat-only-shell" id="mainChatScreen">
     <section id="chat" aria-live="polite" aria-label="Conversation"></section>
     <div class="chat-box">
+      <button id="attachButton" class="attach-button" type="button" aria-label="Add photos, videos or files" aria-expanded="false">+</button>
+      <div id="attachMenu" class="attach-menu hidden" role="menu" aria-label="Add attachment">
+        <button type="button" data-picker="photos"><span class="attach-menu-icon photos-icon">▧</span>Photos</button>
+        <button type="button" data-picker="camera"><span class="attach-menu-icon camera-icon">◎</span>Camera</button>
+        <button type="button" data-picker="video"><span class="attach-menu-icon video-icon">▶</span>Videos</button>
+        <button type="button" data-picker="files"><span class="attach-menu-icon files-icon">▤</span>Files</button>
+      </div>
+      <input id="photoPicker" class="file-picker" type="file" accept="image/*" multiple>
+      <input id="cameraPicker" class="file-picker" type="file" accept="image/*" capture="environment">
+      <input id="videoPicker" class="file-picker" type="file" accept="video/*" capture="environment">
+      <input id="filePicker" class="file-picker" type="file" multiple>
       <input id="messageInput" type="text" placeholder="Message AEVIS..." autocomplete="off" aria-label="Message AEVIS">
       <button id="sendButton" type="button" aria-label="Send message">↑</button>
     </div>
+    <div id="attachmentPreview" class="attachment-preview hidden" aria-live="polite"></div>
   </main>
 
   <main id="workspacePlaceholder" class="workspace-placeholder hidden" aria-live="polite">
