@@ -341,3 +341,7 @@ body.aevis-light .attachment-chip{background:#fff;border-color:#ccc;color:#222}
  .chat-only .attach-button{flex-basis:39px;width:39px;min-width:39px;height:39px;min-height:39px}
  .attach-menu{left:0}
 }
+
+/* Keep selected attachment chips directly above the message composer */
+.chat-only #attachmentPreview{order:1}
+.chat-only .chat-box{order:2}
