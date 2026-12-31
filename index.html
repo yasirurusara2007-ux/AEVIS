@@ -68,6 +68,31 @@
     <button id="returnToChat" type="button">BACK TO MAIN MENU</button>
   </main>
 
+  <main id="voiceModeScreen" class="voice-screen hidden" aria-label="AEVIS Voice Mode">
+    <header class="voice-screen-header">
+      <button id="voiceBackButton" class="voice-back-button" type="button" aria-label="Back to chat">←</button>
+      <div class="voice-screen-brand"><span class="voice-brand-mark">A</span><span><b>AEVIS</b><small>VOICE INTERFACE</small></span></div>
+      <span class="voice-live-indicator"><i></i> READY</span>
+    </header>
+    <section class="voice-main-content">
+      <p class="voice-screen-eyebrow">A MORE NATURAL WAY TO CONNECT</p>
+      <h1>Talk with <span>AEVIS</span></h1>
+      <p class="voice-screen-description">Your assistant is ready when you are.</p>
+      <div class="voice-orb-wrap" aria-hidden="true">
+        <div class="voice-orb-ring ring-one"></div>
+        <div class="voice-orb-ring ring-two"></div>
+        <div class="voice-orb-ring ring-three"></div>
+        <div class="voice-orb"><div class="voice-orb-core"><span>A</span></div></div>
+        <div class="voice-orb-glow"></div>
+      </div>
+      <div id="voiceStatus" class="voice-status">Ready to listen</div>
+      <p class="voice-hint">Press the button below to begin</p>
+      <button id="voiceStartButton" class="voice-start-button" type="button" aria-label="Start voice conversation"><span>🎙</span></button>
+      <div class="voice-start-label">START VOICE CHAT</div>
+    </section>
+    <footer class="voice-screen-footer">AEVIS VOICE MODE <span>•</span> PRIVATE SESSION</footer>
+  </main>
+
   <div id="settingsOverlay" class="settings-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
     <section class="settings-window">
       <aside class="settings-sidebar">
@@ -107,6 +132,6 @@
   </div>
 
   <script src="security-client.js?v=1.2"></script>
-  <script src="script.js?v=2.0"></script>
+  <script src="script.js?v=2.1"></script>
 </body>
 </html>
