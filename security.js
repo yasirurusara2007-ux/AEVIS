@@ -99,6 +99,7 @@
       status: safeText(event.status, "Recorded", 32),
       source: safeText(eventSource, "AEVIS component", 64),
       severity,
+      correlationId: safeText(event.correlationId, "", 120),
       result: safeText(event.result, "No result details supplied.", 240),
       time: new Date(Number.isFinite(eventTimestamp) ? eventTimestamp : Date.now()).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }),
       timestamp: Number.isFinite(eventTimestamp) ? eventTimestamp : Date.now()
@@ -589,9 +590,28 @@
         [["approve","Approve"],["reject","Reject"],["defer","Defer"]].forEach(([choice,label])=>{
           const button=document.createElement("button");button.type="button";button.className=choice;button.textContent=label;
           button.addEventListener("click",()=>{
-            state.approvals[entry.id]=choice==="approve"?"Approved — not executed":choice==="reject"?"Rejected":"Deferred";
-            appendActivity({title:"Approval decision: "+state.approvals[entry.id],detail:"Decision for event '"+entry.title+"'. The underlying action was not executed.",category:"Security",status:state.approvals[entry.id],source:"Approval Center 1.0",severity:assessment.risk==="Critical"?"critical":"info",result:"Decision recorded locally only; no action was allowed or run by this prototype."});
-            persist();showToast("Approval decision recorded.");
+            const decisionLabel=choice==="approve"?"Approved — not executed":choice==="reject"?"Rejected":"Deferred";
+            state.approvals[entry.id]=decisionLabel;
+            const decisionEventId="gateway-decision-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+            const decisionEvent={
+              schemaVersion:"1.0",
+              eventId:decisionEventId,
+              timestamp:new Date().toISOString(),
+              category:"Access",
+              type:"approval.decision.recorded",
+              source:{component:"security-gateway",instanceId:"browser-prototype"},
+              taskId:"",
+              agentId:"",
+              actionId:"",
+              severity:"info",
+              status:decisionLabel,
+              title:"Gateway approval decision recorded",
+              detail:"Local review decision for '"+entry.title+"'. This is informational only; no action was authorised or executed.",
+              correlationId:entry.correlationId||entry.sourceEventId||entry.id
+            };
+            appendActivity({eventId:decisionEventId,timestamp:decisionEvent.timestamp,correlationId:decisionEvent.correlationId,title:"Approval decision: "+decisionLabel,detail:"Decision for event '"+entry.title+"'. The underlying action was not executed.",category:"Security",status:decisionLabel,source:"Approval Center 1.0",severity:"info",result:"Local informational decision only; not trusted authorisation."});
+            try{localStorage.setItem("AEVIS_SECURITY_ACTIVITY_BRIDGE_V1",JSON.stringify(decisionEvent));}catch(error){console.warn("Approval decision feedback bridge unavailable.",error);}
+            persist();showToast("Local decision recorded; no action executed.");
           });actions.append(button);
         });card.append(actions);
       } else {const status=document.createElement("div");status.className="approval-decision";status.textContent=decision+" · local record";card.append(status);}
