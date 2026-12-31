@@ -513,3 +513,102 @@ console.log("AEVIS 0.2 - Version 4.0 online.");
   const count = document.querySelector("#memoryPageCount");
   if (count) count.textContent = conversation.length;
 })();
+
+
+// AEVIS top menu and settings window
+(function initAevIsTopNavigation() {
+  const menuButton = document.querySelector("#menuButton");
+  const menu = document.querySelector("#mainMenu");
+  const settingsButton = document.querySelector("#settingsButton");
+  const settingsOverlay = document.querySelector("#settingsOverlay");
+  const closeSettingsButton = document.querySelector("#closeSettingsButton");
+  const themeChoices = Array.from(document.querySelectorAll("[data-theme-choice]"));
+  const mainChat = document.querySelector("#mainChatScreen");
+  const placeholder = document.querySelector("#workspacePlaceholder");
+  const workspaceTitle = document.querySelector("#workspaceTitle");
+  const returnToChat = document.querySelector("#returnToChat");
+
+  function closeMenu() {
+    if (!menu || !menuButton) return;
+    menu.classList.add("hidden");
+    menuButton.setAttribute("aria-expanded", "false");
+  }
+  function openMenu() {
+    if (!menu || !menuButton) return;
+    menu.classList.remove("hidden");
+    menuButton.setAttribute("aria-expanded", "true");
+  }
+  function setTheme(theme, save = true) {
+    document.body.classList.toggle("aevis-light", theme === "light");
+    themeChoices.forEach(choice => {
+      const selected = choice.dataset.themeChoice === theme;
+      choice.classList.toggle("selected", selected);
+      choice.setAttribute("aria-pressed", String(selected));
+    });
+    if (save) {
+      try { localStorage.setItem("AEVIS_APPEARANCE_THEME", theme); } catch (error) {}
+    }
+  }
+
+  let savedTheme = "dark";
+  try {
+    const storedTheme = localStorage.getItem("AEVIS_APPEARANCE_THEME");
+    if (storedTheme === "dark" || storedTheme === "light") savedTheme = storedTheme;
+  } catch (error) {}
+  setTheme(savedTheme, false);
+
+  if (menuButton && menu) {
+    menuButton.addEventListener("click", () => {
+      if (menu.classList.contains("hidden")) openMenu();
+      else closeMenu();
+    });
+  }
+  document.addEventListener("click", event => {
+    if (menu && menuButton && !menu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+  });
+
+  document.querySelectorAll("[data-destination]").forEach(item => {
+    item.addEventListener("click", () => {
+      const destination = item.dataset.destination;
+      closeMenu();
+      if (destination === "main") {
+        mainChat.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+        return;
+      }
+      const names = {
+        command: "AEVIS Command Center",
+        memory: "Memory Center",
+        agents: "Agent Control Center",
+        tasks: "Task & Automation Center",
+        system: "System Settings",
+        research: "Research Center"
+      };
+      workspaceTitle.textContent = names[destination] || "AEVIS Workspace";
+      mainChat.classList.add("hidden");
+      placeholder.classList.remove("hidden");
+    });
+  });
+  if (returnToChat) returnToChat.addEventListener("click", () => {
+    placeholder.classList.add("hidden");
+    mainChat.classList.remove("hidden");
+  });
+
+  if (settingsButton && settingsOverlay) settingsButton.addEventListener("click", () => {
+    closeMenu();
+    settingsOverlay.classList.remove("hidden");
+  });
+  if (closeSettingsButton && settingsOverlay) closeSettingsButton.addEventListener("click", () => {
+    settingsOverlay.classList.add("hidden");
+  });
+  if (settingsOverlay) settingsOverlay.addEventListener("click", event => {
+    if (event.target === settingsOverlay) settingsOverlay.classList.add("hidden");
+  });
+  themeChoices.forEach(choice => choice.addEventListener("click", () => setTheme(choice.dataset.themeChoice)));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeMenu();
+      if (settingsOverlay) settingsOverlay.classList.add("hidden");
+    }
+  });
+})();
