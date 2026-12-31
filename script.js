@@ -666,20 +666,40 @@ function createNewChat(title = "New chat", projectId = null) {
     if (menu && menuButton && !menu.contains(event.target) && !menuButton.contains(event.target) &&
         (!menuBackdrop || event.target !== menuBackdrop)) closeMenu();
   });
+  const voiceScreen = document.querySelector("#voiceModeScreen");
+  const voiceBackButton = document.querySelector("#voiceBackButton");
+  const voiceStartButton = document.querySelector("#voiceStartButton");
+  const voiceStatus = document.querySelector("#voiceStatus");
   document.querySelectorAll("[data-destination='main']").forEach(item => item.addEventListener("click", () => {
     closeMenu();
-    mainChat.classList.remove("hidden");
-    placeholder.classList.add("hidden");
+    if (mainChat) mainChat.classList.remove("hidden");
+    if (placeholder) placeholder.classList.add("hidden");
+    if (voiceScreen) voiceScreen.classList.add("hidden");
   }));
-  document.querySelectorAll("[data-destination='plugins'],[data-destination='customize'],[data-destination='voice']").forEach(item => {
+  document.querySelectorAll("[data-destination='plugins'],[data-destination='customize']").forEach(item => {
     item.addEventListener("click", () => {
       const destination = item.dataset.destination;
-      const titles = { plugins: "Plugins", customize: "Customize", voice: "Voice Mode" };
+      const titles = { plugins: "Plugins", customize: "Customize" };
       closeMenu();
       if (workspaceTitle) workspaceTitle.textContent = titles[destination];
       if (mainChat) mainChat.classList.add("hidden");
+      if (voiceScreen) voiceScreen.classList.add("hidden");
       if (placeholder) placeholder.classList.remove("hidden");
     });
+  });
+  document.querySelectorAll("[data-destination='voice']").forEach(item => item.addEventListener("click", () => {
+    closeMenu();
+    if (mainChat) mainChat.classList.add("hidden");
+    if (placeholder) placeholder.classList.add("hidden");
+    if (voiceScreen) voiceScreen.classList.remove("hidden");
+    if (voiceStatus) voiceStatus.textContent = "Ready to listen";
+  }));
+  if (voiceBackButton) voiceBackButton.addEventListener("click", () => {
+    if (voiceScreen) voiceScreen.classList.add("hidden");
+    if (mainChat) mainChat.classList.remove("hidden");
+  });
+  if (voiceStartButton) voiceStartButton.addEventListener("click", () => {
+    if (voiceStatus) voiceStatus.textContent = "Voice service is not connected yet";
   });
   function askForName(kind, onSave) {
     const isProject = kind === "project";
