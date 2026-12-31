@@ -257,3 +257,24 @@ Readiness:
 | Approve / Reject / Defer | Local UI records only; not a trusted decision response |
 | Trusted approval validation | Not implemented |
 | Execution gating / action execution | Not implemented; test action is simulated and never executes |
+
+
+## 11. Approval decision feedback — informational browser bridge
+
+Current prototype implementation (2026-12-31):
+- Valid approval request events carry the request ID as their correlation ID.
+- The Gateway retains the correlation ID on its local activity record.
+- When a user selects Approve, Reject, or Defer in the local Approval Center, the Gateway emits a versioned `approval.decision.recorded` event over the same-origin localStorage activity bridge.
+- The Main Assistant listens for that event and displays an informational notice when both tabs are open in the same browser profile.
+- The feedback is deduplicated within the Main Assistant page session and is never interpreted as permission, approval authority, or a signal to execute an action.
+- Gateway local decisions remain local records. The Main Assistant does not persist them as trusted approvals; no trusted decision validator or execution adapter is connected.
+- Browser storage events are transient notifications, not a durable message queue. If the Main Assistant tab is closed or not listening, feedback may not be received.
+
+Readiness:
+| Capability | Current state |
+|---|---|
+| Approval request correlation ID | Included in request activity envelope |
+| Gateway decision event | Local Approve / Reject / Defer emits a correlated informational event |
+| Main Assistant feedback display | Same-origin storage-event listener implemented |
+| Trusted approval decision | Not implemented |
+| Action authorisation / execution | Not implemented; feedback cannot grant permission |
