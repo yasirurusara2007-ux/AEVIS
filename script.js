@@ -592,11 +592,11 @@ function openSavedChat(id) {
   renderConversationMenu();
 }
 
-function createNewChat(projectId = null) {
+function createNewChat(title = "New chat", projectId = null) {
   if (conversation.length) saveMemory();
   activeChatId = "chat-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,6);
   conversation = [];
-  savedChats.unshift({ id: activeChatId, title: "New chat", messages: [], updatedAt: Date.now(), projectId });
+  savedChats.unshift({ id: activeChatId, title: title.trim().slice(0, 50) || "New chat", messages: [], updatedAt: Date.now(), projectId });
   localStorage.setItem(ACTIVE_CHAT_KEY, activeChatId);
   saveMemory();
   restoreMemory();
@@ -681,15 +681,50 @@ function createNewChat(projectId = null) {
       if (placeholder) placeholder.classList.remove("hidden");
     });
   });
-  if (newChatButton) newChatButton.addEventListener("click", () => { closeMenu(); createNewChat(); });
-  if (newProjectButton) newProjectButton.addEventListener("click", () => {
-    const name = prompt("Enter a name for your new project:");
-    if (!name || !name.trim()) return;
-    const project = { id: "project-" + Date.now().toString(36), name: name.trim().slice(0,50), createdAt: Date.now() };
-    savedProjects.push(project);
-    localStorage.setItem(PROJECTS_KEY, JSON.stringify(savedProjects));
+  function askForName(kind, onSave) {
+    const isProject = kind === "project";
+    const overlay = document.createElement("div");
+    overlay.className = "name-dialog-overlay";
+    overlay.innerHTML = `
+      <form class="name-dialog" role="dialog" aria-modal="true" aria-labelledby="nameDialogTitle">
+        <div class="name-dialog-mark">${isProject ? "▦" : "✎"}</div>
+        <h2 id="nameDialogTitle">${isProject ? "New Project" : "New Chat"}</h2>
+        <p>${isProject ? "Give your project a name to get started." : "What would you like to call this chat?"}</p>
+        <label for="aevisNameInput">${isProject ? "Project name" : "Chat name"}</label>
+        <input id="aevisNameInput" type="text" maxlength="50" placeholder="${isProject ? "Enter project name" : "Enter chat name"}" autocomplete="off" required>
+        <div class="name-dialog-actions">
+          <button type="button" class="name-dialog-cancel">Cancel</button>
+          <button type="submit" class="name-dialog-save">Save</button>
+        </div>
+      </form>`;
+    document.body.appendChild(overlay);
+    const form = overlay.querySelector("form");
+    const input = overlay.querySelector("input");
+    const close = () => overlay.remove();
+    overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
+    overlay.querySelector(".name-dialog-cancel").addEventListener("click", close);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const name = input.value.trim();
+      if (!name) { input.focus(); return; }
+      close();
+      onSave(name.slice(0, 50));
+    });
+    input.focus();
+  }
+
+  if (newChatButton) newChatButton.addEventListener("click", () => {
     closeMenu();
-    createNewChat(project.id);
+    askForName("chat", name => createNewChat(name));
+  });
+  if (newProjectButton) newProjectButton.addEventListener("click", () => {
+    closeMenu();
+    askForName("project", name => {
+      const project = { id: "project-" + Date.now().toString(36), name, createdAt: Date.now() };
+      savedProjects.push(project);
+      localStorage.setItem(PROJECTS_KEY, JSON.stringify(savedProjects));
+      createNewChat(name, project.id);
+    });
   });
   if (returnToChat) returnToChat.addEventListener("click", () => {
     placeholder.classList.add("hidden");
