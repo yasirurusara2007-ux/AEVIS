@@ -56,7 +56,7 @@ Current prototype entry points:
 - `error(data)`
 - `securityEvent(data)`
 - Browser custom event: `aevis:activity`
-- Same-origin cross-tab transport: `localStorage` key `AEVIS_SECURITY_ACTIVITY_BRIDGE_V1` (storage events only; live delivery while the dashboard tab is open)
+- Same-origin cross-tab transport: `localStorage` key `AEVIS_SECURITY_ACTIVITY_BRIDGE_V1` (storage events only; live delivery while the dashboard tab is open). Mobile-browser two-tab test passed on 2026-12-31: the Gateway received both `Assistant message started` and `Assistant response completed` from the Main Assistant.
 
 Recommended versioned event envelope:
 
@@ -196,7 +196,7 @@ Rules:
 1. Freeze and document the versioned event schema.
 2. Add and load the standalone v1.0 Security Gateway Client adapter; keep it fail-closed and non-authoritative.
 3. Connect Main Assistant lifecycle events to the Activity Event Interface. (Implemented for the current web prototype; events contain no message text.)
-4. Add a same-origin cross-tab transport so an open Security Gateway tab can receive live events. (Implemented as a browser convenience bridge; not trusted or durable.)
+4. Add a same-origin cross-tab transport so an open Security Gateway tab can receive live events. (Implemented as a browser convenience bridge; mobile-browser two-tab test passed on 2026-12-31 for both message-start and response-completed events; not trusted or durable.)
 5. Introduce permission checks around real tool adapters.
 6. Add approval requests and execution-time decision validation.
 7. Move authoritative policy, approval state, credentials, and audit storage into trusted native/backend services.
@@ -209,7 +209,7 @@ Rules:
 | Activity event recording | Prototype interface exists |
 | Versioned event contract | v1.0 client-side envelope implemented; local-only |
 | Main Assistant event connection | User-message start, response completion/failure, pending-response cancellation, and conversation-clear events are emitted through the v1.0 client; message text is excluded |
-| Cross-tab activity delivery | Same-origin localStorage storage-event bridge implemented; live only while the dashboard tab is open in the same browser profile; not a trusted/durable queue |
+| Cross-tab activity delivery | Same-origin localStorage storage-event bridge implemented; mobile-browser two-tab test passed on 2026-12-31 (message-start and response-completed events received); live only while the dashboard tab is open in the same browser profile; not a trusted/durable queue |
 | Permission check interface | v1.0 client stub implemented; returns deny until trusted service exists |
 | Trusted permission enforcement | Not implemented |
 | Approval UI records | Local prototype only; client stub reports service unavailable |
@@ -226,4 +226,5 @@ Rules:
 - Sensitive actions have a defined deny-by-default failure path.
 - Approval cannot be reused for a changed action or replayed after expiry.
 - No claim is made that local browser settings provide real security.
+- Mobile-browser cross-tab test confirms delivery of the two tested Main Assistant lifecycle events to the open Gateway Activity Log; this does not validate durable delivery, trusted security enforcement, or all browser/device combinations.
 - The design supports later native Android and backend integration without coupling the Main Assistant directly to dashboard UI code.
