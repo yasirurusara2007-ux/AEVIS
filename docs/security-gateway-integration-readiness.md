@@ -236,3 +236,24 @@ Rules:
 - Mobile-browser cross-tab test confirms delivery of the two tested Main Assistant lifecycle events to the open Gateway Activity Log; this does not validate durable delivery, trusted security enforcement, or all browser/device combinations.
 - Permission check prototype validates the v1.0 request shape and fails closed for all valid requests until a trusted native/backend policy service is connected; manual end-to-end browser prototype test passed on 2026-12-31, including user-confirmed Gateway activity records; no real agent or tool execution is wired to this interface.
 - The design supports later native Android and backend integration without coupling the Main Assistant directly to dashboard UI code.
+
+
+## 10. Approval request integration — browser prototype
+
+Current prototype implementation (2026-12-31):
+- `window.AEVISSecurityClient.requestApproval(request)` validates a v1.0 request containing an actor, action type, summary, resource, destination, consequences, and optional task ID.
+- A valid request emits `approval.requested` and `approval.service.unavailable` activity events through the existing same-origin activity bridge.
+- The Main Assistant manual test command is `security approval test`. It submits a simulated publish request with no real account or publishing connection.
+- The Gateway's local Approval Center can display the request because the event describes a publish action; its Approve, Reject, and Defer controls record local prototype decisions only.
+- The client returns `APPROVAL_SERVICE_NOT_CONNECTED`, marks its authority as `client-fail-closed`, and states that no action was executed.
+- The Main Assistant does not receive or trust the Gateway's local UI decision. No execution adapter is connected, and no approval decision can authorise an action.
+
+Readiness:
+| Capability | Current state |
+|---|---|
+| Approval request schema validation | v1.0 browser-client validation implemented |
+| Main Assistant approval request | Manual simulated publish test command implemented |
+| Gateway request visibility | Activity bridge emits request and unavailable events; Approval Center classifies the publish request for local review |
+| Approve / Reject / Defer | Local UI records only; not a trusted decision response |
+| Trusted approval validation | Not implemented |
+| Execution gating / action execution | Not implemented; test action is simulated and never executes |
