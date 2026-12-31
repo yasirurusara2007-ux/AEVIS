@@ -71,16 +71,69 @@
   }
 
   async function checkPermission(request) {
-    if (!request || typeof request !== "object") {
-      return { decision: "deny", reasonCode: "INVALID_REQUEST", policyVersion: "unavailable" };
-    }
-    // Fail closed until a trusted native/backend policy service is connected.
-    return {
+    const deny = (reasonCode, requestId) => ({
       decision: "deny",
-      reasonCode: "SECURITY_SERVICE_NOT_CONNECTED",
+      reasonCode,
       policyVersion: "unavailable",
-      requestId: text(request.requestId, "") || makeId("perm")
-    };
+      requestId: requestId || makeId("perm"),
+      checkedAt: new Date().toISOString(),
+      authority: "client-fail-closed"
+    });
+
+    if (!request || typeof request !== "object" || Array.isArray(request)) {
+      return deny("INVALID_REQUEST");
+    }
+
+    const actorTypes = ["assistant", "agent", "tool"];
+    const operations = ["read", "create", "edit", "delete", "share", "execute"];
+    const sensitivities = ["normal", "sensitive", "critical"];
+    const actor = request.actor;
+    const resource = request.resource;
+    const valid =
+      (!request.schemaVersion || request.schemaVersion === CONTRACT_VERSION) &&
+      actor && typeof actor === "object" && actorTypes.includes(actor.type) &&
+      typeof actor.id === "string" && actor.id.trim().length > 0 &&
+      resource && typeof resource === "object" &&
+      typeof resource.type === "string" && resource.type.trim().length > 0 &&
+      sensitivities.includes(resource.sensitivity) &&
+      operations.includes(request.operation) &&
+      typeof request.purpose === "string" && request.purpose.trim().length > 0 &&
+      (!request.taskId || typeof request.taskId === "string");
+
+    if (!valid) return deny("INVALID_REQUEST", text(request.requestId, "") || makeId("perm"));
+
+    const requestId = text(request.requestId, "") || makeId("perm");
+    const safeOperation = request.operation;
+    const safeResourceType = text(resource.type, "resource");
+    const safeActorType = actor.type;
+
+    emitActivity({
+      category: "Access",
+      type: "permission.check.requested",
+      source: { component: "security-gateway-client", instanceId: "browser-prototype" },
+      taskId: text(request.taskId, ""),
+      severity: "info",
+      status: "Pending",
+      title: "Permission check requested",
+      detail: safeActorType + " requested " + safeOperation + " access to " + safeResourceType + "."
+    });
+
+    // Fail closed: no browser preference or UI setting can grant access.
+    // A trusted native/backend policy service must make the authoritative decision.
+    const result = deny("SECURITY_SERVICE_NOT_CONNECTED", requestId);
+
+    emitActivity({
+      category: "Access",
+      type: "permission.check.denied",
+      source: { component: "security-gateway-client", instanceId: "browser-prototype" },
+      taskId: text(request.taskId, ""),
+      severity: "warning",
+      status: "Denied",
+      title: "Permission check denied",
+      detail: "No trusted security service is connected; the requested operation was not authorised."
+    });
+
+    return result;
   }
 
   async function requestApproval(request) {
