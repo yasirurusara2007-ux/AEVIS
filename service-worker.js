@@ -1,4 +1,4 @@
-const CACHE_NAME = "aevis-cache-v9";
+const CACHE_NAME = "aevis-cache-v10";
 
 const APP_FILES = [
   "./",
