@@ -379,3 +379,33 @@ body.aevis-light .attach-menu button{color:#171717!important}
 .main-menu [data-destination="tasks"] .menu-icon{color:#fb7185}
 .main-menu [data-destination="system"] .menu-icon{color:#38bdf8}
 .main-menu [data-destination="research"] .menu-icon{color:#f0abfc}
+
+
+/* Ensure the attachment plus button is visible beside the message field */
+body.chat-only .chat-box #attachButton{
+  display:grid!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0!important;
+  margin:0!important;
+  align-items:center!important;
+  justify-items:center!important;
+  border:1px solid #555!important;
+  border-radius:50%!important;
+  background:#303030!important;
+  color:#fff!important;
+  font-size:27px!important;
+  font-weight:400!important;
+  line-height:1!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+body.chat-only .chat-box #attachButton:hover{background:#414141!important}
+body.aevis-light.chat-only .chat-box #attachButton{
+  background:#e5e5e5!important;
+  border-color:#aaa!important;
+  color:#171717!important;
+}
