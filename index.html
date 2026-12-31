@@ -3,137 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#06101f">
-  <meta name="description" content="AEVIS personal AI assistant workspace">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="AEVIS personal AI assistant">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
-  <title>AEVIS — Personal AI Workspace</title>
+  <title>AEVIS</title>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="app-header">
-      <a class="brand" href="./" aria-label="AEVIS Home">
-        <span class="brand-mark">A</span>
-        <span><strong>AEVIS</strong><small>PERSONAL INTELLIGENCE</small></span>
-      </a>
-      <div class="header-actions">
-        <span class="system-pill"><i class="dot"></i> PROTOTYPE ONLINE</span>
-        <button id="settingsButton" class="icon-button" aria-label="Open settings" title="Settings">⚙</button>
-      </div>
-    </header>
-
-    <nav class="main-nav" aria-label="Main navigation">
-      <button class="nav-item active" data-screen="assistant"> <span>◉</span> Assistant</button>
-      <button class="nav-item" data-screen="command"> <span>⌘</span> Command</button>
-      <button class="nav-item" data-screen="memory"> <span>▤</span> Memory</button>
-      <button class="nav-item" data-screen="agents"> <span>◇</span> Agents</button>
-      <button class="nav-item" data-screen="tasks"> <span>◷</span> Tasks</button>
-      <button class="nav-item" data-screen="research"> <span>⌕</span> Research</button>
-      <a class="nav-item security-link" href="security.html"><span>⬡</span> Security</a>
-    </nav>
-
-    <main>
-      <section class="screen active-screen" id="screen-assistant" data-screen-panel="assistant">
-        <div class="assistant-layout">
-          <section class="assistant-main">
-            <div class="identity-row">
-              <div>
-                <p class="eyebrow">YOUR PERSONAL AI INTERFACE</p>
-                <h1>Good to see you.</h1>
-                <p class="muted message">I’m AEVIS. What are we working on?</p>
-              </div>
-              <div class="workspace-badge"><span class="workspace-badge-mark">A</span><span><b>AEVIS WORKSPACE</b><small>PERSONAL AI ASSISTANT</small></span></div>
-            </div>
-            <div class="assistant-status-row">
-              <span><i class="dot"></i> Workspace available</span>
-              <span id="memoryStatus"><i class="memory-dot"></i> MEMORY SYSTEM ACTIVE</span>
-            </div>
-            <div class="chat-heading"><div><p class="eyebrow">CONVERSATION</p><h2>Talk to AEVIS</h2></div><span class="local-tag">LOCAL PROTOTYPE</span></div>
-            <div id="chat" aria-live="polite"></div>
-            <div class="chat-box">
-              <input id="messageInput" type="text" placeholder="Message AEVIS..." autocomplete="off" aria-label="Message AEVIS">
-              <button id="sendButton">SEND ↗</button>
-            </div>
-            <div class="composer-footer">
-              <span>Text interface · Local prototype responses</span>
-              <button class="voice-button" type="button" disabled title="Voice is planned but not connected">◖ VOICE — COMING LATER</button>
-            </div>
-            <div class="conversation-actions"><button id="clearChatButton">CLEAR CONVERSATION</button></div>
-          </section>
-          <aside class="assistant-side">
-            <div class="side-card">
-              <p class="eyebrow">SYSTEM SNAPSHOT</p>
-              <div class="side-stat"><span>Interface</span><strong>Ready</strong></div>
-              <div class="side-stat"><span>Conversation memory</span><strong>Local</strong></div>
-              <div class="side-stat"><span>AI connection</span><strong class="status-planned">Not connected</strong></div>
-              <div class="side-stat"><span>Voice control</span><strong class="status-planned">Planned</strong></div>
-            </div>
-            <div class="side-card accent-card">
-              <span class="mini-icon">✦</span>
-              <h3>Built to grow.</h3>
-              <p>AEVIS will gain new capabilities step by step. This workspace is the starting point.</p>
-            </div>
-            <a class="security-card" href="security.html"><span class="security-symbol">⬡</span><span><strong>Security Gateway</strong><small>Open security controls and activity</small></span><b>↗</b></a>
-          </aside>
-        </div>
-      </section>
-
-      <section class="screen" id="screen-command" data-screen-panel="command">
-        <div class="page-heading"><p class="eyebrow">SYSTEM OVERVIEW</p><h1>Command Center</h1><p class="muted">A central view of the AEVIS workspace.</p></div>
-        <div class="overview-grid">
-          <article class="overview-card"><span class="card-icon">◉</span><p class="eyebrow">CORE INTERFACE</p><h2>Online</h2><p>The browser-based assistant interface is available.</p></article>
-          <article class="overview-card"><span class="card-icon">▤</span><p class="eyebrow">MEMORY</p><h2>Local storage</h2><p>Conversation messages are stored in this browser profile.</p></article>
-          <article class="overview-card"><span class="card-icon">◇</span><p class="eyebrow">AGENT SYSTEM</p><h2>Not connected</h2><p>Specialist agents are an upcoming development stage.</p></article>
-          <article class="overview-card"><span class="card-icon">⚡</span><p class="eyebrow">EXECUTION ENGINE</p><h2>Not connected</h2><p>No external actions are executed from this prototype.</p></article>
-        </div>
-        <div class="notice-card"><strong>Prototype status</strong><p>This screen is currently an overview only. It does not monitor your device or run background processes.</p></div>
-      </section>
-
-      <section class="screen" id="screen-memory" data-screen-panel="memory">
-        <div class="page-heading"><p class="eyebrow">PERSONAL CONTEXT</p><h1>Memory Center</h1><p class="muted">View the conversation memory currently saved by this prototype.</p></div>
-        <div class="memory-overview">
-          <div class="overview-card"><p class="eyebrow">SAVED MESSAGES</p><h2 id="memoryPageCount">0</h2><p>Messages in this browser's local conversation history.</p></div>
-          <div class="overview-card"><p class="eyebrow">STORAGE TYPE</p><h2>Browser local</h2><p>Not synced across devices or browser profiles.</p></div>
-        </div>
-        <div class="notice-card"><strong>Memory limitations</strong><p>This is conversation history storage, not yet AEVIS long-term intelligent memory. Memory search, editing and cross-device sync are not implemented.</p></div>
-        <button class="primary-action" data-go-screen="assistant">Return to Assistant</button>
-      </section>
-
-      <section class="screen" id="screen-agents" data-screen-panel="agents">
-        <div class="page-heading"><p class="eyebrow">SPECIALIST INTELLIGENCE</p><h1>Agent Control</h1><p class="muted">A future home for AEVIS specialist agents.</p></div>
-        <div class="overview-grid">
-          <article class="overview-card"><span class="card-icon">⌕</span><p class="eyebrow">RESEARCH AGENT</p><h2>Planned</h2><p>Web research, source review and summaries.</p></article>
-          <article class="overview-card"><span class="card-icon">⌘</span><p class="eyebrow">CODING AGENT</p><h2>Planned</h2><p>Help with code, debugging and project files.</p></article>
-          <article class="overview-card"><span class="card-icon">▦</span><p class="eyebrow">PLANNING AGENT</p><h2>Planned</h2><p>Break larger goals into manageable steps.</p></article>
-          <article class="overview-card"><span class="card-icon">▣</span><p class="eyebrow">FILE AGENT</p><h2>Planned</h2><p>Organize and work with approved files.</p></article>
-        </div>
-        <div class="notice-card"><strong>No agents are running yet.</strong><p>This is a visual planning area. Agent coordination and execution have not been connected.</p></div>
-      </section>
-
-      <section class="screen" id="screen-tasks" data-screen-panel="tasks">
-        <div class="page-heading"><p class="eyebrow">WORKFLOW MANAGEMENT</p><h1>Tasks & Automations</h1><p class="muted">A future space for tasks, approvals and scheduled workflows.</p></div>
-        <div class="empty-state"><span>◷</span><h2>Your task workspace</h2><p>Task planning, reminders, schedules and automation controls will be added here after the core assistant is connected.</p><span class="planned-label">PLANNED — NOT ACTIVE</span></div>
-      </section>
-
-      <section class="screen" id="screen-research" data-screen-panel="research">
-        <div class="page-heading"><p class="eyebrow">KNOWLEDGE & DISCOVERY</p><h1>Research Center</h1><p class="muted">A dedicated workspace for future research sessions.</p></div>
-        <div class="empty-state"><span>⌕</span><h2>Research workspace</h2><p>Web search, source citations, saved research and structured reports are not connected yet.</p><span class="planned-label">PLANNED — NOT ACTIVE</span></div>
-      </section>
-    </main>
-
-    <section id="settingsPanel" class="settings-overlay hidden" aria-label="Settings">
-      <div class="settings-dialog">
-        <div class="settings-title"><div><p class="eyebrow">PREFERENCES</p><h2>AEVIS Settings</h2></div><button id="closeSettingsButton" class="icon-button" aria-label="Close settings">×</button></div>
-        <div class="setting-item"><span>VERSION</span><strong>0.3 · Workspace preview</strong></div>
-        <div class="setting-item"><span>INTERFACE STATUS</span><strong>Online</strong></div>
-        <div class="setting-item"><span>SAVED MESSAGES</span><strong id="settingsMemoryCount">0</strong></div>
-        <div class="setting-item"><span>APPEARANCE</span><button id="themeButton">BRIGHT MODE</button></div>
-        <p class="about">AEVIS is being developed step by step. Some areas are visual previews and are not connected to live AI services yet.</p>
-      </div>
-    </section>
-    <footer class="app-footer">AEVIS <span>•</span> PERSONAL AI PROJECT <span>•</span> WORKSPACE PREVIEW</footer>
-  </div>
+<body class="chat-only">
+  <main class="chat-only-shell">
+    <section id="chat" aria-live="polite" aria-label="Conversation"></section>
+    <div class="chat-box">
+      <input id="messageInput" type="text" placeholder="Message AEVIS..." autocomplete="off" aria-label="Message AEVIS">
+      <button id="sendButton" type="button" aria-label="Send message">↑</button>
+    </div>
+  </main>
   <script src="security-client.js?v=1.2"></script>
-  <script src="script.js?v=1.7"></script>
+  <script src="script.js?v=1.8"></script>
 </body>
 </html>
