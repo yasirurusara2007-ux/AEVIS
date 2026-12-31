@@ -16,15 +16,14 @@
   </header>
 
   <nav id="mainMenu" class="main-menu hidden" aria-label="Main menu">
-    <div class="menu-heading">MAIN MENU</div>
-    <button class="menu-item" type="button" data-destination="main"><span class="menu-icon">⌂</span><span>Main Menu</span></button>
+    <button class="menu-item main-menu-home" type="button" data-destination="main"><span>Main Menu</span></button>
     <div class="menu-divider"></div>
-    <button class="menu-item" type="button" data-destination="command"><span class="menu-icon">◈</span><span>AEVIS Command Center</span></button>
-    <button class="menu-item" type="button" data-destination="memory"><span class="menu-icon">▤</span><span>Memory Center</span></button>
-    <button class="menu-item" type="button" data-destination="agents"><span class="menu-icon">◇</span><span>Agent Control Center</span></button>
-    <button class="menu-item" type="button" data-destination="tasks"><span class="menu-icon">☷</span><span>Task &amp; Automation Center</span></button>
-    <button class="menu-item" type="button" data-destination="system"><span class="menu-icon">⚙</span><span>System Settings</span></button>
-    <button class="menu-item" type="button" data-destination="research"><span class="menu-icon">⌕</span><span>Research Center</span></button>
+    <button class="menu-item menu-action" type="button" id="newProjectButton"><span class="menu-action-icon">▣</span><span>New Project</span></button>
+    <button class="menu-item menu-action" type="button" id="newChatButton"><span class="menu-action-icon">＋</span><span>New Chat</span></button>
+    <div class="menu-section-label">RECENT CHATS</div>
+    <div id="recentChatsList" class="recent-chats-list"><p class="recent-empty">No previous chats yet</p></div>
+    <div class="menu-section-label projects-label">PROJECTS</div>
+    <div id="recentProjectsList" class="recent-chats-list"><p class="recent-empty">No projects yet</p></div>
   </nav>
 
   <main class="chat-only-shell" id="mainChatScreen">
