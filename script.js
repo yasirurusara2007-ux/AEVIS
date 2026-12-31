@@ -224,9 +224,31 @@ function sendMessage() {
   messageInput.value = "";
   sendButton.disabled = true;
 
-  pendingReplyTimer = setTimeout(function() {
+  pendingReplyTimer = setTimeout(async function() {
     try {
-      const reply = getReply(userMessage);
+      let reply;
+      if (/^security permission test$/i.test(userMessage)) {
+        const client = window.AEVISSecurityClient;
+        if (!client || typeof client.checkPermission !== "function") {
+          reply = "Permission test unavailable: Security Gateway Client is not loaded.";
+        } else {
+          const permissionResult = await client.checkPermission({
+            schemaVersion: "1.0",
+            requestId: "manual-test-" + Date.now().toString(36),
+            actor: { type: "assistant", id: "main-assistant" },
+            resource: { type: "test-resource", sensitivity: "normal" },
+            operation: "read",
+            purpose: "Verify the AEVIS permission gateway integration",
+            taskId: activeTaskId
+          });
+          reply = "Security permission test result: " + permissionResult.decision.toUpperCase() +
+            "\\nReason: " + permissionResult.reasonCode +
+            "\\nPolicy: " + permissionResult.policyVersion +
+            "\\nNo protected action was executed.";
+        }
+      } else {
+        reply = getReply(userMessage);
+      }
       const replyTime = getTime();
 
       thinking.remove();
