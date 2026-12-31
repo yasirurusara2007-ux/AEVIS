@@ -246,6 +246,30 @@ function sendMessage() {
             "\nPolicy: " + permissionResult.policyVersion +
             "\nNo protected action was executed.";
         }
+      } else if (/^security approval test$/i.test(userMessage)) {
+        const client = window.AEVISSecurityClient;
+        if (!client || typeof client.requestApproval !== "function") {
+          reply = "Approval test unavailable: Security Gateway Client is not loaded.";
+        } else {
+          const approvalResult = await client.requestApproval({
+            schemaVersion: "1.0",
+            requestId: "approval-test-" + Date.now().toString(36),
+            actor: { type: "assistant", id: "main-assistant" },
+            action: {
+              type: "publish",
+              summary: "Publish a sample post for the approval integration test",
+              resource: "test-content",
+              destination: "test channel (no real account connected)",
+              consequences: "The sample would become publicly visible if a real publishing service were connected."
+            },
+            taskId: activeTaskId
+          });
+          reply = "Security approval test: REQUEST RECORDED" +
+            "\nGateway status: " + approvalResult.status.toUpperCase() +
+            "\nReason: " + approvalResult.reasonCode +
+            "\nRequest ID: " + approvalResult.requestId +
+            "\nNo trusted approval was issued. No action was executed.";
+        }
       } else {
         reply = getReply(userMessage);
       }
