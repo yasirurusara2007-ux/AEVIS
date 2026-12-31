@@ -20,15 +20,20 @@
     <div class="menu-top-area">
       <button class="menu-item main-menu-home" type="button" data-destination="main"><span class="menu-home-icon">⌂</span><span>Main Menu</span></button>
       <div class="menu-divider"></div>
-      <button class="menu-item menu-action" type="button" id="newProjectButton"><span class="menu-action-icon">▣</span><span>New Project</span></button>
+      <button class="menu-item menu-action" type="button" id="newProjectButton"><span class="menu-action-icon">▣</span><span>Project</span></button>
+      <button class="menu-item menu-action" type="button" data-destination="plugins"><span class="menu-action-icon plugins-menu-icon">⌘</span><span>Plugins</span></button>
+      <button class="menu-item menu-action" type="button" data-destination="customize"><span class="menu-action-icon customize-menu-icon">⚙</span><span>Customize</span></button>
+    </div>
+    <div class="menu-voice-area">
+      <button class="voice-mode-button" type="button" data-destination="voice">
+        <span class="voice-mode-icon" aria-hidden="true">♫</span>
+        <span class="voice-mode-copy"><b>Voice Mode</b><small>Talk with AEVIS</small></span>
+        <span class="voice-mode-arrow">›</span>
+      </button>
     </div>
     <div class="menu-scroll-area">
       <div class="menu-section-label">RECENT CHATS</div>
       <div id="recentChatsList" class="recent-chats-list"><p class="recent-empty">No previous chats yet</p></div>
-      <div class="menu-section-label projects-label">PROJECTS</div>
-      <div id="recentProjectsList" class="recent-chats-list"><p class="recent-empty">No projects yet</p></div>
-      <div class="menu-section-label plugins-label">PLUGINS</div>
-      <div id="pluginsList" class="recent-chats-list"><p class="recent-empty">Connected apps will appear here</p></div>
     </div>
     <div class="menu-bottom-area">
       <button class="menu-new-chat-button" type="button" id="newChatButton"><span>＋</span> New Chat</button>
