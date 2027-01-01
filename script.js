@@ -711,6 +711,7 @@ function createNewChat(title = "New chat", projectId = null) {
     if (mainMenuScreen) mainMenuScreen.classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  if (new URLSearchParams(window.location.search).get("open") === "menu") showMainMenuScreen();
   document.querySelectorAll("[data-destination='main']").forEach(item => item.addEventListener("click", showMainMenuScreen));
   document.querySelectorAll("[data-open-destination]").forEach(item => item.addEventListener("click", () => {
     const destination = item.dataset.openDestination;
@@ -771,10 +772,8 @@ function createNewChat(title = "New chat", projectId = null) {
     if (voiceStatus) voiceStatus.textContent = "Ready to listen";
   }));
   if (voiceBackButton) voiceBackButton.addEventListener("click", () => {
-    document.body.dataset.aevisScreen = "chat";
-    if (voiceScreen) voiceScreen.classList.add("hidden");
-    if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
-    if (mainChat) mainChat.classList.remove("hidden");
+    // Return to the chat context with the navigation sidebar open.
+    showChatScreen();
     openMenu();
   });
   if (voiceStartButton) voiceStartButton.addEventListener("click", () => {
