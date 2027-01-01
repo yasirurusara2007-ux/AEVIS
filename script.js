@@ -591,6 +591,7 @@ function openSavedChat(id) {
   if (mainChat) mainChat.classList.remove("hidden");
   if (placeholder) placeholder.classList.add("hidden");
   const mainMenuScreen = document.querySelector("#mainMenuScreen");
+  if (!document.body.dataset.aevisScreen) document.body.dataset.aevisScreen = document.body.classList.contains("main-menu-active") ? "main" : "chat";
   if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
   const voiceScreen = document.querySelector("#voiceModeScreen");
   if (voiceScreen) voiceScreen.classList.add("hidden");
