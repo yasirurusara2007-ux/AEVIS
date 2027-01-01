@@ -1,105 +1,152 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>AEVIS - Personal AI Assistant</title>
-
-  <meta name="theme-color" content="#020812">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="AEVIS personal AI assistant">
   <link rel="manifest" href="manifest.json">
-
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3.4">
+  <title>AEVIS</title>
 </head>
+<body class="chat-only">
+  <header class="aevis-topbar" aria-label="AEVIS navigation">
+    <button id="settingsButton" class="topbar-button settings-top-button" type="button" aria-label="Open settings">⚙</button>
+  </header>
 
-<body>
-
-  <div class="container">
-
-    <h1>AEVIS</h1>
-
-    <div class="core">
-      <div class="core-inner"></div>
+  <div id="menuBackdrop" class="menu-backdrop hidden" aria-hidden="true"></div>
+  <nav id="mainMenu" class="main-menu hidden" aria-label="Main menu">
+    <div class="menu-top-area">
+      <button class="menu-item main-menu-home" type="button" data-destination="main"><span class="menu-home-icon">⌂</span><span>Main Menu</span></button>
+      <div class="menu-divider"></div>
+      <button class="menu-item menu-action" type="button" id="newProjectButton"><span class="menu-action-icon">▣</span><span>Project</span></button>
+      <button class="menu-item menu-action" type="button" data-destination="plugins"><span class="menu-action-icon plugins-menu-icon">⌘</span><span>Plugins</span></button>
+      <button class="menu-item menu-action" type="button" data-destination="customize"><span class="menu-action-icon customize-menu-icon">⚙</span><span>Customize</span></button>
     </div>
-
-    <p class="system-label">A E V I S • INTELLIGENCE CORE</p>
-    <p class="subtitle">YOUR PERSONAL AI ASSISTANT</p>
-
-    <div class="status">
-      <span class="dot"></span>
-      SYSTEM ONLINE
+    <div class="menu-scroll-area">
+      <div class="menu-section-label">RECENT CHATS</div>
+      <div id="recentChatsList" class="recent-chats-list"><p class="recent-empty">No previous chats yet</p></div>
     </div>
-
-    <div id="memoryStatus">
-      <span class="memory-dot"></span>
-      MEMORY SYSTEM ACTIVE
+    <div class="menu-bottom-area">
+      <button class="menu-new-chat-button" type="button" id="newChatButton"><span>＋</span> New Chat</button>
     </div>
+  </nav>
 
-    <p class="message">
-      Hello! I am AEVIS.
-      How can I assist you today?
-    </p>
+  <main id="mainMenuScreen" class="main-menu-screen hidden" aria-label="AEVIS Main Menu">
+    <section class="main-menu-hero">
+      <div class="main-menu-brand"><span class="main-menu-brand-mark">A</span><span><b>AEVIS</b><small>PERSONAL AI ASSISTANT</small></span></div>
+      <p class="main-menu-eyebrow">YOUR PERSONAL COMMAND SPACE</p>
+      <h1>What would you like<br><span>to do today?</span></h1>
+      <p class="main-menu-intro">Everything you need to manage and explore AEVIS, all in one place.</p>
+      <button class="main-menu-chat-cta" type="button" data-open-destination="chat"><span>✦</span><span><b>Open AEVIS Chat</b><small>Start a conversation with your assistant</small></span><strong>→</strong></button>
+    </section>
+    <section class="main-menu-section">
+      <div class="main-menu-section-heading"><div><p>AEVIS WORKSPACE</p><h2>Explore your assistant</h2></div><span>CORE MODULES</span></div>
+      <div class="main-menu-grid">
+        <button class="main-menu-card" type="button" data-open-destination="command"><span class="main-menu-card-icon">⌘</span><b>Command Center</b><small>Overview and control of AEVIS</small><i>Open module →</i></button>
+        <button class="main-menu-card" type="button" data-open-destination="memory"><span class="main-menu-card-icon">◈</span><b>Memory Center</b><small>Manage saved knowledge and memories</small><i>Open module →</i></button>
+        <button class="main-menu-card" type="button" data-open-destination="agents"><span class="main-menu-card-icon">⬡</span><b>Agent Control</b><small>Manage specialist AI agents</small><i>Open module →</i></button>
+        <button class="main-menu-card" type="button" data-open-destination="tasks"><span class="main-menu-card-icon">◷</span><b>Tasks &amp; Automation</b><small>Organize tasks and automated work</small><i>Open module →</i></button>
+        <button class="main-menu-card" type="button" data-open-destination="research"><span class="main-menu-card-icon">⌕</span><b>Research Center</b><small>Explore and organize research</small><i>Open module →</i></button>
+        <button class="main-menu-card" type="button" data-open-destination="security"><span class="main-menu-card-icon">⬢</span><b>Security Gateway</b><small>Review AEVIS security controls</small><i>Open module →</i></button>
+        
+      </div>
+      <button class="main-menu-settings-button" type="button" data-open-destination="settings"><span class="main-menu-settings-icon">⚙</span><span><b>Settings</b><small>Configure AEVIS preferences and appearance</small></span><strong>→</strong></button>
+    </section>
+    <footer class="main-menu-footer">AEVIS <span>•</span> BUILT AROUND YOU</footer>
+  </main>
 
-    <div id="chat"></div>
-
+  <main class="chat-only-shell" id="mainChatScreen">
+    <section id="chat" aria-live="polite" aria-label="Conversation"></section>
     <div class="chat-box">
-      <input
-        id="messageInput"
-        type="text"
-        placeholder="Talk to AEVIS..."
-      >
-      <button id="sendButton">SEND</button>
+      <button id="attachButton" class="attach-button" type="button" aria-label="More chat options: photos, videos or files" aria-expanded="false">⋯</button>
+      <div id="attachMenu" class="attach-menu hidden" role="menu" aria-label="Add attachment">
+        <button type="button" data-picker="photos">Photos</button>
+        <button type="button" data-picker="camera">Camera</button>
+        <button type="button" data-picker="video">Videos</button>
+        <button type="button" data-picker="files">Files</button>
+      </div>
+      <input id="photoPicker" class="file-picker" type="file" accept="image/*" multiple>
+      <input id="cameraPicker" class="file-picker" type="file" accept="image/*" capture="environment">
+      <input id="videoPicker" class="file-picker" type="file" accept="video/*" capture="environment">
+      <input id="filePicker" class="file-picker" type="file" multiple>
+      <input id="messageInput" type="text" placeholder="Message AEVIS..." autocomplete="off" aria-label="Message AEVIS">
+      <button id="sendButton" type="button" aria-label="Send message">↑</button>
     </div>
+    <div id="attachmentPreview" class="attachment-preview hidden" aria-live="polite"></div>
+  </main>
 
-    <button id="clearChatButton">CLEAR CHAT</button>
-    <button id="settingsButton">SETTINGS ⚙</button>
+  <main id="workspacePlaceholder" class="workspace-placeholder hidden" aria-live="polite">
+    <div class="placeholder-mark">A</div>
+    <p class="placeholder-eyebrow">AEVIS WORKSPACE</p>
+    <h1 id="workspaceTitle">Command Center</h1>
+    <p>This screen is part of the AEVIS workspace. Its features will be added in a later step.</p>
+    <button id="returnToChat" type="button">BACK TO MAIN MENU</button>
+  </main>
 
-    <div id="settingsPanel" class="hidden">
-
-      <h2>AEVIS CONTROL PANEL</h2>
-
-      <div class="setting-item">
-        <span>VERSION</span>
-        <strong>0.2</strong>
+  <main id="voiceModeScreen" class="voice-screen hidden" aria-label="AEVIS Voice Mode">
+    <header class="voice-screen-header">
+      <button id="voiceBackButton" class="voice-back-button" type="button" aria-label="Back to chat">←</button>
+      <div class="voice-screen-brand"><span class="voice-brand-mark">A</span><span><b>AEVIS</b><small>VOICE INTERFACE</small></span></div>
+      <span class="voice-live-indicator"><i></i> READY</span>
+    </header>
+    <section class="voice-main-content">
+      <p class="voice-screen-eyebrow">A MORE NATURAL WAY TO CONNECT</p>
+      <h1>Talk with <span>AEVIS</span></h1>
+      <p class="voice-screen-description">Your assistant is ready when you are.</p>
+      <div class="voice-orb-wrap" aria-hidden="true">
+        <div class="voice-orb-ring ring-one"></div>
+        <div class="voice-orb-ring ring-two"></div>
+        <div class="voice-orb-ring ring-three"></div>
+        <div class="voice-orb"><div class="voice-orb-core"><span>A</span></div></div>
+        <div class="voice-orb-glow"></div>
       </div>
+      <div id="voiceStatus" class="voice-status">Ready to listen</div>
+      <p class="voice-hint">Press the button below to begin</p>
+      <button id="voiceStartButton" class="voice-start-button" type="button" aria-label="Start voice conversation"><span>🎙</span></button>
+      <div class="voice-start-label">START VOICE CHAT</div>
+    </section>
+  </main>
 
-      <div class="setting-item">
-        <span>SYSTEM STATUS</span>
-        <strong>ONLINE</strong>
+  <div id="settingsOverlay" class="settings-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+    <section class="settings-window">
+      <aside class="settings-sidebar">
+        <div class="settings-brand"><span class="settings-brand-mark">A</span><span><b>AEVIS</b><small>SYSTEM SETTINGS</small></span></div>
+        <div class="settings-nav-label">PREFERENCES</div>
+        <button class="settings-nav-item active" type="button"><span>◐</span> Appearance</button>
+        <button class="settings-nav-item" type="button" disabled><span>◎</span> Personalization</button>
+        <button class="settings-nav-item" type="button" disabled><span>⌘</span> Language &amp; Region</button>
+        <div class="settings-nav-label settings-nav-label-spaced">SYSTEM</div>
+        <button class="settings-nav-item" type="button" disabled><span>▣</span> Privacy &amp; Security</button>
+        <button class="settings-nav-item" type="button" disabled><span>▤</span> Memory</button>
+        <button class="settings-nav-item" type="button" disabled><span>♧</span> Notifications</button>
+        <button class="settings-nav-item" type="button" disabled><span>ⓘ</span> About AEVIS</button>
+        <div class="settings-sidebar-foot">MORE SETTINGS WILL BE ADDED</div>
+      </aside>
+      <div class="settings-content">
+        <div class="settings-content-header">
+          <div><p class="settings-kicker">PREFERENCES</p><h2 id="settingsHeading">Appearance</h2><p>Personalize how AEVIS looks on this device.</p></div>
+          <button id="closeSettingsButton" class="settings-close" type="button" aria-label="Close settings">×</button>
+        </div>
+        <section class="appearance-section">
+          <h3>THEME</h3>
+          <p>Choose the appearance for your AEVIS workspace.</p>
+          <div class="theme-options">
+            <button class="theme-choice selected" type="button" data-theme-choice="dark"><span class="theme-preview dark-preview"><i></i><i></i><i></i></span><b>Dark</b><small>Easy on the eyes</small><span class="theme-check">✓</span></button>
+            <button class="theme-choice" type="button" data-theme-choice="light"><span class="theme-preview light-preview"><i></i><i></i><i></i></span><b>Light</b><small>Bright and clear</small><span class="theme-check">✓</span></button>
+          </div>
+        </section>
+        <section class="appearance-section accent-section">
+          <h3>INTERFACE</h3>
+          <div class="appearance-info-row"><span><b>Layout</b><small>Minimal chat workspace</small></span><span class="settings-value">CURRENT</span></div>
+          <div class="appearance-info-row"><span><b>Accent colour</b><small>Default AEVIS accent</small></span><span class="accent-swatch"></span></div>
+        </section>
+        <div class="settings-bottom-note">Your appearance preference is saved on this device.</div>
       </div>
-
-      <div class="setting-item">
-        <span>MEMORY STATUS</span>
-        <strong>ACTIVE</strong>
-      </div>
-
-      <div class="setting-item">
-        <span>SAVED MESSAGES</span>
-        <strong id="settingsMemoryCount">0</strong>
-      </div>
-
-      <div class="setting-item">
-        <span>APPEARANCE</span>
-        <button id="themeButton">BRIGHT MODE</button>
-      </div>
-
-      <p class="about">
-        AEVIS is a personal AI assistant project,
-        built step by step.
-      </p>
-
-      <button id="closeSettingsButton">CLOSE SETTINGS</button>
-
-    </div>
-
-    <p class="footer">AEVIS • PERSONAL AI PROJECT</p>
-
+    </section>
   </div>
 
-  <script src="script.js"></script>
-
+  <script src="security-client.js?v=1.2"></script>
+  <script src="script.js?v=3.0"></script>
 </body>
 </html>

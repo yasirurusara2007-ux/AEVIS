@@ -1,4 +1,4 @@
-
+ 
 /* ==========================================
    AEVIS PROTOTYPE 0.2
    VERSION 4.0
@@ -9,6 +9,10 @@
 const sendButton = document.querySelector("#sendButton");
 const messageInput = document.querySelector("#messageInput");
 const chat = document.querySelector("#chat");
+const attachButton = document.querySelector("#attachButton");
+const attachMenu = document.querySelector("#attachMenu");
+const attachmentPreview = document.querySelector("#attachmentPreview");
+const selectedAttachments = [];
 
 const clearChatButton = document.querySelector("#clearChatButton");
 const settingsButton = document.querySelector("#settingsButton");
@@ -24,11 +28,59 @@ const MEMORY_KEY = "AEVIS_CONVERSATION_MEMORY";
 let conversation = [];
 let pendingReplyTimer = null;
 
+// SECURITY ACTIVITY INTEGRATION
+
+let activeTaskId = null;
+
+function emitSecurityActivity(input) {
+  const client = window.AEVISSecurityClient;
+
+  if (!client || typeof client.emitActivity !== "function") {
+    return { accepted: false, reason: "SECURITY_CLIENT_UNAVAILABLE" };
+  }
+
+  try {
+    return client.emitActivity({
+      source: {
+        component: "main-assistant",
+        instanceId: "aevis-web-prototype"
+      },
+      ...input
+    });
+  } catch (error) {
+    console.warn("AEVIS security activity could not be emitted:", error);
+    return { accepted: false, reason: "CLIENT_ERROR" };
+  }
+}
+
+// Informational-only feedback from the Security Gateway tab.
+// This browser event is never treated as permission or execution authority.
+const handledApprovalFeedback = new Set();
+window.addEventListener("storage", function(event) {
+  if (event.key !== "AEVIS_SECURITY_ACTIVITY_BRIDGE_V1" || !event.newValue) return;
+  try {
+    const feedback = JSON.parse(event.newValue);
+    if (!feedback || feedback.schemaVersion !== "1.0" ||
+        feedback.type !== "approval.decision.recorded" ||
+        typeof feedback.eventId !== "string" ||
+        typeof feedback.correlationId !== "string" ||
+        !["Approved — not executed", "Rejected", "Deferred"].includes(feedback.status) ||
+        handledApprovalFeedback.has(feedback.eventId)) return;
+    handledApprovalFeedback.add(feedback.eventId);
+    const notice = "Security Gateway reported a local approval decision: " + feedback.status +
+      ". This is informational only; no permission was granted and no action was executed.";
+    addMessage(notice, "assistant");
+  } catch (error) {
+    console.warn("Ignored invalid approval feedback event.", error);
+  }
+});
+
 // MEMORY STATUS
 
 function updateMemoryStatus() {
   const status = document.querySelector("#memoryStatus");
 
+  if (!status) return;
   status.innerHTML = "";
 
   const dot = document.createElement("span");
@@ -44,46 +96,68 @@ function updateMemoryStatus() {
   status.appendChild(dot);
   status.appendChild(label);
 
-  settingsMemoryCount.textContent = conversation.length;
+  if (settingsMemoryCount) settingsMemoryCount.textContent = conversation.length;
 }
 
 // LOAD MEMORY
 
+const CHATS_KEY = "AEVIS_CHATS_V1";
+const ACTIVE_CHAT_KEY = "AEVIS_ACTIVE_CHAT_V1";
+const PROJECTS_KEY = "AEVIS_PROJECTS_V1";
+let savedChats = [];
+let savedProjects = [];
+let activeChatId = null;
+
 function loadMemory() {
   try {
-    const savedMemory = localStorage.getItem(MEMORY_KEY);
-
-    if (savedMemory) {
-      const parsedMemory = JSON.parse(savedMemory);
-
-      if (Array.isArray(parsedMemory)) {
-        conversation = parsedMemory.filter(item =>
-          item &&
-          typeof item.text === "string" &&
-          (item.sender === "user" ||
-           item.sender === "assistant") &&
-          typeof item.time === "string"
-        );
-      }
+    savedChats = JSON.parse(localStorage.getItem(CHATS_KEY) || "[]");
+    savedProjects = JSON.parse(localStorage.getItem(PROJECTS_KEY) || "[]");
+    if (!Array.isArray(savedChats)) savedChats = [];
+    if (!Array.isArray(savedProjects)) savedProjects = [];
+    activeChatId = localStorage.getItem(ACTIVE_CHAT_KEY);
+    let active = savedChats.find(item => item.id === activeChatId);
+    if (!active) {
+      const legacy = JSON.parse(localStorage.getItem(MEMORY_KEY) || "[]");
+      const messages = Array.isArray(legacy) ? legacy.filter(item =>
+        item && typeof item.text === "string" &&
+        (item.sender === "user" || item.sender === "assistant") &&
+        typeof item.time === "string") : [];
+      active = { id: "chat-" + Date.now().toString(36), title: "Previous chat", messages, updatedAt: Date.now(), projectId: null };
+      savedChats.unshift(active);
+      activeChatId = active.id;
     }
+    conversation = Array.isArray(active.messages) ? active.messages.slice() : [];
+    localStorage.setItem(ACTIVE_CHAT_KEY, activeChatId);
+    localStorage.setItem(CHATS_KEY, JSON.stringify(savedChats));
   } catch (error) {
     console.error("AEVIS memory could not be loaded:", error);
     conversation = [];
+    savedChats = [];
+    savedProjects = [];
   }
 }
 
-// SAVE MEMORY
-
 function saveMemory() {
   try {
-    localStorage.setItem(
-      MEMORY_KEY,
-      JSON.stringify(conversation)
-    );
+    let active = savedChats.find(item => item.id === activeChatId);
+    if (!active) {
+      active = { id: activeChatId || ("chat-" + Date.now().toString(36)), title: "New chat", messages: [], updatedAt: Date.now(), projectId: null };
+      activeChatId = active.id;
+      savedChats.unshift(active);
+    }
+    active.messages = conversation.slice();
+    active.updatedAt = Date.now();
+    const firstUser = conversation.find(item => item.sender === "user");
+    if (firstUser && active.title === "New chat") active.title = firstUser.text.replace(/^Attachments:.*$/gm, "").trim().slice(0, 42) || "New chat";
+    savedChats.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    localStorage.setItem(CHATS_KEY, JSON.stringify(savedChats));
+    localStorage.setItem(ACTIVE_CHAT_KEY, activeChatId);
+    localStorage.setItem(PROJECTS_KEY, JSON.stringify(savedProjects));
+    localStorage.setItem(MEMORY_KEY, JSON.stringify(conversation));
+    if (typeof renderConversationMenu === "function") renderConversationMenu();
   } catch (error) {
     console.error("AEVIS memory could not be saved:", error);
   }
-
   updateMemoryStatus();
 }
 
@@ -163,11 +237,23 @@ function getReply(userMessage) {
 // SEND MESSAGE
 
 function sendMessage() {
-  const userMessage = messageInput.value.trim();
-
-  if (userMessage === "" || sendButton.disabled) return;
+  const typedMessage = messageInput.value.trim();
+  if ((!typedMessage && selectedAttachments.length === 0) || sendButton.disabled) return;
+  const attachmentNames = selectedAttachments.map(file => file.name);
+  const userMessage = [typedMessage, attachmentNames.length ? "Attachments: " + attachmentNames.join(", ") : ""].filter(Boolean).join("\\n");
 
   const userTime = getTime();
+  activeTaskId = "task-" + Date.now().toString(36);
+
+  emitSecurityActivity({
+    category: "Assistant",
+    type: "assistant.task.started",
+    taskId: activeTaskId,
+    severity: "info",
+    status: "Running",
+    title: "Assistant message started",
+    detail: "A new user message was received. Message content was not included."
+  });
 
   conversation.push({
     text: userMessage,
@@ -186,28 +272,101 @@ function sendMessage() {
   chat.scrollTop = chat.scrollHeight;
 
   messageInput.value = "";
+  selectedAttachments.splice(0, selectedAttachments.length);
+  renderAttachmentPreview();
   sendButton.disabled = true;
 
-  pendingReplyTimer = setTimeout(function() {
-    const reply = getReply(userMessage);
-    const replyTime = getTime();
+  pendingReplyTimer = setTimeout(async function() {
+    try {
+      let reply;
+      if (/^security permission test$/i.test(userMessage)) {
+        const client = window.AEVISSecurityClient;
+        if (!client || typeof client.checkPermission !== "function") {
+          reply = "Permission test unavailable: Security Gateway Client is not loaded.";
+        } else {
+          const permissionResult = await client.checkPermission({
+            schemaVersion: "1.0",
+            requestId: "manual-test-" + Date.now().toString(36),
+            actor: { type: "assistant", id: "main-assistant" },
+            resource: { type: "test-resource", sensitivity: "normal" },
+            operation: "read",
+            purpose: "Verify the AEVIS permission gateway integration",
+            taskId: activeTaskId
+          });
+          reply = "Security permission test result: " + permissionResult.decision.toUpperCase() +
+            "\nReason: " + permissionResult.reasonCode +
+            "\nPolicy: " + permissionResult.policyVersion +
+            "\nNo protected action was executed.";
+        }
+      } else if (/^security approval test$/i.test(userMessage)) {
+        const client = window.AEVISSecurityClient;
+        if (!client || typeof client.requestApproval !== "function") {
+          reply = "Approval test unavailable: Security Gateway Client is not loaded.";
+        } else {
+          const approvalResult = await client.requestApproval({
+            schemaVersion: "1.0",
+            requestId: "approval-test-" + Date.now().toString(36),
+            actor: { type: "assistant", id: "main-assistant" },
+            action: {
+              type: "publish",
+              summary: "Publish a sample post for the approval integration test",
+              resource: "test-content",
+              destination: "test channel (no real account connected)",
+              consequences: "The sample would become publicly visible if a real publishing service were connected."
+            },
+            taskId: activeTaskId
+          });
+          reply = "Security approval test: REQUEST RECORDED" +
+            "\nGateway status: " + approvalResult.status.toUpperCase() +
+            "\nReason: " + approvalResult.reasonCode +
+            "\nRequest ID: " + approvalResult.requestId +
+            "\nNo trusted approval was issued. No action was executed.";
+        }
+      } else {
+        reply = getReply(userMessage);
+      }
+      const replyTime = getTime();
 
-    thinking.remove();
+      thinking.remove();
 
-    conversation.push({
-      text: reply,
-      sender: "assistant",
-      time: replyTime
-    });
+      conversation.push({
+        text: reply,
+        sender: "assistant",
+        time: replyTime
+      });
 
-    saveMemory();
-    addMessage(reply, "assistant", replyTime);
+      saveMemory();
+      addMessage(reply, "assistant", replyTime);
 
-    sendButton.disabled = false;
-    messageInput.focus();
+      emitSecurityActivity({
+        category: "Assistant",
+        type: "assistant.response.completed",
+        taskId: activeTaskId,
+        severity: "info",
+        status: "Completed",
+        title: "Assistant response completed",
+        detail: "AEVIS generated a response. Message content was not included."
+      });
+    } catch (error) {
+      thinking.remove();
 
-    pendingReplyTimer = null;
+      emitSecurityActivity({
+        category: "Error",
+        type: "assistant.response.failed",
+        taskId: activeTaskId,
+        severity: "warning",
+        status: "Failed",
+        title: "Assistant response failed",
+        detail: "An error occurred while generating the assistant response."
+      });
 
+      console.error("AEVIS response generation failed:", error);
+    } finally {
+      sendButton.disabled = false;
+      messageInput.focus();
+      pendingReplyTimer = null;
+      activeTaskId = null;
+    }
   }, 1000);
 }
 
@@ -225,7 +384,7 @@ messageInput.addEventListener("keydown", function(event) {
 
 // CLEAR CHAT
 
-clearChatButton.addEventListener("click", function() {
+if (clearChatButton) clearChatButton.addEventListener("click", function() {
   const confirmClear = confirm(
     "Are you sure you want to clear this conversation?"
   );
@@ -234,6 +393,18 @@ clearChatButton.addEventListener("click", function() {
     if (pendingReplyTimer !== null) {
       clearTimeout(pendingReplyTimer);
       pendingReplyTimer = null;
+
+      emitSecurityActivity({
+        category: "Assistant",
+        type: "assistant.task.cancelled",
+        taskId: activeTaskId,
+        severity: "info",
+        status: "Cancelled",
+        title: "Pending assistant response cancelled",
+        detail: "The pending response was cancelled because the conversation was cleared."
+      });
+
+      activeTaskId = null;
     }
 
     conversation = [];
@@ -243,6 +414,15 @@ clearChatButton.addEventListener("click", function() {
     chat.innerHTML = "";
     sendButton.disabled = false;
     messageInput.focus();
+
+    emitSecurityActivity({
+      category: "Assistant",
+      type: "conversation.cleared",
+      severity: "info",
+      status: "Completed",
+      title: "Conversation cleared",
+      detail: "The local conversation history was cleared by the user."
+    });
   }
 });
 
@@ -262,6 +442,8 @@ function updateGreeting() {
     greeting = "Good evening!";
   }
 
+  if (!greetingElement) return;
+
   if (conversation.length > 0) {
     greetingElement.textContent =
       greeting +
@@ -275,7 +457,7 @@ function updateGreeting() {
 
 // SETTINGS PANEL
 
-settingsButton.addEventListener("click", function() {
+if (settingsButton && settingsPanel) settingsButton.addEventListener("click", function() {
   settingsPanel.classList.remove("hidden");
   updateMemoryStatus();
 
@@ -285,13 +467,13 @@ settingsButton.addEventListener("click", function() {
   });
 });
 
-closeSettingsButton.addEventListener("click", function() {
+if (closeSettingsButton && settingsPanel) closeSettingsButton.addEventListener("click", function() {
   settingsPanel.classList.add("hidden");
 });
 
 // APPEARANCE CONTROL
 
-themeButton.addEventListener("click", function() {
+if (themeButton) themeButton.addEventListener("click", function() {
   document.body.classList.toggle("bright-mode");
 
   if (document.body.classList.contains("bright-mode")) {
@@ -323,3 +505,387 @@ updateMemoryStatus();
 updateGreeting();
 
 console.log("AEVIS 0.2 - Version 4.0 online.");
+
+
+// HYBRID WORKSPACE NAVIGATION
+(function initWorkspaceNavigation() {
+  const navItems = Array.from(document.querySelectorAll(".nav-item[data-screen]"));
+  const screens = Array.from(document.querySelectorAll("[data-screen-panel]"));
+
+  function showScreen(name) {
+    screens.forEach(screen => {
+      const active = screen.dataset.screenPanel === name;
+      screen.classList.toggle("active-screen", active);
+      screen.setAttribute("aria-hidden", String(!active));
+    });
+    navItems.forEach(item => {
+      const active = item.dataset.screen === name;
+      item.classList.toggle("active", active);
+      if (active) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+    });
+    if (name === "memory") {
+      const count = document.querySelector("#memoryPageCount");
+      if (count) count.textContent = conversation.length;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  navItems.forEach(item => {
+    item.addEventListener("click", () => showScreen(item.dataset.screen));
+  });
+
+  document.querySelectorAll("[data-go-screen]").forEach(button => {
+    button.addEventListener("click", () => showScreen(button.dataset.goScreen));
+  });
+
+  const count = document.querySelector("#memoryPageCount");
+  if (count) count.textContent = conversation.length;
+})();
+
+
+// AEVIS top menu, chat history and settings
+function renderConversationMenu() {
+  const chatsList = document.querySelector("#recentChatsList");
+  const projectsList = document.querySelector("#recentProjectsList");
+  if (chatsList) {
+    chatsList.innerHTML = "";
+    const chats = savedChats.slice().sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 12);
+    if (!chats.length) chatsList.innerHTML = '<p class="recent-empty">No previous chats yet</p>';
+    chats.forEach(item => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "recent-chat-item" + (item.id === activeChatId ? " active" : "");
+      button.textContent = item.title || "New chat";
+      button.title = button.textContent;
+      button.addEventListener("click", () => openSavedChat(item.id));
+      chatsList.appendChild(button);
+    });
+  }
+  if (projectsList) {
+    projectsList.innerHTML = "";
+    if (!savedProjects.length) projectsList.innerHTML = '<p class="recent-empty">No projects yet</p>';
+    savedProjects.slice().reverse().forEach(project => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "recent-chat-item project-item";
+      button.textContent = project.name;
+      button.addEventListener("click", () => {
+        createNewChat(project.id);
+      });
+      projectsList.appendChild(button);
+    });
+  }
+}
+
+function openSavedChat(id) {
+  document.body.classList.remove("main-menu-active");
+  const selected = savedChats.find(item => item.id === id);
+  if (!selected) return;
+  activeChatId = selected.id;
+  conversation = Array.isArray(selected.messages) ? selected.messages.slice() : [];
+  localStorage.setItem(ACTIVE_CHAT_KEY, activeChatId);
+  restoreMemory();
+  const mainChat = document.querySelector("#mainChatScreen");
+  const placeholder = document.querySelector("#workspacePlaceholder");
+  if (mainChat) mainChat.classList.remove("hidden");
+  if (placeholder) placeholder.classList.add("hidden");
+  const mainMenuScreen = document.querySelector("#mainMenuScreen");
+  if (!document.body.dataset.aevisScreen) document.body.dataset.aevisScreen = document.body.classList.contains("main-menu-active") ? "main" : "chat";
+  if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
+  const voiceScreen = document.querySelector("#voiceModeScreen");
+  if (voiceScreen) voiceScreen.classList.add("hidden");
+  renderConversationMenu();
+}
+
+function createNewChat(title = "New chat", projectId = null) {
+  document.body.classList.remove("main-menu-active");
+  if (conversation.length) saveMemory();
+  activeChatId = "chat-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,6);
+  conversation = [];
+  savedChats.unshift({ id: activeChatId, title: title.trim().slice(0, 50) || "New chat", messages: [], updatedAt: Date.now(), projectId });
+  localStorage.setItem(ACTIVE_CHAT_KEY, activeChatId);
+  saveMemory();
+  restoreMemory();
+  const mainChat = document.querySelector("#mainChatScreen");
+  const placeholder = document.querySelector("#workspacePlaceholder");
+  if (mainChat) mainChat.classList.remove("hidden");
+  if (placeholder) placeholder.classList.add("hidden");
+  const mainMenuScreen = document.querySelector("#mainMenuScreen");
+  if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
+  const voiceScreen = document.querySelector("#voiceModeScreen");
+  if (voiceScreen) voiceScreen.classList.add("hidden");
+  const input = document.querySelector("#messageInput");
+  if (input) input.focus();
+  renderConversationMenu();
+}
+
+(function initAevIsTopNavigation() {
+  const menuButton = document.querySelector("#menuButton");
+  // Keep the active page identity in sync with the top navigation.
+  document.body.dataset.aevisScreen = document.body.dataset.aevisScreen || "chat";
+  const menu = document.querySelector("#mainMenu");
+  const menuBackdrop = document.querySelector("#menuBackdrop");
+  const settingsButton = document.querySelector("#settingsButton");
+  const settingsOverlay = document.querySelector("#settingsOverlay");
+  const closeSettingsButton = document.querySelector("#closeSettingsButton");
+  const themeChoices = Array.from(document.querySelectorAll("[data-theme-choice]"));
+  const mainChat = document.querySelector("#mainChatScreen");
+  const placeholder = document.querySelector("#workspacePlaceholder");
+  const workspaceTitle = document.querySelector("#workspaceTitle");
+  const returnToChat = document.querySelector("#returnToChat");
+  const newChatButton = document.querySelector("#newChatButton");
+  const newProjectButton = document.querySelector("#newProjectButton");
+
+  function closeMenu() {
+    if (!menu || !menuButton) return;
+    menu.classList.add("hidden");
+    if (menuBackdrop) menuBackdrop.classList.add("hidden");
+    menuButton.setAttribute("aria-expanded", "false");
+  }
+  function openMenu() {
+    if (!menu || !menuButton) return;
+    renderConversationMenu();
+    menu.classList.remove("hidden");
+    if (menuBackdrop) menuBackdrop.classList.remove("hidden");
+    menuButton.setAttribute("aria-expanded", "true");
+  }
+  function setTheme(theme, save = true) {
+    document.body.classList.toggle("aevis-light", theme === "light");
+    themeChoices.forEach(choice => {
+      const selected = choice.dataset.themeChoice === theme;
+      choice.classList.toggle("selected", selected);
+      choice.setAttribute("aria-pressed", String(selected));
+    });
+    if (save) {
+      try { localStorage.setItem("AEVIS_APPEARANCE_THEME", theme); } catch (error) {}
+    }
+  }
+
+  let savedTheme = "dark";
+  try {
+    const storedTheme = localStorage.getItem("AEVIS_APPEARANCE_THEME");
+    if (storedTheme === "dark" || storedTheme === "light") savedTheme = storedTheme;
+  } catch (error) {}
+  setTheme(savedTheme, false);
+  renderConversationMenu();
+
+  if (menuButton && menu) menuButton.addEventListener("click", () => {
+    if (menu.classList.contains("hidden")) openMenu();
+    else closeMenu();
+  });
+  if (menuBackdrop) menuBackdrop.addEventListener("click", closeMenu);
+  document.addEventListener("click", event => {
+    if (menu && menuButton && !menu.contains(event.target) && !menuButton.contains(event.target) &&
+        (!menuBackdrop || event.target !== menuBackdrop)) closeMenu();
+  });
+  const voiceScreen = document.querySelector("#voiceModeScreen");
+  const voiceBackButton = document.querySelector("#voiceBackButton");
+  const voiceStartButton = document.querySelector("#voiceStartButton");
+  const voiceStatus = document.querySelector("#voiceStatus");
+  const mainMenuScreen = document.querySelector("#mainMenuScreen");
+  function showChatScreen() {
+    document.body.classList.remove("main-menu-active");
+    document.body.dataset.aevisScreen = "chat";
+    if (placeholder) delete placeholder.dataset.workspace;
+    if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
+    if (mainChat) mainChat.classList.remove("hidden");
+    if (placeholder) placeholder.classList.add("hidden");
+    if (voiceScreen) voiceScreen.classList.add("hidden");
+  }
+  function showMainMenuScreen() {
+    document.body.classList.add("main-menu-active");
+    document.body.dataset.aevisScreen = "main";
+    closeMenu();
+    if (mainChat) mainChat.classList.add("hidden");
+    if (placeholder) placeholder.classList.add("hidden");
+    if (voiceScreen) voiceScreen.classList.add("hidden");
+    if (mainMenuScreen) mainMenuScreen.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll("[data-destination='main']").forEach(item => item.addEventListener("click", showMainMenuScreen));
+  document.querySelectorAll("[data-open-destination]").forEach(item => item.addEventListener("click", () => {
+    const destination = item.dataset.openDestination;
+    if (destination === "chat") { showChatScreen(); return; }
+    if (destination === "settings") {
+      document.body.dataset.aevisScreen = "settings";
+      if (settingsOverlay) settingsOverlay.classList.remove("hidden");
+      return;
+    }
+    if (destination === "security") { window.location.href = "./security.html"; return; }
+    const titles = {
+      command: "Command Center",
+      memory: "Memory Center",
+      agents: "Agent Control Center",
+      tasks: "Task & Automation Center",
+      research: "Research Center"
+    };
+    if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
+    if (mainChat) mainChat.classList.add("hidden");
+    if (voiceScreen) voiceScreen.classList.add("hidden");
+    if (workspaceTitle) workspaceTitle.textContent = titles[destination] || "AEVIS Workspace";
+    document.body.dataset.aevisScreen = destination;
+    if (placeholder) {
+      placeholder.classList.remove("hidden");
+      placeholder.dataset.workspace = destination;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+  document.querySelectorAll("[data-destination='plugins'],[data-destination='customize']").forEach(item => {
+    item.addEventListener("click", () => {
+      const destination = item.dataset.destination;
+      const titles = { plugins: "Plugins", customize: "Customize" };
+      closeMenu();
+      if (workspaceTitle) workspaceTitle.textContent = titles[destination];
+      document.body.dataset.aevisScreen = destination;
+      if (placeholder) placeholder.dataset.workspace = destination;
+      if (mainChat) mainChat.classList.add("hidden");
+      if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
+      if (voiceScreen) voiceScreen.classList.add("hidden");
+      if (placeholder) placeholder.classList.remove("hidden");
+    });
+  });
+  document.querySelectorAll("[data-destination='voice']").forEach(item => item.addEventListener("click", () => {
+    closeMenu();
+    document.body.dataset.aevisScreen = "voice";
+    if (mainChat) mainChat.classList.add("hidden");
+    if (placeholder) placeholder.classList.add("hidden");
+    if (voiceScreen) voiceScreen.classList.remove("hidden");
+    if (voiceStatus) voiceStatus.textContent = "Ready to listen";
+  }));
+  if (voiceBackButton) voiceBackButton.addEventListener("click", () => {
+    document.body.dataset.aevisScreen = "chat";
+    if (voiceScreen) voiceScreen.classList.add("hidden");
+    if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
+    if (mainChat) mainChat.classList.remove("hidden");
+  });
+  if (voiceStartButton) voiceStartButton.addEventListener("click", () => {
+    if (voiceStatus) voiceStatus.textContent = "Voice service is not connected yet";
+  });
+  function askForName(kind, onSave) {
+    const isProject = kind === "project";
+    const overlay = document.createElement("div");
+    overlay.className = "name-dialog-overlay";
+    overlay.innerHTML = `
+      <form class="name-dialog" role="dialog" aria-modal="true" aria-labelledby="nameDialogTitle">
+        <div class="name-dialog-mark">${isProject ? "▦" : "✎"}</div>
+        <h2 id="nameDialogTitle">${isProject ? "New Project" : "New Chat"}</h2>
+        <p>${isProject ? "Give your project a name to get started." : "What would you like to call this chat?"}</p>
+        <label for="aevisNameInput">${isProject ? "Project name" : "Chat name"}</label>
+        <input id="aevisNameInput" type="text" maxlength="50" placeholder="${isProject ? "Enter project name" : "Enter chat name"}" autocomplete="off" required>
+        <div class="name-dialog-actions">
+          <button type="button" class="name-dialog-cancel">Cancel</button>
+          <button type="submit" class="name-dialog-save">Save</button>
+        </div>
+      </form>`;
+    document.body.appendChild(overlay);
+    const form = overlay.querySelector("form");
+    const input = overlay.querySelector("input");
+    const close = () => overlay.remove();
+    overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
+    overlay.querySelector(".name-dialog-cancel").addEventListener("click", close);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const name = input.value.trim();
+      if (!name) { input.focus(); return; }
+      close();
+      onSave(name.slice(0, 50));
+    });
+    input.focus();
+  }
+
+  if (newChatButton) newChatButton.addEventListener("click", () => {
+    closeMenu();
+    askForName("chat", name => createNewChat(name));
+  });
+  if (newProjectButton) newProjectButton.addEventListener("click", () => {
+    closeMenu();
+    askForName("project", name => {
+      const project = { id: "project-" + Date.now().toString(36), name, createdAt: Date.now() };
+      savedProjects.push(project);
+      localStorage.setItem(PROJECTS_KEY, JSON.stringify(savedProjects));
+      createNewChat(name, project.id);
+    });
+  });
+  if (returnToChat) returnToChat.addEventListener("click", showMainMenuScreen);
+  if (settingsButton && settingsOverlay) settingsButton.addEventListener("click", () => {
+    closeMenu();
+    settingsOverlay.classList.remove("hidden");
+  });
+  if (closeSettingsButton && settingsOverlay) closeSettingsButton.addEventListener("click", () => { settingsOverlay.classList.add("hidden"); document.body.dataset.aevisScreen = document.body.classList.contains("main-menu-active") ? "main" : "chat"; });
+  if (settingsOverlay) settingsOverlay.addEventListener("click", event => {
+    if (event.target === settingsOverlay) settingsOverlay.classList.add("hidden");
+  });
+  themeChoices.forEach(choice => choice.addEventListener("click", () => setTheme(choice.dataset.themeChoice)));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeMenu();
+      if (settingsOverlay) settingsOverlay.classList.add("hidden");
+    }
+  });
+})();
+
+// LOCAL ATTACHMENT PICKER (selection and preview only; no upload service connected)
+(function initAttachmentPicker() {
+  const pickers = {
+    photos: document.querySelector("#photoPicker"),
+    camera: document.querySelector("#cameraPicker"),
+    video: document.querySelector("#videoPicker"),
+    files: document.querySelector("#filePicker")
+  };
+  function renderAttachmentPreview() {
+    if (!attachmentPreview) return;
+    attachmentPreview.innerHTML = "";
+    attachmentPreview.classList.toggle("hidden", selectedAttachments.length === 0);
+    selectedAttachments.forEach((file, index) => {
+      const chip = document.createElement("div");
+      chip.className = "attachment-chip";
+      const icon = document.createElement("span");
+      icon.className = "attachment-chip-icon";
+      icon.textContent = file.type.startsWith("image/") ? "▧" : file.type.startsWith("video/") ? "▶" : "▤";
+      const name = document.createElement("span");
+      name.className = "attachment-chip-name";
+      name.textContent = file.name;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "attachment-remove";
+      remove.setAttribute("aria-label", "Remove " + file.name);
+      remove.textContent = "×";
+      remove.addEventListener("click", () => {
+        selectedAttachments.splice(index, 1);
+        renderAttachmentPreview();
+      });
+      chip.append(icon, name, remove);
+      attachmentPreview.appendChild(chip);
+    });
+  }
+  if (attachButton && attachMenu) {
+    attachButton.addEventListener("click", () => {
+      const opening = attachMenu.classList.contains("hidden");
+      attachMenu.classList.toggle("hidden", !opening);
+      attachButton.setAttribute("aria-expanded", String(opening));
+    });
+    attachMenu.querySelectorAll("[data-picker]").forEach(item => {
+      item.addEventListener("click", () => {
+        const picker = pickers[item.dataset.picker];
+        attachMenu.classList.add("hidden");
+        attachButton.setAttribute("aria-expanded", "false");
+        if (picker) picker.click();
+      });
+    });
+    document.addEventListener("click", event => {
+      if (!attachMenu.contains(event.target) && !attachButton.contains(event.target)) {
+        attachMenu.classList.add("hidden");
+        attachButton.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+  Object.values(pickers).forEach(picker => {
+    if (!picker) return;
+    picker.addEventListener("change", () => {
+      Array.from(picker.files || []).forEach(file => selectedAttachments.push(file));
+      renderAttachmentPreview();
+      picker.value = "";
+    });
+  });
+})();
