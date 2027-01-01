@@ -1001,3 +1001,40 @@ body[data-aevis-screen="voice"] .aevis-topbar{display:none!important}
 .voice-orb-ring{border-color:#62baff66!important}
 .voice-orb-glow{inset:10%!important;background:#1677ff45!important;filter:blur(48px)!important}
 @media(max-width:480px){.voice-orb-wrap{width:min(88vw,390px)!important;height:min(88vw,390px)!important;margin:16px auto 2px!important}}
+
+
+/* Separate blue Voice Mode bubble in the three-dot navigation menu. */
+.main-menu .voice-menu-item{
+  width:calc(100% - 8px)!important;
+  min-height:66px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  margin:12px 4px 5px!important;
+  padding:10px 12px!important;
+  border:1px solid #347bd0!important;
+  border-radius:14px!important;
+  background:linear-gradient(112deg,#123b78 0%,#102b55 52%,#101d3b 100%)!important;
+  color:#f5f9ff!important;
+  box-shadow:0 0 18px #247cff30,inset 0 0 18px #398bff12!important;
+}
+.main-menu .voice-menu-item:hover{
+  border-color:#65b5ff!important;
+  background:linear-gradient(112deg,#174b91 0%,#153568 52%,#14264b 100%)!important;
+  box-shadow:0 0 23px #247cff55!important;
+}
+.main-menu .voice-menu-item .voice-mode-icon{
+  width:40px!important;height:40px!important;flex:0 0 40px!important;
+  display:grid!important;place-items:center!important;
+  border-radius:50%!important;
+  background:linear-gradient(145deg,#4caaff,#1769e8)!important;
+  color:#fff!important;font-size:21px!important;
+  box-shadow:0 0 18px #318cff77!important;
+}
+.main-menu .voice-menu-item .voice-mode-copy{display:flex;flex:1;flex-direction:column;gap:4px}
+.main-menu .voice-menu-item .voice-mode-copy b{font-size:13px;font-weight:750}
+.main-menu .voice-menu-item .voice-mode-copy small{font-size:10px;color:#b7d6ff}
+.main-menu .voice-menu-item .voice-mode-arrow{font-size:25px;color:#8fc2ff}
+body.aevis-light .main-menu .voice-menu-item{background:linear-gradient(112deg,#dcecff,#edf4ff)!important;color:#15345a!important;border-color:#83b5f2!important}
+body.aevis-light .main-menu .voice-menu-item .voice-mode-copy small{color:#45658f}
+body.aevis-light .main-menu .voice-menu-item .voice-mode-arrow{color:#1769e8}
