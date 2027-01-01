@@ -991,3 +991,13 @@ body[data-aevis-screen="chat"] .aevis-topbar #settingsButton{display:grid!import
 #menuBackdrop{z-index:1201!important}
 body.main-menu-active .aevis-topbar{display:flex!important;visibility:visible!important}
 body.main-menu-active .aevis-topbar #menuButton{display:grid!important;visibility:visible!important;opacity:1!important}
+
+
+/* Voice Mode: restore the large standalone blue holographic bubble. */
+body[data-aevis-screen="voice"] .aevis-topbar{display:none!important}
+.voice-orb-wrap{width:min(88vw,470px)!important;height:min(88vw,470px)!important;margin:18px auto 2px!important}
+.voice-orb{width:78%!important;height:78%!important;border:1px solid #8bd3ffcc!important;background:radial-gradient(circle at 34% 25%,#b4edff 0%,#55b5ff 15%,#247fe9 38%,#1050a5 68%,#061a3b 100%)!important;box-shadow:0 0 38px #258bffbb,0 0 105px #1265db88,0 0 175px #0c56c955,inset 0 0 42px #d8f4ff55!important}
+.voice-orb-core{width:76%!important;height:76%!important;border-color:#d7f1ffbb!important;background:radial-gradient(circle at 35% 28%,#b5f0ff 0%,#4c9fff 42%,#1455a9 78%,#08234c 100%)!important;box-shadow:inset 0 0 34px #d7f4ff77,0 0 28px #7ccaff66!important}
+.voice-orb-ring{border-color:#62baff66!important}
+.voice-orb-glow{inset:10%!important;background:#1677ff45!important;filter:blur(48px)!important}
+@media(max-width:480px){.voice-orb-wrap{width:min(88vw,390px)!important;height:min(88vw,390px)!important;margin:16px auto 2px!important}}
