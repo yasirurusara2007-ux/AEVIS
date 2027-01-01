@@ -694,6 +694,7 @@ function createNewChat(title = "New chat", projectId = null) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   document.querySelectorAll("[data-destination='main']").forEach(item => item.addEventListener("click", showMainMenuScreen));
+  document.querySelectorAll("[data-destination='chat']").forEach(item => item.addEventListener("click", () => { closeMenu(); showChatScreen(); }));
   document.querySelectorAll("[data-open-destination]").forEach(item => item.addEventListener("click", () => {
     const destination = item.dataset.openDestination;
     if (destination === "chat") { showChatScreen(); return; }
