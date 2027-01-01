@@ -1117,3 +1117,16 @@ body[data-aevis-screen="voice"] .face-jaw{
     width:min(66vw,290px)!important;height:min(66vw,290px)!important;
   }
 }
+
+
+/* Workspace navigation visibility: top controls belong only to the Chat screen.
+   Hide both the Settings and three-dot buttons whenever another screen or overlay is open. */
+body[data-aevis-screen]:not([data-aevis-screen="chat"]) .aevis-topbar{
+  display:none!important;
+}
+body:has(#settingsOverlay:not(.hidden)) .aevis-topbar,
+body:has(#workspacePlaceholder:not(.hidden)) .aevis-topbar,
+body:has(#voiceModeScreen:not(.hidden)) .aevis-topbar,
+body:has(#mainMenuScreen:not(.hidden)) .aevis-topbar{
+  display:none!important;
+}
