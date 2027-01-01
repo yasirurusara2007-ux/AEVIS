@@ -622,6 +622,8 @@ function createNewChat(title = "New chat", projectId = null) {
 
 (function initAevIsTopNavigation() {
   const menuButton = document.querySelector("#menuButton");
+  // Keep the active page identity in sync with the top navigation.
+  document.body.dataset.aevisScreen = document.body.dataset.aevisScreen || "chat";
   const menu = document.querySelector("#mainMenu");
   const menuBackdrop = document.querySelector("#menuBackdrop");
   const settingsButton = document.querySelector("#settingsButton");
