@@ -589,6 +589,10 @@ function openSavedChat(id) {
   const placeholder = document.querySelector("#workspacePlaceholder");
   if (mainChat) mainChat.classList.remove("hidden");
   if (placeholder) placeholder.classList.add("hidden");
+  const mainMenuScreen = document.querySelector("#mainMenuScreen");
+  if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
+  const voiceScreen = document.querySelector("#voiceModeScreen");
+  if (voiceScreen) voiceScreen.classList.add("hidden");
   renderConversationMenu();
 }
 
@@ -604,6 +608,10 @@ function createNewChat(title = "New chat", projectId = null) {
   const placeholder = document.querySelector("#workspacePlaceholder");
   if (mainChat) mainChat.classList.remove("hidden");
   if (placeholder) placeholder.classList.add("hidden");
+  const mainMenuScreen = document.querySelector("#mainMenuScreen");
+  if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
+  const voiceScreen = document.querySelector("#voiceModeScreen");
+  if (voiceScreen) voiceScreen.classList.add("hidden");
   const input = document.querySelector("#messageInput");
   if (input) input.focus();
   renderConversationMenu();
@@ -670,11 +678,39 @@ function createNewChat(title = "New chat", projectId = null) {
   const voiceBackButton = document.querySelector("#voiceBackButton");
   const voiceStartButton = document.querySelector("#voiceStartButton");
   const voiceStatus = document.querySelector("#voiceStatus");
-  document.querySelectorAll("[data-destination='main']").forEach(item => item.addEventListener("click", () => {
-    closeMenu();
+  const mainMenuScreen = document.querySelector("#mainMenuScreen");
+  function showChatScreen() {
+    if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
     if (mainChat) mainChat.classList.remove("hidden");
     if (placeholder) placeholder.classList.add("hidden");
     if (voiceScreen) voiceScreen.classList.add("hidden");
+  }
+  function showMainMenuScreen() {
+    closeMenu();
+    if (mainChat) mainChat.classList.add("hidden");
+    if (placeholder) placeholder.classList.add("hidden");
+    if (voiceScreen) voiceScreen.classList.add("hidden");
+    if (mainMenuScreen) mainMenuScreen.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll("[data-destination='main']").forEach(item => item.addEventListener("click", showMainMenuScreen));
+  document.querySelectorAll("[data-open-destination]").forEach(item => item.addEventListener("click", () => {
+    const destination = item.dataset.openDestination;
+    if (destination === "chat") { showChatScreen(); return; }
+    if (destination === "security") { window.location.href = "./security.html"; return; }
+    const titles = {
+      command: "Command Center",
+      memory: "Memory Center",
+      agents: "Agent Control Center",
+      tasks: "Task & Automation Center",
+      research: "Research Center"
+    };
+    if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
+    if (mainChat) mainChat.classList.add("hidden");
+    if (voiceScreen) voiceScreen.classList.add("hidden");
+    if (workspaceTitle) workspaceTitle.textContent = titles[destination] || "AEVIS Workspace";
+    if (placeholder) placeholder.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }));
   document.querySelectorAll("[data-destination='plugins'],[data-destination='customize']").forEach(item => {
     item.addEventListener("click", () => {
@@ -696,6 +732,7 @@ function createNewChat(title = "New chat", projectId = null) {
   }));
   if (voiceBackButton) voiceBackButton.addEventListener("click", () => {
     if (voiceScreen) voiceScreen.classList.add("hidden");
+    if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
     if (mainChat) mainChat.classList.remove("hidden");
   });
   if (voiceStartButton) voiceStartButton.addEventListener("click", () => {
