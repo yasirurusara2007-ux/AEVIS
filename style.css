@@ -713,3 +713,18 @@ body.main-menu-active .settings-top-button{display:none!important}
 .settings-nav-item.active span{color:#f2d36e}
 .settings-close{border-color:#806d2d;color:#f2d36e}
 @media(max-width:650px){.main-menu-settings-button{margin-top:14px;padding:12px}.main-menu-settings-button small{font-size:8px}}
+
+
+/* Page-aware colour for the persistent three-dot navigation control */
+.aevis-topbar .topbar-button{width:42px;height:42px;border:1px solid var(--topbar-accent-edge,#247b9d);border-radius:50%;background:var(--topbar-accent-bg,#09283a);color:var(--topbar-accent,#69dfff);box-shadow:0 0 18px var(--topbar-accent-glow,#32cfff22),inset 0 0 12px var(--topbar-accent-glow,#32cfff0c);text-shadow:0 0 9px currentColor}
+.aevis-topbar .topbar-button:hover{background:var(--topbar-accent-hover,#103c52);filter:none}
+body[data-aevis-screen="main"]{--topbar-accent:#69dfff;--topbar-accent-edge:#247b9d;--topbar-accent-bg:#09283a;--topbar-accent-hover:#10435b;--topbar-accent-glow:#32cfff33}
+body[data-aevis-screen="chat"]{--topbar-accent:#69dfff;--topbar-accent-edge:#247b9d;--topbar-accent-bg:#09283a;--topbar-accent-hover:#10435b;--topbar-accent-glow:#32cfff33}
+body[data-aevis-screen="voice"]{--topbar-accent:#72e8d0;--topbar-accent-edge:#287e70;--topbar-accent-bg:#0b302c;--topbar-accent-hover:#12483f;--topbar-accent-glow:#54e2b633}
+body[data-aevis-screen="command"],body[data-aevis-screen="plugins"]{--topbar-accent:#c49aff;--topbar-accent-edge:#684b91;--topbar-accent-bg:#24183a;--topbar-accent-hover:#35224f;--topbar-accent-glow:#c49aff33}
+body[data-aevis-screen="memory"]{--topbar-accent:#63e5b0;--topbar-accent-edge:#286d56;--topbar-accent-bg:#0c3027;--topbar-accent-hover:#124735;--topbar-accent-glow:#63e5b033}
+body[data-aevis-screen="agents"]{--topbar-accent:#ffc66d;--topbar-accent-edge:#80602e;--topbar-accent-bg:#342613;--topbar-accent-hover:#49351a;--topbar-accent-glow:#ffc66d33}
+body[data-aevis-screen="tasks"]{--topbar-accent:#ff8eae;--topbar-accent-edge:#82435a;--topbar-accent-bg:#351b29;--topbar-accent-hover:#4b2638;--topbar-accent-glow:#ff8eae33}
+body[data-aevis-screen="research"],body[data-aevis-screen="customize"]{--topbar-accent:#a6baff;--topbar-accent-edge:#52699e;--topbar-accent-bg:#1b2540;--topbar-accent-hover:#29365a;--topbar-accent-glow:#7faaff33}
+body[data-aevis-screen="settings"]{--topbar-accent:#f2d36e;--topbar-accent-edge:#806d2d;--topbar-accent-bg:#302a12;--topbar-accent-hover:#443a19;--topbar-accent-glow:#d9b84b33}
+.voice-screen-footer{display:none!important}
