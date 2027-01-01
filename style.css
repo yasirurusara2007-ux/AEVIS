@@ -940,3 +940,19 @@ body.main-menu-active .main-menu-screen{
   background:#050607!important;
 }
 
+
+
+/* AEVIS holographic face inside the voice orb */
+.voice-orb-core{overflow:hidden;position:relative}
+.aevis-face{position:relative;width:76%;height:76%;filter:drop-shadow(0 0 7px #8de8ff99)}
+.face-brow{position:absolute;left:18%;right:18%;top:19%;height:18%;border-top:2px solid #d8f8ffcc;border-radius:50% 50% 0 0;opacity:.8}
+.face-eye{position:absolute;top:35%;width:24%;height:9%;background:linear-gradient(180deg,#eaffff,#56dfff 55%,#168cff);clip-path:polygon(0 50%,22% 0,78% 0,100% 50%,78% 100%,22% 100%);box-shadow:0 0 12px #8ceeff}
+.face-eye-left{left:12%}.face-eye-right{right:12%}
+.face-nose{position:absolute;left:48%;top:42%;width:4%;height:23%;border-left:1.5px solid #d7f7ffbb;border-bottom:1.5px solid #d7f7ff99;transform:skew(-12deg);opacity:.8}
+.face-cheek{position:absolute;top:53%;width:17%;height:10%;border-top:1px solid #8ceaff99;border-radius:50%;opacity:.75}
+.face-cheek-left{left:4%;transform:rotate(-12deg)}.face-cheek-right{right:4%;transform:rotate(12deg)}
+.face-mouth{position:absolute;left:34%;right:34%;top:70%;height:5px;border-top:1.5px solid #e7fcff;border-bottom:1px solid #61dfff;border-radius:50%;box-shadow:0 0 8px #69dfff}
+.face-jaw{position:absolute;left:24%;right:24%;top:56%;height:36%;border:1px solid #8ceaff88;border-top:0;border-radius:0 0 48% 48%;transform:perspective(30px) rotateX(-5deg)}
+.voice-start-button{width:142px;height:52px;border-radius:15px;font-size:13px;font-weight:850;letter-spacing:3px}
+.voice-start-label{letter-spacing:2.4px}
+@media(max-width:480px){.voice-start-button{width:132px;height:48px}}
