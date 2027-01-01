@@ -652,7 +652,12 @@ function createNewChat(title = "New chat", projectId = null) {
     menuButton.setAttribute("aria-expanded", "true");
   }
   function setTheme(theme, save = true) {
+    const allowedThemes = ["dark", "light", "blue", "cyan", "red"];
+    if (!allowedThemes.includes(theme)) theme = "dark";
     document.body.classList.toggle("aevis-light", theme === "light");
+    ["blue", "cyan", "red"].forEach(colour => {
+      document.body.classList.toggle("aevis-" + colour, theme === colour);
+    });
     themeChoices.forEach(choice => {
       const selected = choice.dataset.themeChoice === theme;
       choice.classList.toggle("selected", selected);
@@ -666,7 +671,7 @@ function createNewChat(title = "New chat", projectId = null) {
   let savedTheme = "dark";
   try {
     const storedTheme = localStorage.getItem("AEVIS_APPEARANCE_THEME");
-    if (storedTheme === "dark" || storedTheme === "light") savedTheme = storedTheme;
+    if (["dark", "light", "blue", "cyan", "red"].includes(storedTheme)) savedTheme = storedTheme;
   } catch (error) {}
   setTheme(savedTheme, false);
   renderConversationMenu();
