@@ -1038,3 +1038,82 @@ body[data-aevis-screen="voice"] .aevis-topbar{display:none!important}
 body.aevis-light .main-menu .voice-menu-item{background:linear-gradient(112deg,#dcecff,#edf4ff)!important;color:#15345a!important;border-color:#83b5f2!important}
 body.aevis-light .main-menu .voice-menu-item .voice-mode-copy small{color:#45658f}
 body.aevis-light .main-menu .voice-menu-item .voice-mode-arrow{color:#1769e8}
+
+
+/* Voice Mode refinement: restore the original orb footprint and give AEVIS a more lifelike holographic face. */
+body[data-aevis-screen="voice"] .voice-orb-wrap{
+  width:min(66vw,330px)!important;
+  height:min(66vw,330px)!important;
+  margin:22px auto 4px!important;
+}
+body[data-aevis-screen="voice"] .voice-orb{
+  width:45%!important;
+  height:45%!important;
+}
+body[data-aevis-screen="voice"] .voice-orb-core{
+  width:72%!important;
+  height:72%!important;
+}
+body[data-aevis-screen="voice"] .voice-orb-glow{inset:22%!important;filter:blur(35px)!important}
+body[data-aevis-screen="voice"] .aevis-face{
+  width:70%!important;
+  height:82%!important;
+  overflow:hidden;
+  border:1px solid #b9f0ff88;
+  border-radius:48% 48% 45% 45% / 39% 39% 58% 58%;
+  background:
+    radial-gradient(ellipse at 50% 38%,#d9f7ff88 0%,#75d5ff55 30%,transparent 65%),
+    linear-gradient(105deg,#0a3d80 0%,#80dcff 24%,#d5f7ff 48%,#59b9f2 70%,#0b3c7d 100%);
+  box-shadow:inset 0 0 20px #e6fbff88,0 0 18px #5bcaff77;
+  filter:drop-shadow(0 0 8px #8de8ffbb);
+}
+body[data-aevis-screen="voice"] .face-brow{
+  left:13%;right:13%;top:27%;height:9%;
+  border-top:2px solid #e8fcff;
+  border-radius:50% 50% 0 0;
+  opacity:.95;
+}
+body[data-aevis-screen="voice"] .face-eye{
+  top:37%;width:27%;height:7%;
+  border-radius:50% 50% 45% 45%;
+  clip-path:none;
+  background:radial-gradient(ellipse at 50% 50%,#ffffff 0%,#c8f6ff 28%,#55caff 62%,#1475d7 100%);
+  box-shadow:0 0 5px #fff,0 0 13px #75ddff,0 0 22px #45baffaa;
+}
+body[data-aevis-screen="voice"] .face-eye-left{left:10%}
+body[data-aevis-screen="voice"] .face-eye-right{right:10%}
+body[data-aevis-screen="voice"] .face-nose{
+  left:47%;top:41%;width:7%;height:24%;
+  border-left:1px solid #dffaffdd;
+  border-bottom:1px solid #dffaffcc;
+  border-radius:0 0 3px 2px;
+  box-shadow:-4px 2px 7px #a5eaff55;
+  opacity:.9;
+}
+body[data-aevis-screen="voice"] .face-cheek{
+  top:54%;width:20%;height:13%;
+  border-top:2px solid #b9efff99;
+  border-radius:50%;
+  filter:blur(1px);
+}
+body[data-aevis-screen="voice"] .face-cheek-left{left:1%}
+body[data-aevis-screen="voice"] .face-cheek-right{right:1%}
+body[data-aevis-screen="voice"] .face-mouth{
+  left:35%;right:35%;top:72%;height:7px;
+  border-top:1px solid #f2fdff;
+  border-bottom:2px solid #9be9ff;
+  border-radius:0 0 50% 50%;
+  box-shadow:0 2px 8px #48caffaa;
+}
+body[data-aevis-screen="voice"] .face-jaw{
+  left:19%;right:19%;top:59%;height:33%;
+  border:0;
+  border-bottom:1px solid #c8f4ff99;
+  border-radius:0 0 48% 48%;
+  box-shadow:0 8px 12px -9px #e3fbff;
+}
+@media(max-width:480px){
+  body[data-aevis-screen="voice"] .voice-orb-wrap{
+    width:min(66vw,290px)!important;height:min(66vw,290px)!important;
+  }
+}

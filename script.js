@@ -767,6 +767,7 @@ function createNewChat(title = "New chat", projectId = null) {
     if (voiceScreen) voiceScreen.classList.add("hidden");
     if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
     if (mainChat) mainChat.classList.remove("hidden");
+    openMenu();
   });
   if (voiceStartButton) voiceStartButton.addEventListener("click", () => {
     if (voiceStatus) voiceStatus.textContent = "Voice service is not connected yet";
