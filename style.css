@@ -1130,3 +1130,25 @@ body:has(#voiceModeScreen:not(.hidden)) .aevis-topbar,
 body:has(#mainMenuScreen:not(.hidden)) .aevis-topbar{
   display:none!important;
 }
+
+/* Main Menu: standalone Voice Mode launch bubble directly below the Chat action. */
+.main-menu-voice-launch{padding:15px 0 0}
+.main-menu-voice-bubble{display:flex;align-items:center;gap:15px;width:100%;min-height:88px;padding:17px 19px;border:1px solid #347fdb;border-radius:18px;background:linear-gradient(112deg,#123f83 0%,#10336c 52%,#0b1e43 100%);color:#f4f9ff;text-align:left;box-shadow:0 0 22px #247cff35,inset 0 0 22px #398bff14}
+.main-menu-voice-bubble:hover{border-color:#79bdff;background:linear-gradient(112deg,#19519c 0%,#17417e 52%,#102958 100%);box-shadow:0 0 28px #247cff55,inset 0 0 22px #398bff1c}
+.main-menu-voice-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border:1px solid #83c5ff;border-radius:50%;background:linear-gradient(145deg,#55b5ff,#1769e8);color:white;font-size:27px;box-shadow:0 0 22px #318cff88,inset 0 0 12px #d8efff55}
+.main-menu-voice-copy{display:flex;flex:1;flex-direction:column;gap:6px}
+.main-menu-voice-copy b{font-size:16px;font-weight:800;letter-spacing:.2px}
+.main-menu-voice-copy small{color:#c2ddff;font-size:11px}
+.main-menu-voice-bubble>strong{color:#a9d2ff;font-size:25px}
+body.aevis-light .main-menu-voice-bubble{background:linear-gradient(112deg,#d8eaff,#eaf3ff);color:#15345a;border-color:#83b5f2}
+body.aevis-light .main-menu-voice-copy small{color:#45658f}
+body.aevis-light .main-menu-voice-bubble>strong{color:#1769e8}
+@media(max-width:520px){.main-menu-voice-bubble{min-height:82px;padding:15px 16px}.main-menu-voice-icon{flex-basis:48px;width:48px;height:48px}}
+
+/* Main Menu Settings shortcut: plain black styling for now, with no red accent. */
+.main-menu-settings-button{border:1px solid #252a30!important;background:#080a0d!important;color:#e7edf3!important;box-shadow:none!important}
+.main-menu-settings-button .main-menu-settings-icon{color:#cbd4de!important;background:#11151a!important;border-color:#303840!important;box-shadow:none!important}
+.main-menu-settings-button b{color:#f0f3f7!important}
+.main-menu-settings-button small{color:#929ca7!important}
+.main-menu-settings-button strong{color:#cbd4de!important}
+.main-menu-settings-button:hover{border-color:#424b55!important;background:#0d1014!important;box-shadow:none!important}
