@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <meta name="description" content="AEVIS personal AI assistant">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css?v=4.0">
+  <link rel="stylesheet" href="style.css?v=5.0">
   <title>AEVIS</title>
 </head>
 <body class="chat-only">
@@ -119,44 +119,105 @@
   </main>
 
   <div id="settingsOverlay" class="settings-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
-    <section class="settings-window">
-      <aside class="settings-sidebar">
-        <div class="settings-brand"><span class="settings-brand-mark">A</span><span><b>AEVIS</b><small>SYSTEM SETTINGS</small></span></div>
-        <div class="settings-nav-label">PREFERENCES</div>
-        <button class="settings-nav-item active" type="button"><span>◐</span> Appearance</button>
-        <button class="settings-nav-item" type="button" disabled><span>◎</span> Personalization</button>
-        <button class="settings-nav-item" type="button" disabled><span>⌘</span> Language &amp; Region</button>
-        <div class="settings-nav-label settings-nav-label-spaced">SYSTEM</div>
-        <button class="settings-nav-item" type="button" disabled><span>▣</span> Privacy &amp; Security</button>
-        <button class="settings-nav-item" type="button" disabled><span>▤</span> Memory</button>
-        <button class="settings-nav-item" type="button" disabled><span>♧</span> Notifications</button>
-        <button class="settings-nav-item" type="button" disabled><span>ⓘ</span> About AEVIS</button>
-        <div class="settings-sidebar-foot">MORE SETTINGS WILL BE ADDED</div>
-      </aside>
-      <div class="settings-content">
-        <div class="settings-content-header">
-          <div><p class="settings-kicker">PREFERENCES</p><h2 id="settingsHeading">Appearance</h2><p>Personalize how AEVIS looks on this device.</p></div>
-          <button id="closeSettingsButton" class="settings-close" type="button" aria-label="Close settings">×</button>
-        </div>
-        <section class="appearance-section">
-          <h3>THEME</h3>
-          <p>Choose the appearance for your AEVIS workspace.</p>
-          <div class="theme-options">
-            <button class="theme-choice selected" type="button" data-theme-choice="dark"><span class="theme-preview dark-preview"><i></i><i></i><i></i></span><b>Dark</b><small>Easy on the eyes</small><span class="theme-check">✓</span></button>
-            <button class="theme-choice" type="button" data-theme-choice="light"><span class="theme-preview light-preview"><i></i><i></i><i></i></span><b>Light</b><small>Bright and clear</small><span class="theme-check">✓</span></button>
-          </div>
-        </section>
-        <section class="appearance-section accent-section">
-          <h3>INTERFACE</h3>
-          <div class="appearance-info-row"><span><b>Layout</b><small>Minimal chat workspace</small></span><span class="settings-value">CURRENT</span></div>
-          <div class="appearance-info-row"><span><b>Accent colour</b><small>Default AEVIS accent</small></span><span class="accent-swatch"></span></div>
-        </section>
-        <div class="settings-bottom-note">Your appearance preference is saved on this device.</div>
-      </div>
-    </section>
-  </div>
+<section class="settings-window">
+<aside class="settings-sidebar">
+<div class="settings-brand"><span class="settings-brand-mark">A</span><span><b>AEVIS</b><small>SYSTEM SETTINGS</small></span></div>
+<div class="settings-nav-label">PREFERENCES</div>
+<button class="settings-nav-item active" type="button" data-settings-section="appearance"><span>◐</span> Appearance</button>
+<button class="settings-nav-item" type="button" data-settings-section="personalization"><span>◎</span> Personalization</button>
+<button class="settings-nav-item" type="button" data-settings-section="language"><span>⌘</span> Language &amp; Region</button>
+<div class="settings-nav-label settings-nav-label-spaced">SYSTEM</div>
+<button class="settings-nav-item" type="button" data-settings-section="privacy"><span>▣</span> Privacy &amp; Security</button>
+<button class="settings-nav-item" type="button" data-settings-section="memory"><span>▤</span> Memory</button>
+<button class="settings-nav-item" type="button" data-settings-section="notifications"><span>♧</span> Notifications</button>
+<button class="settings-nav-item" type="button" data-settings-section="ai"><span>✧</span> AI &amp; Model</button>
+<button class="settings-nav-item" type="button" data-settings-section="storage"><span>▱</span> Data &amp; Storage</button>
+<button class="settings-nav-item" type="button" data-settings-section="developer"><span>⌘</span> Developer Options</button>
+<button class="settings-nav-item" type="button" data-settings-section="about"><span>ⓘ</span> About AEVIS</button>
+</aside>
+<div class="settings-content">
+<div class="settings-content-header"><div><p class="settings-kicker">SYSTEM SETTINGS</p><h2 id="settingsHeading">Appearance</h2><p id="settingsDescription">Personalize how AEVIS looks on this device.</p></div><button id="closeSettingsButton" class="settings-close" type="button" aria-label="Close settings">×</button></div>
+<section class="settings-panel active" data-settings-panel="appearance">
+<div class="appearance-section"><h3>THEME</h3><p>Choose the appearance for your AEVIS workspace.</p><div class="theme-options">
+<button class="theme-choice selected" type="button" data-theme-choice="dark"><span class="theme-preview dark-preview"><i></i><i></i><i></i></span><b>Dark</b><small>Easy on the eyes</small><span class="theme-check">✓</span></button>
+<button class="theme-choice" type="button" data-theme-choice="light"><span class="theme-preview light-preview"><i></i><i></i><i></i></span><b>Light</b><small>Bright and clear</small><span class="theme-check">✓</span></button></div></div>
+<div class="appearance-section"><h3>INTERFACE</h3>
+<div class="settings-row"><span><b>Chat layout</b><small>Current minimal conversation layout</small></span><span class="settings-pill">MINIMAL</span></div>
+<label class="settings-row"><span><b>Message text size</b><small>Adjust conversation readability</small></span><select data-setting="appearance.fontSize"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></label>
+<label class="settings-row"><span><b>Message density</b><small>Spacing between messages</small></span><select data-setting="appearance.density"><option value="compact">Compact</option><option value="comfortable" selected>Comfortable</option></select></label>
+<label class="settings-row"><span><b>Accent colour</b><small>Interface highlight colour</small></span><select data-setting="appearance.accent"><option value="cyan" selected>Cyan</option><option value="blue">Blue</option><option value="red">Red</option><option value="purple">Purple</option></select></label>
+<label class="settings-row"><span><b>Motion effects</b><small>Allow decorative interface animations</small></span><input type="checkbox" data-setting="appearance.motion" checked></label>
+<label class="settings-row"><span><b>Background style</b><small>Workspace background appearance</small></span><select data-setting="appearance.background"><option value="default" selected>Default</option><option value="plain">Plain</option></select></label>
+</div></section>
+<section class="settings-panel" data-settings-panel="personalization"><div class="settings-section-intro"><h3>MAKE AEVIS YOURS</h3><p>These preferences are saved on this device.</p></div>
+<label class="settings-field">Assistant name<input type="text" data-setting="personalization.assistantName" value="AEVIS" maxlength="32"></label>
+<label class="settings-field">Your display name<input type="text" data-setting="personalization.displayName" placeholder="Enter a name" maxlength="40"></label>
+<label class="settings-field">Personality / response style<select data-setting="personalization.style"><option value="balanced">Balanced</option><option value="friendly">Friendly</option><option value="professional">Professional</option><option value="concise">Direct and concise</option></select></label>
+<label class="settings-field">Preferred response length<select data-setting="personalization.length"><option value="short">Short</option><option value="balanced">Balanced</option><option value="detailed">Detailed</option></select></label>
+<label class="settings-field">Custom instructions<textarea data-setting="personalization.instructions" rows="4" placeholder="Add preferences for how AEVIS should respond..."></textarea></label>
+<p class="settings-note">These local preferences are not yet connected to the AI response engine.</p></section>
+<section class="settings-panel" data-settings-panel="language"><div class="settings-section-intro"><h3>LANGUAGE &amp; REGION</h3><p>Choose language and regional formats.</p></div>
+<label class="settings-field">App language<select data-setting="language.app"><option value="en">English</option><option value="si">සිංහල</option><option value="si-en">Singlish</option></select></label>
+<label class="settings-field">Default response language<select data-setting="language.response"><option value="auto">Automatic</option><option value="en">English</option><option value="si">සිංහල</option><option value="si-en">Singlish</option></select></label>
+<label class="settings-field">Date format<select data-setting="language.date"><option>YYYY-MM-DD</option><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option></select></label>
+<label class="settings-field">Time format<select data-setting="language.time"><option value="24h">24-hour</option><option value="12h">12-hour</option></select></label>
+<label class="settings-field">Time zone<select data-setting="language.timezone"><option value="Asia/Colombo">Sri Lanka (Asia/Colombo)</option><option value="UTC">UTC</option><option value="Asia/Kolkata">India (Asia/Kolkata)</option></select></label>
+<label class="settings-field">Voice language preference<select data-setting="language.voice"><option value="auto">Automatic</option><option value="en">English</option><option value="si">Sinhala</option></select></label></section>
+<section class="settings-panel" data-settings-panel="privacy"><div class="settings-section-intro"><h3>PRIVACY &amp; SECURITY</h3><p>Review privacy preferences and current protection status.</p></div>
+<div class="settings-row"><span><b>App lock / PIN</b><small>Native PIN or biometric lock is not available in this web version.</small></span><span class="settings-pill muted-pill">NOT AVAILABLE</span></div>
+<div class="settings-row"><span><b>Biometric authentication</b><small>Requires a supported native Android integration.</small></span><span class="settings-pill muted-pill">FUTURE</span></div>
+<label class="settings-row"><span><b>Privacy reminders</b><small>Reminders before storing sensitive information</small></span><input type="checkbox" data-setting="privacy.reminders" checked></label>
+<label class="settings-row"><span><b>Security notifications</b><small>Local security notices preference</small></span><input type="checkbox" data-setting="privacy.alerts" checked></label>
+<div class="settings-row"><span><b>Security activity</b><small>Open the Security Gateway prototype activity log.</small></span><a class="settings-inline-link" href="./security.html">Open Security Gateway ↗</a></div>
+<p class="settings-note">These preferences do not provide device-level protection or enforce permissions. Security Gateway remains a local prototype.</p></section>
+<section class="settings-panel" data-settings-panel="memory"><div class="settings-section-intro"><h3>MEMORY PREFERENCES</h3><p>Control local memory-related preferences for this browser.</p></div>
+<label class="settings-row"><span><b>Enable local memory</b><small>Allow current local conversation memory.</small></span><input type="checkbox" data-setting="memory.enabled" checked></label>
+<label class="settings-row"><span><b>Remember conversation history</b><small>Keep saved chats available on this device.</small></span><input type="checkbox" data-setting="memory.history" checked></label>
+<label class="settings-row"><span><b>Automatic memory preferences</b><small>Allow local conversation memory to update automatically.</small></span><input type="checkbox" data-setting="memory.auto" checked></label>
+<div class="settings-row"><span><b>Manage saved knowledge</b><small>Memory Center is still being developed.</small></span><span class="settings-pill muted-pill">WORK IN PROGRESS</span></div>
+<p class="settings-note">Changing these preferences does not erase existing conversations or saved data.</p></section>
+<section class="settings-panel" data-settings-panel="notifications"><div class="settings-section-intro"><h3>NOTIFICATION PREFERENCES</h3><p>Choose which notifications you want in future versions.</p></div>
+<label class="settings-row"><span><b>Notifications</b><small>Master notification preference</small></span><input type="checkbox" data-setting="notifications.enabled" checked></label>
+<label class="settings-row"><span><b>Task reminders</b><small>Reminders for tasks and plans</small></span><input type="checkbox" data-setting="notifications.tasks" checked></label>
+<label class="settings-row"><span><b>Automation updates</b><small>Future automated task updates</small></span><input type="checkbox" data-setting="notifications.automation" checked></label>
+<label class="settings-row"><span><b>Security alerts</b><small>Security-related notices</small></span><input type="checkbox" data-setting="notifications.security" checked></label>
+<label class="settings-row"><span><b>Background task updates</b><small>Progress and completion notices</small></span><input type="checkbox" data-setting="notifications.background" checked></label>
+<label class="settings-row"><span><b>Sound</b><small>Notification sound preference</small></span><input type="checkbox" data-setting="notifications.sound"></label>
+<label class="settings-row"><span><b>Vibration</b><small>Notification vibration preference</small></span><input type="checkbox" data-setting="notifications.vibration"></label>
+<p class="settings-note">Notification delivery and scheduling are not connected yet; these are saved preferences only.</p></section>
+<section class="settings-panel" data-settings-panel="ai"><div class="settings-section-intro"><h3>AI &amp; MODEL SETTINGS</h3><p>Set preferred AI behaviour. Live model switching is not connected yet.</p></div>
+<label class="settings-field">Preferred model<select data-setting="ai.model"><option value="default">Default AEVIS model</option><option value="fast">Fast model (preference)</option><option value="reasoning">Reasoning model (preference)</option></select></label>
+<label class="settings-field">Response speed preference<select data-setting="ai.speed"><option value="balanced">Balanced</option><option value="fast">Prioritize speed</option><option value="quality">Prioritize quality</option></select></label>
+<label class="settings-field">Reasoning preference<select data-setting="ai.reasoning"><option value="balanced">Balanced</option><option value="light">Light</option><option value="deep">Deep</option></select></label>
+<label class="settings-field">Web search preference<select data-setting="ai.web"><option value="ask">Ask when needed</option><option value="auto">Automatic</option><option value="off">Off</option></select></label>
+<label class="settings-row"><span><b>Allow AI tools</b><small>Preference for future connected tools</small></span><input type="checkbox" data-setting="ai.tools" checked></label>
+<p class="settings-note">These options are saved locally and do not change the model or enable tools at runtime yet.</p></section>
+<section class="settings-panel" data-settings-panel="storage"><div class="settings-section-intro"><h3>DATA &amp; STORAGE</h3><p>Manage local data preferences and portability.</p></div>
+<div class="settings-row"><span><b>Storage location</b><small>Browser local storage on this device</small></span><span class="settings-pill">LOCAL</span></div>
+<label class="settings-row"><span><b>Save conversation history</b><small>Keep local chat history on this device</small></span><input type="checkbox" data-setting="storage.history" checked></label>
+<label class="settings-row"><span><b>Save attachment metadata</b><small>Remember attachment selections in this session</small></span><input type="checkbox" data-setting="storage.attachments"></label>
+<div class="settings-row"><span><b>Export preferences</b><small>Download a copy of AEVIS settings.</small></span><button id="exportSettingsButton" class="settings-action-button" type="button">Export JSON</button></div>
+<div class="settings-row"><span><b>Backup / restore</b><small>Full conversation and file backup is not implemented.</small></span><span class="settings-pill muted-pill">FUTURE</span></div>
+<div class="settings-row"><span><b>Storage usage</b><small id="settingsStorageUsage">Checking local browser storage…</small></span><button id="refreshStorageButton" class="settings-action-button" type="button">Refresh</button></div>
+<p class="settings-note">Export currently includes preference values only, not chats or attachments.</p></section>
+<section class="settings-panel" data-settings-panel="developer"><div class="settings-section-intro"><h3>DEVELOPER OPTIONS</h3><p>Experimental preferences for testing this prototype.</p></div>
+<label class="settings-row"><span><b>Debug mode</b><small>Show additional local diagnostics where supported.</small></span><input type="checkbox" data-setting="developer.debug"></label>
+<label class="settings-row"><span><b>Experimental features</b><small>Allow experimental interface preferences.</small></span><input type="checkbox" data-setting="developer.experimental"></label>
+<div class="settings-row"><span><b>API configuration</b><small>API connection is not configured.</small></span><span class="settings-pill muted-pill">NOT CONNECTED</span></div>
+<div class="settings-row"><span><b>System diagnostics</b><small>Local browser and app information</small></span><button id="showDiagnosticsButton" class="settings-action-button" type="button">View details</button></div>
+<pre id="settingsDiagnostics" class="settings-diagnostics hidden"></pre><p class="settings-note">Do not enter API keys or secrets into this prototype.</p></section>
+<section class="settings-panel" data-settings-panel="about"><div class="settings-section-intro"><h3>ABOUT AEVIS</h3><p>Your personal assistant workspace.</p></div>
+<div class="settings-row"><span><b>Application</b><small>AEVIS Personal AI Assistant</small></span><span class="settings-pill">AEVIS</span></div>
+<div class="settings-row"><span><b>Version</b><small>Web prototype</small></span><span class="settings-pill">0.4</span></div>
+<div class="settings-row"><span><b>Platform</b><small>Progressive Web App / Browser</small></span></div>
+<div class="settings-row"><span><b>Developer</b><small>AEVIS project</small></span></div>
+<div class="settings-row"><span><b>Open-source project</b><small>Source code repository</small></span><a class="settings-inline-link" href="https://github.com/yasirurusara2007-ux/AEVIS" target="_blank" rel="noopener">View GitHub ↗</a></div>
+<div class="settings-row"><span><b>Privacy &amp; terms</b><small>Formal policy pages have not been published.</small></span><span class="settings-pill muted-pill">PENDING</span></div>
+<div class="settings-row"><span><b>Updates</b><small>Automatic update checking is not connected.</small></span><a class="settings-inline-link" href="https://yasirurusara2007-ux.github.io/AEVIS/" target="_blank" rel="noopener">Open live app ↗</a></div></section>
+<div class="settings-bottom-note">Your available preferences are saved locally on this device.</div>
+</div></section></div>
 
   <script src="security-client.js?v=1.2"></script>
-  <script src="script.js?v=3.1"></script>
+  <script src="script.js?v=4.0"></script>
 </body>
 </html>
