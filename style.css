@@ -658,3 +658,7 @@ body.aevis-light .main-menu-card small{color:#60788a}
 body.aevis-light .main-menu .menu-brand{border-bottom-color:#ddd}
 body.aevis-light .main-menu .menu-brand b{color:#142c3b}
 body.aevis-light .main-menu .menu-brand small{color:#637b8b}
+
+/* Minimal AEVIS AI drawer heading */
+.main-menu .menu-top-area::before{content:"AEVIS AI";display:block;padding:15px 13px 19px;margin:0 2px 8px;border-bottom:1px solid #292929;color:#f5fbff;font-size:26px;font-weight:850;letter-spacing:1.7px;line-height:1.15}
+body.aevis-light .main-menu .menu-top-area::before{color:#142c3b;border-bottom-color:#ddd}
