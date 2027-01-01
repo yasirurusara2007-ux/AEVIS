@@ -719,6 +719,7 @@ function createNewChat(title = "New chat", projectId = null) {
       closeMenu();
       if (workspaceTitle) workspaceTitle.textContent = titles[destination];
       if (mainChat) mainChat.classList.add("hidden");
+      if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
       if (voiceScreen) voiceScreen.classList.add("hidden");
       if (placeholder) placeholder.classList.remove("hidden");
     });
@@ -783,10 +784,7 @@ function createNewChat(title = "New chat", projectId = null) {
       createNewChat(name, project.id);
     });
   });
-  if (returnToChat) returnToChat.addEventListener("click", () => {
-    placeholder.classList.add("hidden");
-    mainChat.classList.remove("hidden");
-  });
+  if (returnToChat) returnToChat.addEventListener("click", showMainMenuScreen);
   if (settingsButton && settingsOverlay) settingsButton.addEventListener("click", () => {
     closeMenu();
     settingsOverlay.classList.remove("hidden");
