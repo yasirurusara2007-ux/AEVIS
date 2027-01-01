@@ -662,3 +662,26 @@ body.aevis-light .main-menu .menu-brand small{color:#637b8b}
 /* Minimal AEVIS AI drawer heading */
 .main-menu .menu-top-area::before{content:"AEVIS AI";display:block;padding:15px 13px 19px;margin:0 2px 8px;border-bottom:1px solid #292929;color:#f5fbff;font-size:26px;font-weight:850;letter-spacing:1.7px;line-height:1.15}
 body.aevis-light .main-menu .menu-top-area::before{color:#142c3b;border-bottom-color:#ddd}
+
+
+/* MAIN MENU: scrollable workspace and distinct module colours */
+.main-menu-screen{height:100dvh;min-height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#31566b transparent;padding-bottom:48px}
+body.main-menu-active .settings-top-button{display:none}
+.main-menu-card:nth-child(1) .main-menu-card-icon{color:#61d7ff;border-color:#236b88;background:#0a2a40}
+.main-menu-card:nth-child(2) .main-menu-card-icon{color:#c49aff;border-color:#684b91;background:#24183a}
+.main-menu-card:nth-child(3) .main-menu-card-icon{color:#63e5b0;border-color:#286d56;background:#0c3027}
+.main-menu-card:nth-child(4) .main-menu-card-icon{color:#ffc66d;border-color:#80602e;background:#342613}
+.main-menu-card:nth-child(5) .main-menu-card-icon{color:#ff8eae;border-color:#82435a;background:#351b29}
+.main-menu-card:nth-child(6) .main-menu-card-icon{color:#7faaff;border-color:#3b5e9a;background:#172747}
+.main-menu-card:nth-child(7) .main-menu-card-icon{color:#f2d36e;border-color:#806d2d;background:#302a12}
+.main-menu-card:nth-child(1){border-top-color:#236b88}
+.main-menu-card:nth-child(2){border-top-color:#684b91}
+.main-menu-card:nth-child(3){border-top-color:#286d56}
+.main-menu-card:nth-child(4){border-top-color:#80602e}
+.main-menu-card:nth-child(5){border-top-color:#82435a}
+.main-menu-card:nth-child(6){border-top-color:#3b5e9a}
+.main-menu-card:nth-child(7){border-top-color:#806d2d}
+body.aevis-light .main-menu-card:nth-child(n) .main-menu-card-icon{background:#f4f7fa}
+.settings-overlay{padding:0;background:#080d15;backdrop-filter:none}
+.settings-window{width:100%;height:100dvh;max-height:none;border:0;border-radius:0;box-shadow:none}
+@media(max-width:650px){.settings-window{height:100dvh;grid-template-columns:116px minmax(0,1fr);border:0;border-radius:0}.settings-overlay{padding:0}}
