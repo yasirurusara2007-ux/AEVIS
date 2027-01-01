@@ -1152,3 +1152,49 @@ body.aevis-light .main-menu-voice-bubble>strong{color:#1769e8}
 .main-menu-settings-button small{color:#929ca7!important}
 .main-menu-settings-button strong{color:#cbd4de!important}
 .main-menu-settings-button:hover{border-color:#424b55!important;background:#0d1014!important;box-shadow:none!important}
+
+
+/* Main Menu refinements: fixed overflow menu, matching Voice Mode colour, shortcut palette. */
+.main-menu-fixed-more{
+  position:fixed;z-index:55;top:12px;right:16px;width:42px;height:42px;
+  display:grid;place-items:center;padding:0;border:1px solid #3b3b3b;border-radius:50%;
+  background:#111;color:#fff;font-size:29px;line-height:1;box-shadow:0 5px 20px #0008;
+}
+.main-menu-fixed-more:hover{background:#202020;filter:none}
+.main-menu-voice-launch{padding-top:19px}
+.main-menu-voice-bubble{
+  border-color:#287ba0!important;
+  background:linear-gradient(110deg,#105071,#0c3048)!important;
+  color:#eafaff!important;
+  box-shadow:none!important;
+}
+.main-menu-voice-bubble:hover{
+  border-color:#4798b8!important;
+  background:linear-gradient(110deg,#145b7d,#10405c)!important;
+  box-shadow:none!important;
+}
+.main-menu-voice-icon{
+  border-color:#287ba0!important;background:#1a6888!important;color:#9af0ff!important;
+  box-shadow:none!important;
+}
+.main-menu-voice-copy small{color:#a9cddd!important}
+.main-menu-voice-bubble>strong{color:#8cecff!important}
+.main-menu-grid .main-menu-card:nth-child(1){border-color:#8f2630;background:linear-gradient(145deg,#351016,#180b10)}
+.main-menu-grid .main-menu-card:nth-child(1) .main-menu-card-icon{border-color:#b83c48;background:#521923;color:#ff7882}
+.main-menu-grid .main-menu-card:nth-child(1) i{color:#ff6875}
+.main-menu-grid .main-menu-card:nth-child(2){border-color:#176d83;background:linear-gradient(145deg,#0d3541,#091c25)}
+.main-menu-grid .main-menu-card:nth-child(2) .main-menu-card-icon{border-color:#238ca5;background:#104657;color:#67eaff}
+.main-menu-grid .main-menu-card:nth-child(2) i{color:#67eaff}
+.main-menu-grid .main-menu-card:nth-child(3){border-color:#236b48;background:linear-gradient(145deg,#103321,#091b13)}
+.main-menu-grid .main-menu-card:nth-child(3) .main-menu-card-icon{border-color:#31885d;background:#16482e;color:#71e6a4}
+.main-menu-grid .main-menu-card:nth-child(3) i{color:#71e6a4}
+.main-menu-grid .main-menu-card:nth-child(4){border-color:#8b7020;background:linear-gradient(145deg,#382d0d,#1b1609)}
+.main-menu-grid .main-menu-card:nth-child(4) .main-menu-card-icon{border-color:#b4932b;background:#514014;color:#ffe078}
+.main-menu-grid .main-menu-card:nth-child(4) i{color:#ffe078}
+.main-menu-grid .main-menu-card:nth-child(5){border-color:#85345f;background:linear-gradient(145deg,#351329,#1b0d18)}
+.main-menu-grid .main-menu-card:nth-child(5) .main-menu-card-icon{border-color:#a9477b;background:#4b1b39;color:#ff91c9}
+.main-menu-grid .main-menu-card:nth-child(5) i{color:#ff91c9}
+.main-menu-grid .main-menu-card:nth-child(6){border-color:#60419a;background:linear-gradient(145deg,#24163e,#120d22)}
+.main-menu-grid .main-menu-card:nth-child(6) .main-menu-card-icon{border-color:#805bc2;background:#35205a;color:#c6a5ff}
+.main-menu-grid .main-menu-card:nth-child(6) i{color:#c6a5ff}
+@media(max-width:520px){.main-menu-fixed-more{top:10px;right:12px}}
