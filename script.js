@@ -683,7 +683,6 @@ function createNewChat(title = "New chat", projectId = null) {
   const voiceBackButton = document.querySelector("#voiceBackButton");
   const voiceStartButton = document.querySelector("#voiceStartButton");
   const voiceStatus = document.querySelector("#voiceStatus");
-  const openVoiceModeButton = document.querySelector("#openVoiceModeButton");
   const mainMenuScreen = document.querySelector("#mainMenuScreen");
   function showChatScreen() {
     document.body.classList.remove("main-menu-active");
@@ -754,17 +753,6 @@ function createNewChat(title = "New chat", projectId = null) {
     if (voiceScreen) voiceScreen.classList.remove("hidden");
     if (voiceStatus) voiceStatus.textContent = "Ready to listen";
   }));
-  function showVoiceModeScreen() {
-    closeMenu();
-    document.body.classList.remove("main-menu-active");
-    document.body.dataset.aevisScreen = "voice";
-    if (mainChat) mainChat.classList.add("hidden");
-    if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
-    if (placeholder) placeholder.classList.add("hidden");
-    if (voiceScreen) voiceScreen.classList.remove("hidden");
-    if (voiceStatus) voiceStatus.textContent = "Ready to listen";
-  }
-  if (openVoiceModeButton) openVoiceModeButton.addEventListener("click", showVoiceModeScreen);
   if (voiceBackButton) voiceBackButton.addEventListener("click", () => {
     document.body.dataset.aevisScreen = "chat";
     if (voiceScreen) voiceScreen.classList.add("hidden");
