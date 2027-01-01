@@ -622,6 +622,7 @@ function createNewChat(title = "New chat", projectId = null) {
 
 (function initAevIsTopNavigation() {
   const menuButton = document.querySelector("#menuButton");
+  const mainMenuFixedMoreButton = document.querySelector("#mainMenuFixedMoreButton");
   // Keep the active page identity in sync with the top navigation.
   document.body.dataset.aevisScreen = document.body.dataset.aevisScreen || "chat";
   const menu = document.querySelector("#mainMenu");
@@ -674,9 +675,11 @@ function createNewChat(title = "New chat", projectId = null) {
     if (menu.classList.contains("hidden")) openMenu();
     else closeMenu();
   });
+  if (mainMenuFixedMoreButton) mainMenuFixedMoreButton.addEventListener("click", openMenu);
   if (menuBackdrop) menuBackdrop.addEventListener("click", closeMenu);
   document.addEventListener("click", event => {
     if (menu && menuButton && !menu.contains(event.target) && !menuButton.contains(event.target) &&
+        (!mainMenuFixedMoreButton || !mainMenuFixedMoreButton.contains(event.target)) &&
         (!menuBackdrop || event.target !== menuBackdrop)) closeMenu();
   });
   const voiceScreen = document.querySelector("#voiceModeScreen");
@@ -826,6 +829,38 @@ function createNewChat(title = "New chat", projectId = null) {
   if (settingsOverlay) settingsOverlay.addEventListener("click", event => {
     if (event.target === settingsOverlay) settingsOverlay.classList.add("hidden");
   });
+  // Settings navigation and locally saved preferences.
+  const settingsNavItems = Array.from(document.querySelectorAll("[data-settings-section]"));
+  const settingsPanels = Array.from(document.querySelectorAll("[data-settings-panel]"));
+  const settingsHeading = document.querySelector("#settingsHeading");
+  const settingsDescription = document.querySelector("#settingsDescription");
+  const settingsDescriptions = { appearance:["Appearance","Personalize how AEVIS looks on this device."], personalization:["Personalization","Set your assistant identity and response preferences."], language:["Language & Region","Choose language and regional formats."], privacy:["Privacy & Security","Review privacy preferences and protection status."], memory:["Memory","Manage local memory preferences."], notifications:["Notifications","Choose notification preferences."], ai:["AI & Model","Set preferred AI behaviour and model options."], storage:["Data & Storage","Review local storage and data portability."], developer:["Developer Options","Configure experimental and diagnostic preferences."], about:["About AEVIS","Application information and project links."] };
+  function showSettingsSection(name) {
+    settingsNavItems.forEach(item => { const active=item.dataset.settingsSection===name; item.classList.toggle("active",active); item.setAttribute("aria-current",active?"page":"false"); });
+    settingsPanels.forEach(panel => panel.classList.toggle("active",panel.dataset.settingsPanel===name));
+    const info=settingsDescriptions[name]||settingsDescriptions.appearance;
+    if(settingsHeading) settingsHeading.textContent=info[0];
+    if(settingsDescription) settingsDescription.textContent=info[1];
+    const content=document.querySelector(".settings-content"); if(content) content.scrollTop=0;
+  }
+  settingsNavItems.forEach(item => item.addEventListener("click",()=>showSettingsSection(item.dataset.settingsSection)));
+  const preferenceControls=Array.from(document.querySelectorAll("[data-setting]"));
+  preferenceControls.forEach(control => {
+    const key="AEVIS_SETTING_"+control.dataset.setting;
+    try { const saved=localStorage.getItem(key); if(saved!==null){if(control.type==="checkbox") control.checked=saved==="true"; else control.value=saved;} } catch(error) {}
+    control.addEventListener("change",()=>{try{localStorage.setItem(key,control.type==="checkbox"?String(control.checked):control.value);}catch(error){}});
+  });
+  const exportSettingsButton=document.querySelector("#exportSettingsButton");
+  if(exportSettingsButton) exportSettingsButton.addEventListener("click",()=>{
+    const preferences={}; preferenceControls.forEach(control=>{preferences[control.dataset.setting]=control.type==="checkbox"?control.checked:control.value;});
+    const blob=new Blob([JSON.stringify({app:"AEVIS",exportedAt:new Date().toISOString(),preferences},null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob); const link=document.createElement("a"); link.href=url; link.download="aevis-preferences.json"; link.click(); URL.revokeObjectURL(url);
+  });
+  const settingsStorageUsage=document.querySelector("#settingsStorageUsage");
+  function refreshSettingsStorageUsage(){if(!settingsStorageUsage)return;let bytes=0;try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);bytes+=(key.length+(localStorage.getItem(key)||"").length)*2;}}catch(error){} settingsStorageUsage.textContent=(bytes/1024).toFixed(1)+" KB estimated local storage";}
+  const refreshStorageButton=document.querySelector("#refreshStorageButton"); if(refreshStorageButton) refreshStorageButton.addEventListener("click",refreshSettingsStorageUsage); refreshSettingsStorageUsage();
+  const showDiagnosticsButton=document.querySelector("#showDiagnosticsButton"); const settingsDiagnostics=document.querySelector("#settingsDiagnostics");
+  if(showDiagnosticsButton&&settingsDiagnostics) showDiagnosticsButton.addEventListener("click",()=>{settingsDiagnostics.textContent=["Language: "+navigator.language,"Online: "+navigator.onLine,"User agent: "+navigator.userAgent,"Service worker supported: "+("serviceWorker" in navigator)].join(String.fromCharCode(10));settingsDiagnostics.classList.toggle("hidden");});
   themeChoices.forEach(choice => choice.addEventListener("click", () => setTheme(choice.dataset.themeChoice)));
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
