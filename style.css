@@ -906,3 +906,36 @@ body.main-menu-active .main-menu-screen{
   -webkit-overflow-scrolling:touch;
   padding-bottom:calc(64px + env(safe-area-inset-bottom))!important;
 }
+
+
+/* Refined shortcut palette: Security Gateway gets its own electric-blue identity. */
+.main-menu-grid>[data-open-destination="security"]{
+  --card-accent:#68b5ff;
+  --card-edge:#356fa8;
+  --card-wash:#14263b;
+}
+
+/* Settings screen: black canvas with a restrained red neon edge on the right. */
+#settingsOverlay .settings-window{
+  position:relative;
+  overflow:hidden;
+  background:#050607!important;
+  box-shadow:none!important;
+}
+#settingsOverlay .settings-window::after{
+  content:"";
+  position:absolute;
+  z-index:5;
+  top:9%;
+  right:0;
+  width:2px;
+  height:82%;
+  background:linear-gradient(to bottom,transparent 0%,#b83c3c 18%,#ff6262 50%,#b83c3c 82%,transparent 100%);
+  box-shadow:0 0 7px 1px #ff45454d,0 0 15px 2px #ff45451f;
+  opacity:.78;
+  pointer-events:none;
+}
+#settingsOverlay .settings-sidebar,
+#settingsOverlay .settings-content{
+  background:#050607!important;
+}
