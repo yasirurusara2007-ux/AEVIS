@@ -748,3 +748,9 @@ body[data-aevis-screen="research"],body[data-aevis-screen="customize"]{--topbar-
 body[data-aevis-screen="settings"]{--topbar-accent:#ff7777;--topbar-accent-edge:#963c3c;--topbar-accent-bg:#321313;--topbar-accent-hover:#4a1b1b;--topbar-accent-glow:#ff454588}
 body:not([data-aevis-screen="chat"]) .aevis-topbar{position:absolute}
 .main-menu-screen{overflow:visible!important;height:auto!important;min-height:100dvh}
+
+/* Settings action: restrained red edge glow */
+.main-menu-settings-button{border-color:#8d4141;background:linear-gradient(110deg,#281313,#11100f);box-shadow:0 0 7px #ff45451c,0 0 19px #ff45451c,inset 0 0 14px #ff45450c}
+.main-menu-settings-icon{border-color:#8d4141;background:#351818;color:#ff8585;box-shadow:0 0 12px #ff454522}
+.main-menu-settings-button strong{color:#ff8585}
+.main-menu-settings-button:hover{border-color:#bd5555;box-shadow:0 0 9px #ff454533,0 0 23px #ff454522,inset 0 0 16px #ff454511}
