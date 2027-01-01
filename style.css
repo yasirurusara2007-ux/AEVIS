@@ -1267,3 +1267,24 @@ body.aevis-light.chat-only #chat{background:#fff!important;color:#111!important}
 body.aevis-light.chat-only #chat .user-msg{background:#e8e8e8!important;border-color:#d0d0d0!important;color:#111!important}
 body.aevis-light.chat-only #chat .aevis-msg{background:#f7f7f7!important;border-color:#ddd!important;color:#111!important}
 body.aevis-light.chat-only #chat .timestamp{color:#666!important}
+
+
+/* Chat colour themes: keep the outer app black and use white message text. */
+body.aevis-blue.chat-only #chat{background:linear-gradient(145deg,#071b3c,#0b2c59)!important;color:#fff!important}
+body.aevis-blue.chat-only #chat .user-msg{background:#14539a!important;border-color:#397fc8!important;color:#fff!important}
+body.aevis-blue.chat-only #chat .aevis-msg{background:#0d2548!important;border-color:#244b7c!important;color:#fff!important}
+body.aevis-blue.chat-only #chat .user-msg>div:first-child,
+body.aevis-blue.chat-only #chat .aevis-msg>div:first-child{color:#fff!important}
+body.aevis-blue.chat-only #chat .timestamp{color:#c4dcff!important}
+body.aevis-cyan.chat-only #chat{background:linear-gradient(145deg,#062a32,#064653)!important;color:#fff!important}
+body.aevis-cyan.chat-only #chat .user-msg{background:#087e91!important;border-color:#20b5c8!important;color:#fff!important}
+body.aevis-cyan.chat-only #chat .aevis-msg{background:#08404b!important;border-color:#147081!important;color:#fff!important}
+body.aevis-cyan.chat-only #chat .user-msg>div:first-child,
+body.aevis-cyan.chat-only #chat .aevis-msg>div:first-child{color:#fff!important}
+body.aevis-cyan.chat-only #chat .timestamp{color:#b8f5ff!important}
+body.aevis-red.chat-only #chat{background:linear-gradient(145deg,#260910,#48121e)!important;color:#fff!important}
+body.aevis-red.chat-only #chat .user-msg{background:#922337!important;border-color:#d14a60!important;color:#fff!important}
+body.aevis-red.chat-only #chat .aevis-msg{background:#45131e!important;border-color:#79283a!important;color:#fff!important}
+body.aevis-red.chat-only #chat .user-msg>div:first-child,
+body.aevis-red.chat-only #chat .aevis-msg>div:first-child{color:#fff!important}
+body.aevis-red.chat-only #chat .timestamp{color:#ffd0d8!important}
