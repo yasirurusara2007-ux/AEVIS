@@ -711,7 +711,14 @@ function createNewChat(title = "New chat", projectId = null) {
     if (mainMenuScreen) mainMenuScreen.classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-  if (new URLSearchParams(window.location.search).get("open") === "menu") showMainMenuScreen();
+  if (new URLSearchParams(window.location.search).get("open") === "menu") {
+    showMainMenuScreen();
+    // The Main Menu link from Security Gateway is a one-time navigation.
+    // Remove the flag so refreshing the page always returns to Chat.
+    window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+  } else {
+    showChatScreen();
+  }
   document.querySelectorAll("[data-destination='main']").forEach(item => item.addEventListener("click", showMainMenuScreen));
   document.querySelectorAll("[data-open-destination]").forEach(item => item.addEventListener("click", () => {
     const destination = item.dataset.openDestination;
