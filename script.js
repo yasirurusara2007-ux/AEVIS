@@ -683,6 +683,7 @@ function createNewChat(title = "New chat", projectId = null) {
   const mainMenuScreen = document.querySelector("#mainMenuScreen");
   function showChatScreen() {
     document.body.classList.remove("main-menu-active");
+    if (placeholder) delete placeholder.dataset.workspace;
     if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
     if (mainChat) mainChat.classList.remove("hidden");
     if (placeholder) placeholder.classList.add("hidden");
@@ -717,7 +718,10 @@ function createNewChat(title = "New chat", projectId = null) {
     if (mainChat) mainChat.classList.add("hidden");
     if (voiceScreen) voiceScreen.classList.add("hidden");
     if (workspaceTitle) workspaceTitle.textContent = titles[destination] || "AEVIS Workspace";
-    if (placeholder) placeholder.classList.remove("hidden");
+    if (placeholder) {
+      placeholder.classList.remove("hidden");
+      placeholder.dataset.workspace = destination;
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }));
   document.querySelectorAll("[data-destination='plugins'],[data-destination='customize']").forEach(item => {
