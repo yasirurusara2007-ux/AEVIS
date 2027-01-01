@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <meta name="description" content="AEVIS personal AI assistant">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css?v=7.0">
+  <link rel="stylesheet" href="style.css?v=8.0">
   <title>AEVIS</title>
 </head>
 <body class="chat-only">
@@ -86,13 +86,8 @@
     <div id="attachmentPreview" class="attachment-preview hidden" aria-live="polite"></div>
   </main>
 
-  <main id="workspacePlaceholder" class="workspace-placeholder hidden" aria-live="polite">
-    <div class="placeholder-mark">A</div>
-    <p class="placeholder-eyebrow">AEVIS WORKSPACE</p>
-    <h1 id="workspaceTitle">Command Center</h1>
-    <p>This screen is part of the AEVIS workspace. Its features will be added in a later step.</p>
-    <button id="returnToChat" type="button">BACK TO MAIN MENU</button>
-  </main>
+  <main id="workspacePlaceholder" class="workspace-placeholder hidden" aria-live="polite"><div class="placeholder-mark">A</div><p class="placeholder-eyebrow">AEVIS WORKSPACE</p><h1 id="workspaceTitle">Workspace</h1><p>Choose a workspace module from the Main Menu.</p><button id="returnToChat" type="button">BACK TO MAIN MENU</button></main>
+  <main id="workspaceScreen" class="workspace-screen hidden" aria-live="polite"><header class="workspace-top"><button id="workspaceBack" type="button" aria-label="Back to Main Menu">←</button><div><small>AEVIS WORKSPACE</small><b id="workspaceBrandTitle">COMMAND CENTER</b></div><span class="workspace-brand-mark">A</span></header><section id="workspaceContent" class="workspace-content"></section></main>
 
   <main id="voiceModeScreen" class="voice-screen hidden" aria-label="AEVIS Voice Mode">
     <header class="voice-screen-header">
@@ -221,6 +216,6 @@
 </div></section></div>
 
   <script src="security-client.js?v=1.2"></script>
-  <script src="script.js?v=5.0"></script>
+  <script src="script.js?v=6.0"></script>
 </body>
 </html>
