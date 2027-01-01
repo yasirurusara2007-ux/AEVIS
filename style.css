@@ -956,3 +956,28 @@ body.main-menu-active .main-menu-screen{
 .voice-start-button{width:142px;height:52px;border-radius:15px;font-size:13px;font-weight:850;letter-spacing:3px}
 .voice-start-label{letter-spacing:2.4px}
 @media(max-width:480px){.voice-start-button{width:132px;height:48px}}
+
+
+/* NAVIGATION VISIBILITY FIX — keep the three-dot menu available on every AEVIS screen. */
+.aevis-topbar{
+  display:flex!important;
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  z-index:1000!important;
+  pointer-events:none!important;
+}
+.aevis-topbar .topbar-button{
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+}
+/* Main Menu keeps its Settings shortcut in the page; the top bar shows navigation only. */
+body.main-menu-active .aevis-topbar{display:flex!important;}
+body.main-menu-active .aevis-topbar .settings-top-button{display:none!important;}
+body.main-menu-active .aevis-topbar #menuButton{display:grid!important;}
+/* Keep the chat menu and Settings controls side-by-side instead of allowing either to collapse. */
+body[data-aevis-screen="chat"] .aevis-topbar #menuButton,
+body[data-aevis-screen="chat"] .aevis-topbar #settingsButton{display:grid!important;visibility:visible!important;opacity:1!important;}
