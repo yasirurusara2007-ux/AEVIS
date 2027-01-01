@@ -728,3 +728,23 @@ body[data-aevis-screen="tasks"]{--topbar-accent:#ff8eae;--topbar-accent-edge:#82
 body[data-aevis-screen="research"],body[data-aevis-screen="customize"]{--topbar-accent:#a6baff;--topbar-accent-edge:#52699e;--topbar-accent-bg:#1b2540;--topbar-accent-hover:#29365a;--topbar-accent-glow:#7faaff33}
 body[data-aevis-screen="settings"]{--topbar-accent:#f2d36e;--topbar-accent-edge:#806d2d;--topbar-accent-bg:#302a12;--topbar-accent-hover:#443a19;--topbar-accent-glow:#d9b84b33}
 .voice-screen-footer{display:none!important}
+
+
+/* Stronger page-matched navigation glow; keep the chat control neutral black */
+.aevis-topbar .topbar-button{
+  border-width:1px;
+  box-shadow:0 0 7px var(--topbar-accent-glow),0 0 19px var(--topbar-accent-glow),inset 0 0 10px var(--topbar-accent-glow);
+  filter:drop-shadow(0 0 5px var(--topbar-accent-glow));
+  transition:background .2s ease,box-shadow .2s ease,color .2s ease;
+}
+body[data-aevis-screen="chat"]{--topbar-accent:#bfc4ca;--topbar-accent-edge:#343a40;--topbar-accent-bg:#090b0d;--topbar-accent-hover:#171b20;--topbar-accent-glow:#00000000}
+body[data-aevis-screen="main"]{--topbar-accent-glow:#38cfff88}
+body[data-aevis-screen="voice"]{--topbar-accent-glow:#54e2b688}
+body[data-aevis-screen="command"],body[data-aevis-screen="plugins"]{--topbar-accent-glow:#c49aff88}
+body[data-aevis-screen="memory"]{--topbar-accent-glow:#63e5b088}
+body[data-aevis-screen="agents"]{--topbar-accent-glow:#ffc66d88}
+body[data-aevis-screen="tasks"]{--topbar-accent-glow:#ff8eae88}
+body[data-aevis-screen="research"],body[data-aevis-screen="customize"]{--topbar-accent-glow:#7faaff88}
+body[data-aevis-screen="settings"]{--topbar-accent:#ff7777;--topbar-accent-edge:#963c3c;--topbar-accent-bg:#321313;--topbar-accent-hover:#4a1b1b;--topbar-accent-glow:#ff454588}
+body:not([data-aevis-screen="chat"]) .aevis-topbar{position:absolute}
+.main-menu-screen{overflow:visible!important;height:auto!important;min-height:100dvh}
