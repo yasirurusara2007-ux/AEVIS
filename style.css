@@ -939,3 +939,10 @@ body.main-menu-active .main-menu-screen{
 #settingsOverlay .settings-content{
   background:#050607!important;
 }
+
+
+/* Restore the dedicated Voice Mode entry beside the chat composer. */
+.open-voice-mode-button{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;padding:0;border:1px solid #245b83;border-radius:10px;background:linear-gradient(145deg,#102d4b,#0a1a2d);color:#9ed4ff;font-size:18px;box-shadow:0 0 12px #258cff20;transition:border-color .2s,box-shadow .2s,transform .2s}
+.open-voice-mode-button:hover{border-color:#58a9ff;box-shadow:0 0 16px #258cff55}
+.open-voice-mode-button:active{transform:scale(.94)}
+@media(max-width:420px){.open-voice-mode-button{flex-basis:38px;width:38px;height:40px}}
