@@ -794,3 +794,40 @@ body[data-aevis-screen="tasks"] .workspace-placeholder{background:radial-gradien
 body[data-aevis-screen="research"],body[data-aevis-screen="customize"]{--screen-glow:#7faaff}
 body[data-aevis-screen="research"] .workspace-placeholder,
 body[data-aevis-screen="customize"] .workspace-placeholder{background:radial-gradient(ellipse at 50% 42%,#7faaff35,transparent 58%),#050607!important}
+
+
+/* Robust active-screen theming: derive colour from the visible screen,
+   not from JavaScript state (prevents stale or missing screen labels). */
+body:has(#mainMenuScreen:not(.hidden)){--nav-edge:#2686a7;--nav-bg:#082c40;--nav-colour:#72e2ff;--nav-glow:#28c8ffb8}
+body:has(#voiceModeScreen:not(.hidden)){--nav-edge:#278b7c;--nav-bg:#0b332e;--nav-colour:#78f0d8;--nav-glow:#43e4c5b8}
+body:has(#workspacePlaceholder:not(.hidden)){--nav-edge:#7854a5;--nav-bg:#25183c;--nav-colour:#d1adff;--nav-glow:#bd83ffb8}
+body:has(#settingsOverlay:not(.hidden)){--nav-edge:#a34444;--nav-bg:#351515;--nav-colour:#ff9696;--nav-glow:#ff4e4eb8}
+body:has(#mainMenuScreen:not(.hidden)) .main-menu-hero{
+  box-shadow:0 0 30px #29bce933,0 0 62px #1689b51a,0 20px 65px #0005!important;
+}
+body:has(#mainMenuScreen:not(.hidden)) .main-menu-card:nth-child(1){box-shadow:0 0 25px #61d7ff42,inset 0 0 18px #61d7ff12!important}
+body:has(#mainMenuScreen:not(.hidden)) .main-menu-card:nth-child(2){box-shadow:0 0 25px #c49aff42,inset 0 0 18px #c49aff12!important}
+body:has(#mainMenuScreen:not(.hidden)) .main-menu-card:nth-child(3){box-shadow:0 0 25px #63e5b042,inset 0 0 18px #63e5b012!important}
+body:has(#mainMenuScreen:not(.hidden)) .main-menu-card:nth-child(4){box-shadow:0 0 25px #ffc66d42,inset 0 0 18px #ffc66d12!important}
+body:has(#mainMenuScreen:not(.hidden)) .main-menu-card:nth-child(5){box-shadow:0 0 25px #ff8eae42,inset 0 0 18px #ff8eae12!important}
+body:has(#mainMenuScreen:not(.hidden)) .main-menu-card:nth-child(6){box-shadow:0 0 25px #7faaff42,inset 0 0 18px #7faaff12!important}
+body:has(#workspacePlaceholder:not(.hidden)) #workspacePlaceholder{
+  box-shadow:inset 0 0 100px #c49aff1c,0 0 40px #c49aff22!important;
+}
+body:has(#workspacePlaceholder:not(.hidden)) #workspacePlaceholder .placeholder-mark{
+  box-shadow:0 0 18px #c49aff66,0 0 42px #c49aff33,inset 0 0 20px #c49aff22!important;
+}
+body:has(#settingsOverlay:not(.hidden)) .settings-window{
+  box-shadow:0 0 14px #ff4e4e30,0 0 42px #ff4e4e1e,inset 0 0 28px #ff4e4e0c!important;
+}
+#menuButton.topbar-button{
+  border-color:var(--nav-edge,#343a40)!important;
+  background:var(--nav-bg,#080a0c)!important;
+  color:var(--nav-colour,#c4c8ce)!important;
+  box-shadow:0 0 7px var(--nav-glow,transparent),0 0 20px var(--nav-glow,transparent),inset 0 0 12px var(--nav-glow,transparent)!important;
+  text-shadow:0 0 9px currentColor!important;
+}
+body:has(#mainMenuScreen:not(.hidden)) .aevis-topbar{position:absolute!important}
+body:has(#voiceModeScreen:not(.hidden)) .aevis-topbar{position:absolute!important}
+body:has(#workspacePlaceholder:not(.hidden)) .aevis-topbar{position:absolute!important}
+body:has(#settingsOverlay:not(.hidden)) .aevis-topbar{position:absolute!important}
