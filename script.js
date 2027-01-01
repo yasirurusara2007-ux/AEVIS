@@ -579,6 +579,7 @@ function renderConversationMenu() {
 }
 
 function openSavedChat(id) {
+  document.body.classList.remove("main-menu-active");
   const selected = savedChats.find(item => item.id === id);
   if (!selected) return;
   activeChatId = selected.id;
@@ -597,6 +598,7 @@ function openSavedChat(id) {
 }
 
 function createNewChat(title = "New chat", projectId = null) {
+  document.body.classList.remove("main-menu-active");
   if (conversation.length) saveMemory();
   activeChatId = "chat-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,6);
   conversation = [];
@@ -680,12 +682,14 @@ function createNewChat(title = "New chat", projectId = null) {
   const voiceStatus = document.querySelector("#voiceStatus");
   const mainMenuScreen = document.querySelector("#mainMenuScreen");
   function showChatScreen() {
+    document.body.classList.remove("main-menu-active");
     if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
     if (mainChat) mainChat.classList.remove("hidden");
     if (placeholder) placeholder.classList.add("hidden");
     if (voiceScreen) voiceScreen.classList.add("hidden");
   }
   function showMainMenuScreen() {
+    document.body.classList.add("main-menu-active");
     closeMenu();
     if (mainChat) mainChat.classList.add("hidden");
     if (placeholder) placeholder.classList.add("hidden");
@@ -697,6 +701,10 @@ function createNewChat(title = "New chat", projectId = null) {
   document.querySelectorAll("[data-open-destination]").forEach(item => item.addEventListener("click", () => {
     const destination = item.dataset.openDestination;
     if (destination === "chat") { showChatScreen(); return; }
+    if (destination === "settings") {
+      if (settingsOverlay) settingsOverlay.classList.remove("hidden");
+      return;
+    }
     if (destination === "security") { window.location.href = "./security.html"; return; }
     const titles = {
       command: "Command Center",
