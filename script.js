@@ -683,6 +683,7 @@ function createNewChat(title = "New chat", projectId = null) {
   const mainMenuScreen = document.querySelector("#mainMenuScreen");
   function showChatScreen() {
     document.body.classList.remove("main-menu-active");
+    document.body.dataset.aevisScreen = "chat";
     if (placeholder) delete placeholder.dataset.workspace;
     if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
     if (mainChat) mainChat.classList.remove("hidden");
@@ -691,6 +692,7 @@ function createNewChat(title = "New chat", projectId = null) {
   }
   function showMainMenuScreen() {
     document.body.classList.add("main-menu-active");
+    document.body.dataset.aevisScreen = "main";
     closeMenu();
     if (mainChat) mainChat.classList.add("hidden");
     if (placeholder) placeholder.classList.add("hidden");
@@ -703,6 +705,7 @@ function createNewChat(title = "New chat", projectId = null) {
     const destination = item.dataset.openDestination;
     if (destination === "chat") { showChatScreen(); return; }
     if (destination === "settings") {
+      document.body.dataset.aevisScreen = "settings";
       if (settingsOverlay) settingsOverlay.classList.remove("hidden");
       return;
     }
@@ -718,6 +721,7 @@ function createNewChat(title = "New chat", projectId = null) {
     if (mainChat) mainChat.classList.add("hidden");
     if (voiceScreen) voiceScreen.classList.add("hidden");
     if (workspaceTitle) workspaceTitle.textContent = titles[destination] || "AEVIS Workspace";
+    document.body.dataset.aevisScreen = destination;
     if (placeholder) {
       placeholder.classList.remove("hidden");
       placeholder.dataset.workspace = destination;
@@ -730,6 +734,8 @@ function createNewChat(title = "New chat", projectId = null) {
       const titles = { plugins: "Plugins", customize: "Customize" };
       closeMenu();
       if (workspaceTitle) workspaceTitle.textContent = titles[destination];
+      document.body.dataset.aevisScreen = destination;
+      if (placeholder) placeholder.dataset.workspace = destination;
       if (mainChat) mainChat.classList.add("hidden");
       if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
       if (voiceScreen) voiceScreen.classList.add("hidden");
@@ -738,12 +744,14 @@ function createNewChat(title = "New chat", projectId = null) {
   });
   document.querySelectorAll("[data-destination='voice']").forEach(item => item.addEventListener("click", () => {
     closeMenu();
+    document.body.dataset.aevisScreen = "voice";
     if (mainChat) mainChat.classList.add("hidden");
     if (placeholder) placeholder.classList.add("hidden");
     if (voiceScreen) voiceScreen.classList.remove("hidden");
     if (voiceStatus) voiceStatus.textContent = "Ready to listen";
   }));
   if (voiceBackButton) voiceBackButton.addEventListener("click", () => {
+    document.body.dataset.aevisScreen = "chat";
     if (voiceScreen) voiceScreen.classList.add("hidden");
     if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
     if (mainChat) mainChat.classList.remove("hidden");
@@ -801,7 +809,7 @@ function createNewChat(title = "New chat", projectId = null) {
     closeMenu();
     settingsOverlay.classList.remove("hidden");
   });
-  if (closeSettingsButton && settingsOverlay) closeSettingsButton.addEventListener("click", () => settingsOverlay.classList.add("hidden"));
+  if (closeSettingsButton && settingsOverlay) closeSettingsButton.addEventListener("click", () => { settingsOverlay.classList.add("hidden"); document.body.dataset.aevisScreen = document.body.classList.contains("main-menu-active") ? "main" : "chat"; });
   if (settingsOverlay) settingsOverlay.addEventListener("click", event => {
     if (event.target === settingsOverlay) settingsOverlay.classList.add("hidden");
   });
