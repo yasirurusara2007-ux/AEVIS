@@ -831,3 +831,53 @@ body:has(#mainMenuScreen:not(.hidden)) .aevis-topbar{position:absolute!important
 body:has(#voiceModeScreen:not(.hidden)) .aevis-topbar{position:absolute!important}
 body:has(#workspacePlaceholder:not(.hidden)) .aevis-topbar{position:absolute!important}
 body:has(#settingsOverlay:not(.hidden)) .aevis-topbar{position:absolute!important}
+
+
+/* Main Menu shortcut identity — destination-based side lighting */
+.main-menu-grid>[data-open-destination="command"]{
+ --card-accent:#c49aff;--card-edge:#7652a4;--card-wash:#24183a;
+}
+.main-menu-grid>[data-open-destination="memory"]{
+ --card-accent:#63e5b0;--card-edge:#286d56;--card-wash:#0c3027;
+}
+.main-menu-grid>[data-open-destination="agents"]{
+ --card-accent:#ffc66d;--card-edge:#80602e;--card-wash:#342613;
+}
+.main-menu-grid>[data-open-destination="tasks"]{
+ --card-accent:#ff8eae;--card-edge:#82435a;--card-wash:#351b29;
+}
+.main-menu-grid>[data-open-destination="research"]{
+ --card-accent:#d8c16a;--card-edge:#88752f;--card-wash:#302a12;
+}
+.main-menu-grid>[data-open-destination="security"]{
+ --card-accent:#ff7777;--card-edge:#963c3c;--card-wash:#321313;
+}
+.main-menu-grid>.main-menu-card{
+ position:relative!important;isolation:isolate;
+ overflow:visible!important;
+ border:1px solid var(--card-edge)!important;
+ border-left:3px solid var(--card-accent)!important;
+ background:linear-gradient(120deg,var(--card-wash) 0%,#0a121b 68%)!important;
+ box-shadow:-7px 0 16px -9px var(--card-accent),-2px 0 27px -13px var(--card-accent),inset 3px 0 13px -8px var(--card-accent)!important;
+}
+.main-menu-grid>.main-menu-card::before{
+ content:"";position:absolute;z-index:-1;left:-5px;top:12px;bottom:12px;width:5px;
+ background:var(--card-accent);border-radius:8px;
+ filter:blur(9px);opacity:.78;pointer-events:none;
+}
+.main-menu-grid>.main-menu-card .main-menu-card-icon{
+ color:var(--card-accent)!important;border-color:var(--card-edge)!important;
+ background:var(--card-wash)!important;
+ box-shadow:0 0 12px color-mix(in srgb,var(--card-accent) 30%,transparent),inset 0 0 9px color-mix(in srgb,var(--card-accent) 12%,transparent)!important;
+}
+.main-menu-grid>.main-menu-card>i{color:var(--card-accent)!important}
+.main-menu-grid>.main-menu-card:hover{
+ border-color:var(--card-accent)!important;
+ box-shadow:-8px 0 19px -8px var(--card-accent),-2px 0 34px -12px var(--card-accent),inset 3px 0 15px -7px var(--card-accent)!important;
+}
+body.aevis-light .main-menu-grid>.main-menu-card{
+ background:linear-gradient(120deg,color-mix(in srgb,var(--card-accent) 10%,white),white 75%)!important;
+}
+body.aevis-light .main-menu-grid>.main-menu-card .main-menu-card-icon{
+ background:color-mix(in srgb,var(--card-accent) 13%,white)!important;
+}
