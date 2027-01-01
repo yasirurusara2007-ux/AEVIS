@@ -40,6 +40,28 @@
     </div>
   </nav>
 
+  <main id="mainMenuScreen" class="main-menu-screen hidden" aria-label="AEVIS Main Menu">
+    <section class="main-menu-hero">
+      <div class="main-menu-brand"><span class="main-menu-brand-mark">A</span><span><b>AEVIS</b><small>PERSONAL AI ASSISTANT</small></span></div>
+      <p class="main-menu-eyebrow">YOUR PERSONAL COMMAND SPACE</p>
+      <h1>What would you like<br><span>to do today?</span></h1>
+      <p class="main-menu-intro">Everything you need to manage and explore AEVIS, all in one place.</p>
+      <button class="main-menu-chat-cta" type="button" data-open-destination="chat"><span>✦</span><span><b>Open AEVIS Chat</b><small>Start a conversation with your assistant</small></span><strong>→</strong></button>
+    </section>
+    <section class="main-menu-section">
+      <div class="main-menu-section-heading"><div><p>AEVIS WORKSPACE</p><h2>Explore your assistant</h2></div><span>CORE MODULES</span></div>
+      <div class="main-menu-grid">
+        <button class="main-menu-card" type="button" data-open-destination="command"><span class="main-menu-card-icon">⌘</span><b>Command Center</b><small>Overview and control of AEVIS</small><i>Open module →</i></button>
+        <button class="main-menu-card" type="button" data-open-destination="memory"><span class="main-menu-card-icon">◈</span><b>Memory Center</b><small>Manage saved knowledge and memories</small><i>Open module →</i></button>
+        <button class="main-menu-card" type="button" data-open-destination="agents"><span class="main-menu-card-icon">⬡</span><b>Agent Control</b><small>Manage specialist AI agents</small><i>Open module →</i></button>
+        <button class="main-menu-card" type="button" data-open-destination="tasks"><span class="main-menu-card-icon">◷</span><b>Tasks &amp; Automation</b><small>Organize tasks and automated work</small><i>Open module →</i></button>
+        <button class="main-menu-card" type="button" data-open-destination="research"><span class="main-menu-card-icon">⌕</span><b>Research Center</b><small>Explore and organize research</small><i>Open module →</i></button>
+        <button class="main-menu-card" type="button" data-open-destination="security"><span class="main-menu-card-icon">⬢</span><b>Security Gateway</b><small>Review AEVIS security controls</small><i>Open module →</i></button>
+      </div>
+    </section>
+    <footer class="main-menu-footer">AEVIS <span>•</span> BUILT AROUND YOU</footer>
+  </main>
+
   <main class="chat-only-shell" id="mainChatScreen">
     <section id="chat" aria-live="polite" aria-label="Conversation"></section>
     <div class="chat-box">
