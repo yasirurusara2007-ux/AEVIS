@@ -622,7 +622,6 @@ function createNewChat(title = "New chat", projectId = null) {
 
 (function initAevIsTopNavigation() {
   const menuButton = document.querySelector("#menuButton");
-  const homeButton = document.querySelector("#homeButton");
   // Keep the active page identity in sync with the top navigation.
   document.body.dataset.aevisScreen = document.body.dataset.aevisScreen || "chat";
   const menu = document.querySelector("#mainMenu");
@@ -704,7 +703,6 @@ function createNewChat(title = "New chat", projectId = null) {
     if (mainMenuScreen) mainMenuScreen.classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-  if (homeButton) homeButton.addEventListener("click", showMainMenuScreen);
   document.querySelectorAll("[data-destination='main']").forEach(item => item.addEventListener("click", showMainMenuScreen));
   document.querySelectorAll("[data-open-destination]").forEach(item => item.addEventListener("click", () => {
     const destination = item.dataset.openDestination;
