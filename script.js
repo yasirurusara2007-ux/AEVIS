@@ -707,6 +707,15 @@ function createNewChat(title = "New chat", projectId = null) {
   document.querySelectorAll("[data-open-destination]").forEach(item => item.addEventListener("click", () => {
     const destination = item.dataset.openDestination;
     if (destination === "chat") { showChatScreen(); return; }
+    if (destination === "voice") {
+      document.body.dataset.aevisScreen = "voice";
+      if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
+      if (mainChat) mainChat.classList.add("hidden");
+      if (placeholder) placeholder.classList.add("hidden");
+      if (voiceScreen) voiceScreen.classList.remove("hidden");
+      if (voiceStatus) voiceStatus.textContent = "Ready to listen";
+      return;
+    }
     if (destination === "settings") {
       document.body.dataset.aevisScreen = "settings";
       if (settingsOverlay) settingsOverlay.classList.remove("hidden");
