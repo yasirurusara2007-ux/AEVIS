@@ -23,6 +23,7 @@
       <button class="menu-item menu-action" type="button" id="newProjectButton"><span class="menu-action-icon">▣</span><span>Project</span></button>
       <button class="menu-item menu-action" type="button" data-destination="plugins"><span class="menu-action-icon plugins-menu-icon">⌘</span><span>Plugins</span></button>
       <button class="menu-item menu-action" type="button" data-destination="customize"><span class="menu-action-icon customize-menu-icon">⚙</span><span>Customize</span></button>
+      <button class="menu-item menu-action voice-menu-item" type="button" data-destination="voice"><span class="menu-action-icon">◉</span><span>Voice Mode</span></button>
     </div>
     <div class="menu-scroll-area">
       <div class="menu-section-label">RECENT CHATS</div>
@@ -72,7 +73,6 @@
       <input id="videoPicker" class="file-picker" type="file" accept="video/*" capture="environment">
       <input id="filePicker" class="file-picker" type="file" multiple>
       <input id="messageInput" type="text" placeholder="Message AEVIS..." autocomplete="off" aria-label="Message AEVIS">
-      <button id="openVoiceModeButton" class="open-voice-mode-button" type="button" aria-label="Open Voice Mode" title="Voice Mode">🎙</button>
       <button id="sendButton" type="button" aria-label="Send message">↑</button>
     </div>
     <div id="attachmentPreview" class="attachment-preview hidden" aria-live="polite"></div>
@@ -100,13 +100,13 @@
         <div class="voice-orb-ring ring-one"></div>
         <div class="voice-orb-ring ring-two"></div>
         <div class="voice-orb-ring ring-three"></div>
-        <div class="voice-orb"><div class="voice-orb-core"><span>A</span></div></div>
+        <div class="voice-orb"><div class="voice-orb-core"><div class="aevis-face" aria-label="Abstract glowing AI face"><span class="face-brow"></span><span class="face-eye face-eye-left"></span><span class="face-eye face-eye-right"></span><span class="face-nose"></span><span class="face-cheek face-cheek-left"></span><span class="face-cheek face-cheek-right"></span><span class="face-mouth"></span><span class="face-jaw"></span></div></div></div>
         <div class="voice-orb-glow"></div>
       </div>
       <div id="voiceStatus" class="voice-status">Ready to listen</div>
       <p class="voice-hint">Press the button below to begin</p>
-      <button id="voiceStartButton" class="voice-start-button" type="button" aria-label="Start voice conversation"><span>🎙</span></button>
-      <div class="voice-start-label">START VOICE CHAT</div>
+      <button id="voiceStartButton" class="voice-start-button" type="button" aria-label="Talk to AEVIS">TALK</button>
+      <div class="voice-start-label">VOICE INTERFACE</div>
     </section>
   </main>
 
