@@ -754,3 +754,43 @@ body:not([data-aevis-screen="chat"]) .aevis-topbar{position:absolute}
 .main-menu-settings-icon{border-color:#8d4141;background:#351818;color:#ff8585;box-shadow:0 0 12px #ff454522}
 .main-menu-settings-button strong{color:#ff8585}
 .main-menu-settings-button:hover{border-color:#bd5555;box-shadow:0 0 9px #ff454533,0 0 23px #ff454522,inset 0 0 16px #ff454511}
+
+
+/* FINAL NAVIGATION FIX — explicit styles on the real #menuButton element */
+#menuButton.topbar-button{
+  width:42px!important;height:42px!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;
+  border:1px solid var(--nav-edge,#247b9d)!important;
+  background:var(--nav-bg,#090b0d)!important;
+  color:var(--nav-colour,#bfc4ca)!important;
+  box-shadow:0 0 0 1px var(--nav-glow,transparent),0 0 18px 3px var(--nav-glow,transparent),inset 0 0 12px var(--nav-glow,transparent)!important;
+  text-shadow:0 0 8px currentColor!important;
+}
+body[data-aevis-screen="chat"]{--nav-edge:#30343a;--nav-bg:#080a0c;--nav-colour:#c4c8ce;--nav-glow:transparent}
+body[data-aevis-screen="main"]{--nav-edge:#287e9c;--nav-bg:#09283a;--nav-colour:#69dfff;--nav-glow:#35cfff99}
+body[data-aevis-screen="voice"]{--nav-edge:#287e70;--nav-bg:#0b302c;--nav-colour:#72e8d0;--nav-glow:#54e2b699}
+body[data-aevis-screen="command"],body[data-aevis-screen="plugins"]{--nav-edge:#7956a4;--nav-bg:#24183a;--nav-colour:#d0adff;--nav-glow:#c49aff99}
+body[data-aevis-screen="memory"]{--nav-edge:#286d56;--nav-bg:#0c3027;--nav-colour:#63e5b0;--nav-glow:#63e5b099}
+body[data-aevis-screen="agents"]{--nav-edge:#80602e;--nav-bg:#342613;--nav-colour:#ffc66d;--nav-glow:#ffc66d99}
+body[data-aevis-screen="tasks"]{--nav-edge:#82435a;--nav-bg:#351b29;--nav-colour:#ff8eae;--nav-glow:#ff8eae99}
+body[data-aevis-screen="research"],body[data-aevis-screen="customize"]{--nav-edge:#52699e;--nav-bg:#1b2540;--nav-colour:#a6baff;--nav-glow:#7faaff99}
+body[data-aevis-screen="settings"]{--nav-edge:#963c3c;--nav-bg:#321313;--nav-colour:#ff8585;--nav-glow:#ff454599}
+
+/* Non-chat pages use document scrolling; the top navigation scrolls with them. */
+body:not([data-aevis-screen="chat"]) .aevis-topbar{position:absolute!important;top:0!important}
+body[data-aevis-screen="main"] .main-menu-screen{height:auto!important;min-height:100dvh!important;overflow:visible!important;padding-bottom:55px!important}
+body[data-aevis-screen="main"] .main-menu-hero{box-shadow:0 0 25px #1b9cc522,0 20px 65px #0004}
+body[data-aevis-screen="main"] .main-menu-card:nth-child(1){box-shadow:0 0 20px #61d7ff33,inset 0 0 16px #61d7ff0c!important}
+body[data-aevis-screen="main"] .main-menu-card:nth-child(2){box-shadow:0 0 20px #c49aff33,inset 0 0 16px #c49aff0c!important}
+body[data-aevis-screen="main"] .main-menu-card:nth-child(3){box-shadow:0 0 20px #63e5b033,inset 0 0 16px #63e5b00c!important}
+body[data-aevis-screen="main"] .main-menu-card:nth-child(4){box-shadow:0 0 20px #ffc66d33,inset 0 0 16px #ffc66d0c!important}
+body[data-aevis-screen="main"] .main-menu-card:nth-child(5){box-shadow:0 0 20px #ff8eae33,inset 0 0 16px #ff8eae0c!important}
+body[data-aevis-screen="main"] .main-menu-card:nth-child(6){box-shadow:0 0 20px #7faaff33,inset 0 0 16px #7faaff0c!important}
+body[data-aevis-screen="command"] .workspace-placeholder,
+body[data-aevis-screen="plugins"] .workspace-placeholder{background:radial-gradient(ellipse at 50% 42%,#c49aff35,transparent 58%),#050607!important}
+body[data-aevis-screen="memory"] .workspace-placeholder{background:radial-gradient(ellipse at 50% 42%,#63e5b035,transparent 58%),#050607!important}
+body[data-aevis-screen="agents"] .workspace-placeholder{background:radial-gradient(ellipse at 50% 42%,#ffc66d35,transparent 58%),#050607!important}
+body[data-aevis-screen="tasks"] .workspace-placeholder{background:radial-gradient(ellipse at 50% 42%,#ff8eae35,transparent 58%),#050607!important}
+body[data-aevis-screen="research"],body[data-aevis-screen="customize"]{--screen-glow:#7faaff}
+body[data-aevis-screen="research"] .workspace-placeholder,
+body[data-aevis-screen="customize"] .workspace-placeholder{background:radial-gradient(ellipse at 50% 42%,#7faaff35,transparent 58%),#050607!important}
