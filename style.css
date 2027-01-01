@@ -615,3 +615,34 @@ body.aevis-light .name-dialog-actions .name-dialog-save{background:#2475dc;color
 @keyframes voiceOrbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.025)}}
 @keyframes voiceRingPulse{0%,100%{transform:scale(.96);opacity:.35}50%{transform:scale(1.035);opacity:.9}}
 @media(max-width:480px){.voice-screen-header{padding-top:14px}.voice-screen-brand b{font-size:11px}.voice-live-indicator{font-size:8px}.voice-main-content{padding-bottom:35px}.voice-orb-wrap{margin:27px auto 9px}.voice-screen-description{font-size:12px}}
+
+
+/* AEVIS CENTRAL MAIN MENU */
+.main-menu-screen{width:min(100% - 30px,900px);min-height:100vh;margin:0 auto;padding:86px 0 30px}
+.main-menu-hero{position:relative;overflow:hidden;padding:clamp(22px,5vw,42px);border:1px solid #1d4964;border-radius:22px;background:radial-gradient(ellipse at 85% 0%,#164568 0,transparent 48%),linear-gradient(145deg,#0d2235,#071321 72%);box-shadow:0 20px 65px #0004}
+.main-menu-brand{display:flex;align-items:center;gap:10px;margin-bottom:34px}
+.main-menu-brand-mark{display:grid;width:39px;height:39px;place-items:center;border:1px solid #3688aa;border-radius:12px;background:#0c2b42;color:#69e3ff;font-size:21px;font-weight:850}
+.main-menu-brand b,.main-menu-brand small{display:block}.main-menu-brand b{font-size:14px;letter-spacing:2px}.main-menu-brand small{margin-top:4px;color:#83a9bd;font-size:8px;letter-spacing:1.4px}
+.main-menu-eyebrow,.main-menu-section-heading>div>p{margin:0 0 10px;color:#62c9e8;font-size:9px;font-weight:850;letter-spacing:2px}
+.main-menu-hero h1{margin:0;color:#f1faff;font-size:clamp(30px,7vw,49px);line-height:1.12;letter-spacing:-1.8px}
+.main-menu-hero h1 span{color:#5dd9f5}
+.main-menu-intro{max-width:470px;margin:13px 0 23px;color:#9ab5c7;font-size:12px;line-height:1.7}
+.main-menu-chat-cta{display:flex;align-items:center;gap:13px;width:min(100%,390px);padding:13px 15px;border:1px solid #287ba0;border-radius:13px;background:linear-gradient(110deg,#105071,#0c3048);color:#eafaff;text-align:left}
+.main-menu-chat-cta>span:first-child{display:grid;width:35px;height:35px;place-items:center;border-radius:10px;background:#1a6888;color:#9af0ff;font-size:18px}
+.main-menu-chat-cta>span:nth-child(2){display:grid;gap:4px;flex:1}.main-menu-chat-cta b{font-size:12px}.main-menu-chat-cta small{color:#a9cddd;font-size:9px}.main-menu-chat-cta strong{font-size:20px;color:#8cecff}
+.main-menu-section{padding:29px 2px 0}
+.main-menu-section-heading{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:15px}
+.main-menu-section-heading>div>p{margin-bottom:5px;font-size:8px}.main-menu-section-heading h2{margin:0;color:#e8f6ff;font-size:19px;letter-spacing:-.4px}
+.main-menu-section-heading>span{padding:6px 8px;border:1px solid #1b3d54;border-radius:7px;color:#7fa8bd;font-size:8px;letter-spacing:1px}
+.main-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.main-menu-card{display:flex;min-height:150px;flex-direction:column;align-items:flex-start;padding:16px;border:1px solid #1b3a52;border-radius:15px;background:linear-gradient(145deg,#0d1d2d,#091522);color:#eaf6ff;text-align:left;transition:border-color .18s,transform .18s,background .18s}
+.main-menu-card:hover{border-color:#3986a6;background:linear-gradient(145deg,#10283b,#0b1a29);transform:translateY(-2px)}
+.main-menu-card-icon{display:grid;width:33px;height:33px;place-items:center;margin-bottom:13px;border:1px solid #24516a;border-radius:10px;background:#0b293b;color:#6cdef7;font-size:17px}
+.main-menu-card b{font-size:12px}.main-menu-card small{margin-top:6px;color:#8daabd;font-size:9px;line-height:1.5}.main-menu-card i{margin-top:auto;padding-top:14px;color:#58cbe8;font-size:9px;font-style:normal;font-weight:750}
+.main-menu-footer{padding:28px 0 5px;color:#56758a;text-align:center;font-size:8px;font-weight:800;letter-spacing:1.6px}.main-menu-footer span{padding:0 7px;color:#42b8da}
+body.aevis-light .main-menu-hero{background:radial-gradient(ellipse at 85% 0%,#d5f0fa 0,transparent 48%),linear-gradient(145deg,#fff,#eaf4f8);border-color:#c9e0e9}
+body.aevis-light .main-menu-hero h1,body.aevis-light .main-menu-section-heading h2{color:#17364b}
+body.aevis-light .main-menu-intro{color:#597486}
+body.aevis-light .main-menu-card{background:#fff;border-color:#d5e2e9;color:#17364b}
+body.aevis-light .main-menu-card small{color:#60788a}
+@media(max-width:520px){.main-menu-screen{width:calc(100% - 24px);padding-top:76px}.main-menu-hero{padding:22px 18px}.main-menu-brand{margin-bottom:27px}.main-menu-grid{gap:9px}.main-menu-card{min-height:145px;padding:13px}.main-menu-card b{font-size:11px}.main-menu-card small{font-size:8px}.main-menu-section-heading h2{font-size:17px}}
