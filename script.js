@@ -580,6 +580,13 @@ function renderConversationMenu() {
 
 function openSavedChat(id) {
   document.body.classList.remove("main-menu-active");
+  document.body.dataset.aevisScreen = "chat";
+  const navigationMenu = document.querySelector("#mainMenu");
+  const navigationBackdrop = document.querySelector("#menuBackdrop");
+  navigationMenu?.classList.add("hidden");
+  navigationBackdrop?.classList.add("hidden");
+  navigationBackdrop?.setAttribute("aria-hidden", "true");
+  document.querySelector("#menuButton")?.setAttribute("aria-expanded", "false");
   const selected = savedChats.find(item => item.id === id);
   if (!selected) return;
   activeChatId = selected.id;
@@ -600,6 +607,13 @@ function openSavedChat(id) {
 
 function createNewChat(title = "New chat", projectId = null) {
   document.body.classList.remove("main-menu-active");
+  document.body.dataset.aevisScreen = "chat";
+  const navigationMenu = document.querySelector("#mainMenu");
+  const navigationBackdrop = document.querySelector("#menuBackdrop");
+  navigationMenu?.classList.add("hidden");
+  navigationBackdrop?.classList.add("hidden");
+  navigationBackdrop?.setAttribute("aria-hidden", "true");
+  document.querySelector("#menuButton")?.setAttribute("aria-expanded", "false");
   if (conversation.length) saveMemory();
   activeChatId = "chat-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,6);
   conversation = [];
