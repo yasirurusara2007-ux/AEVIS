@@ -637,18 +637,38 @@ function createNewChat(title = "New chat", projectId = null) {
   const returnToChat = document.querySelector("#returnToChat");
   const newChatButton = document.querySelector("#newChatButton");
 
+  function setMenuExpanded(expanded) {
+    [menuButton, mainMenuFixedMoreButton].forEach(button => {
+      if (button) button.setAttribute("aria-expanded", String(expanded));
+    });
+  }
   function closeMenu() {
-    if (!menu || !menuButton) return;
+    if (!menu) return;
     menu.classList.add("hidden");
-    if (menuBackdrop) menuBackdrop.classList.add("hidden");
-    menuButton.setAttribute("aria-expanded", "false");
+    if (menuBackdrop) {
+      menuBackdrop.classList.add("hidden");
+      menuBackdrop.setAttribute("aria-hidden", "true");
+    }
+    setMenuExpanded(false);
   }
   function openMenu() {
-    if (!menu || !menuButton) return;
+    if (!menu) return;
     renderConversationMenu();
     menu.classList.remove("hidden");
-    if (menuBackdrop) menuBackdrop.classList.remove("hidden");
-    menuButton.setAttribute("aria-expanded", "true");
+    if (menuBackdrop) {
+      menuBackdrop.classList.remove("hidden");
+      menuBackdrop.setAttribute("aria-hidden", "false");
+    }
+    setMenuExpanded(true);
+  }
+  function toggleMenu(event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    if (!menu) return;
+    if (menu.classList.contains("hidden")) openMenu();
+    else closeMenu();
   }
   function setTheme(theme, save = true) {
     const allowedThemes = ["dark", "light", "blue", "cyan", "red"];
@@ -675,16 +695,20 @@ function createNewChat(title = "New chat", projectId = null) {
   setTheme(savedTheme, false);
   renderConversationMenu();
 
-  if (menuButton && menu) menuButton.addEventListener("click", () => {
-    if (menu.classList.contains("hidden")) openMenu();
-    else closeMenu();
+  if (menuButton) menuButton.addEventListener("click", toggleMenu);
+  if (mainMenuFixedMoreButton) mainMenuFixedMoreButton.addEventListener("click", toggleMenu);
+  if (menuBackdrop) menuBackdrop.addEventListener("click", event => {
+    event.stopPropagation();
+    closeMenu();
   });
-  if (mainMenuFixedMoreButton) mainMenuFixedMoreButton.addEventListener("click", openMenu);
-  if (menuBackdrop) menuBackdrop.addEventListener("click", closeMenu);
   document.addEventListener("click", event => {
-    if (menu && menuButton && !menu.contains(event.target) && !menuButton.contains(event.target) &&
-        (!mainMenuFixedMoreButton || !mainMenuFixedMoreButton.contains(event.target)) &&
-        (!menuBackdrop || event.target !== menuBackdrop)) closeMenu();
+    const target = event.target;
+    if (!menu || menu.classList.contains("hidden")) return;
+    if (menu.contains(target) ||
+        (menuButton && menuButton.contains(target)) ||
+        (mainMenuFixedMoreButton && mainMenuFixedMoreButton.contains(target)) ||
+        (menuBackdrop && menuBackdrop.contains(target))) return;
+    closeMenu();
   });
   const voiceScreen = document.querySelector("#voiceModeScreen");
   const voiceBackButton = document.querySelector("#voiceBackButton");
