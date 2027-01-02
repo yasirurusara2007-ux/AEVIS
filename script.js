@@ -580,6 +580,7 @@ function renderConversationMenu() {
 
 function openSavedChat(id) {
   document.body.classList.remove("main-menu-active");
+  document.body.dataset.aevisScreen = "chat";
   const selected = savedChats.find(item => item.id === id);
   if (!selected) return;
   activeChatId = selected.id;
@@ -600,6 +601,7 @@ function openSavedChat(id) {
 
 function createNewChat(title = "New chat", projectId = null) {
   document.body.classList.remove("main-menu-active");
+  document.body.dataset.aevisScreen = "chat";
   if (conversation.length) saveMemory();
   activeChatId = "chat-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,6);
   conversation = [];
@@ -754,6 +756,7 @@ function createNewChat(title = "New chat", projectId = null) {
     if (voiceStatus) voiceStatus.textContent = "Ready to listen";
   }));
   if (voiceBackButton) voiceBackButton.addEventListener("click", () => {
+    document.body.classList.remove("main-menu-active");
     document.body.dataset.aevisScreen = "chat";
     if (voiceScreen) voiceScreen.classList.add("hidden");
     if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
@@ -812,15 +815,20 @@ function createNewChat(title = "New chat", projectId = null) {
     closeMenu();
     settingsOverlay.classList.remove("hidden");
   });
-  if (closeSettingsButton && settingsOverlay) closeSettingsButton.addEventListener("click", () => { settingsOverlay.classList.add("hidden"); document.body.dataset.aevisScreen = document.body.classList.contains("main-menu-active") ? "main" : "chat"; });
+  function closeSettings() {
+    if (!settingsOverlay) return;
+    settingsOverlay.classList.add("hidden");
+    document.body.dataset.aevisScreen = document.body.classList.contains("main-menu-active") ? "main" : "chat";
+  }
+  if (closeSettingsButton) closeSettingsButton.addEventListener("click", closeSettings);
   if (settingsOverlay) settingsOverlay.addEventListener("click", event => {
-    if (event.target === settingsOverlay) settingsOverlay.classList.add("hidden");
+    if (event.target === settingsOverlay) closeSettings();
   });
   themeChoices.forEach(choice => choice.addEventListener("click", () => setTheme(choice.dataset.themeChoice)));
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       closeMenu();
-      if (settingsOverlay) settingsOverlay.classList.add("hidden");
+      closeSettings();
     }
   });
 })();
