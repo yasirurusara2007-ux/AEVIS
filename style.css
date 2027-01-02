@@ -1156,7 +1156,7 @@ body.aevis-light .main-menu-voice-bubble>strong{color:#1769e8}
 
 /* Main Menu refinements: fixed overflow menu, matching Voice Mode colour, shortcut palette. */
 .main-menu-fixed-more{
-  position:fixed;z-index:55;top:12px;right:16px;width:42px;height:42px;
+  position:fixed!important;z-index:9999;top:12px;right:16px;width:42px;height:42px;
   display:grid;place-items:center;padding:0;border:1px solid #3b3b3b;border-radius:50%;
   background:#111;color:#fff;font-size:29px;line-height:1;box-shadow:0 5px 20px #0008;
 }
