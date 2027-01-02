@@ -757,6 +757,7 @@ function createNewChat(title = "New chat", projectId = null) {
     }
     if (destination === "settings") {
       document.body.dataset.aevisScreen = "settings";
+      if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
       if (settingsOverlay) settingsOverlay.classList.remove("hidden");
       return;
     }
