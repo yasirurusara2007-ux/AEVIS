@@ -636,6 +636,7 @@ function createNewChat(title = "New chat", projectId = null) {
   const workspaceTitle = document.querySelector("#workspaceTitle");
   const returnToChat = document.querySelector("#returnToChat");
   const newChatButton = document.querySelector("#newChatButton");
+  let settingsReturnScreen = "chat";
 
   function setMenuExpanded(expanded) {
     [menuButton, mainMenuFixedMoreButton].forEach(button => {
@@ -731,8 +732,24 @@ function createNewChat(title = "New chat", projectId = null) {
     if (mainChat) mainChat.classList.add("hidden");
     if (placeholder) placeholder.classList.add("hidden");
     if (voiceScreen) voiceScreen.classList.add("hidden");
+    if (settingsOverlay) settingsOverlay.classList.add("hidden");
     if (mainMenuScreen) mainMenuScreen.classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function openSettingsScreen(returnTo) {
+    settingsReturnScreen = returnTo || (mainMenuScreen && !mainMenuScreen.classList.contains("hidden") ? "main" : "chat");
+    closeMenu();
+    document.body.dataset.aevisScreen = "settings";
+    if (mainChat) mainChat.classList.add("hidden");
+    if (placeholder) placeholder.classList.add("hidden");
+    if (voiceScreen) voiceScreen.classList.add("hidden");
+    if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
+    if (settingsOverlay) settingsOverlay.classList.remove("hidden");
+  }
+  function closeSettingsScreen() {
+    if (settingsOverlay) settingsOverlay.classList.add("hidden");
+    if (settingsReturnScreen === "main") showMainMenuScreen();
+    else showChatScreen();
   }
   if (new URLSearchParams(window.location.search).get("open") === "menu") {
     showMainMenuScreen();
@@ -756,9 +773,7 @@ function createNewChat(title = "New chat", projectId = null) {
       return;
     }
     if (destination === "settings") {
-      document.body.dataset.aevisScreen = "settings";
-      if (mainMenuScreen) mainMenuScreen.classList.add("hidden");
-      if (settingsOverlay) settingsOverlay.classList.remove("hidden");
+      openSettingsScreen("main");
       return;
     }
     if (destination === "security") { window.location.href = "./security.html"; return; }
@@ -847,13 +862,10 @@ function createNewChat(title = "New chat", projectId = null) {
     askForName("chat", name => createNewChat(name));
   });
   if (returnToChat) returnToChat.addEventListener("click", showMainMenuScreen);
-  if (settingsButton && settingsOverlay) settingsButton.addEventListener("click", () => {
-    closeMenu();
-    settingsOverlay.classList.remove("hidden");
-  });
-  if (closeSettingsButton && settingsOverlay) closeSettingsButton.addEventListener("click", () => { settingsOverlay.classList.add("hidden"); document.body.dataset.aevisScreen = document.body.classList.contains("main-menu-active") ? "main" : "chat"; });
+  if (settingsButton && settingsOverlay) settingsButton.addEventListener("click", () => openSettingsScreen("chat"));
+  if (closeSettingsButton && settingsOverlay) closeSettingsButton.addEventListener("click", closeSettingsScreen);
   if (settingsOverlay) settingsOverlay.addEventListener("click", event => {
-    if (event.target === settingsOverlay) settingsOverlay.classList.add("hidden");
+    if (event.target === settingsOverlay) closeSettingsScreen();
   });
   // Settings navigation and locally saved preferences.
   const settingsNavItems = Array.from(document.querySelectorAll("[data-settings-section]"));
@@ -890,8 +902,8 @@ function createNewChat(title = "New chat", projectId = null) {
   themeChoices.forEach(choice => choice.addEventListener("click", () => setTheme(choice.dataset.themeChoice)));
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
-      closeMenu();
-      if (settingsOverlay) settingsOverlay.classList.add("hidden");
+      if (settingsOverlay && !settingsOverlay.classList.contains("hidden")) closeSettingsScreen();
+      else closeMenu();
     }
   });
 })();
@@ -985,5 +997,5 @@ function createNewChat(title = "New chat", projectId = null) {
  document.addEventListener("click",e=>{const newProject=e.target.closest("#wsNewProject");if(newProject){const name=window.prompt("Enter project name");if(name&&name.trim()){const project={id:"project-"+Date.now().toString(36),name:name.trim().slice(0,50),createdAt:Date.now()};savedProjects.push(project);try{localStorage.setItem(PROJECTS_KEY,JSON.stringify(savedProjects))}catch(error){alert("Could not save project. Browser storage may be full.");savedProjects.pop()}render("projects")}return}const projectOpen=e.target.closest("[data-project-open]");if(projectOpen){const project=savedProjects.find(p=>p.id===projectOpen.dataset.projectOpen);if(project){const existing=savedChats.find(c=>c.projectId===project.id);if(existing){activeChatId=existing.id;conversation=Array.isArray(existing.messages)?existing.messages.slice():[];localStorage.setItem(ACTIVE_CHAT_KEY,activeChatId);saveMemory();restoreMemory();screen.classList.add("hidden");chat?.classList.remove("hidden");document.body.dataset.aevisScreen="chat";document.body.classList.remove("main-menu-active");}else{screen.classList.add("hidden");createNewChat(project.name,project.id)}}return}const go=e.target.closest("[data-go]");if(go){render(go.dataset.go);return}const del=e.target.closest("[data-remove]");if(del){const k=del.dataset.remove,arr=read(k);arr.splice(Number(del.dataset.index),1);write(k,arr);render(document.body.dataset.aevisScreen);return}const toggle=e.target.closest("[data-task-toggle]");if(toggle){const arr=read("tasks"),i=Number(toggle.dataset.taskToggle);if(arr[i])arr[i].done=!arr[i].done;write("tasks",arr);render("tasks")}});
  document.addEventListener("submit",e=>{const forms={wsMemoryForm:"memory",wsTaskForm:"tasks",wsResearchForm:"research"};const kind=forms[e.target.id];if(!kind)return;e.preventDefault();const data=new FormData(e.target),title=String(data.get("title")||"").trim();if(!title)return;const arr=read(kind),item={id:Date.now(),title,detail:String(data.get("detail")||"").trim()};if(kind==="tasks")item.done=false;arr.unshift(item);write(kind,arr);render(kind)});
  document.querySelectorAll('[data-destination="projects"]').forEach(target=>target.addEventListener("click",()=>{menu?.classList.add("hidden");document.getElementById("menuBackdrop")?.classList.add("hidden");render("projects");window.scrollTo({top:0,behavior:"smooth"})}));
- document.querySelectorAll("[data-open-destination]").forEach(target=>target.addEventListener("click",()=>{const dest=target.dataset.openDestination;if(!["command","memory","agents","tasks","research","projects","chat","voice","settings","security"].includes(dest))return;if(dest==="security"){window.location.href="./security.html";return}if(dest==="settings"){screen.classList.add("hidden");chat?.classList.add("hidden");menu?.classList.add("hidden");document.body.dataset.aevisScreen="settings";settings?.classList.remove("hidden");return}if(dest==="chat"){screen.classList.add("hidden");document.body.classList.remove("main-menu-active");document.body.dataset.aevisScreen="chat";menu?.classList.add("hidden");voice?.classList.add("hidden");chat?.classList.remove("hidden");return}if(dest==="voice"){screen.classList.add("hidden");document.body.classList.remove("main-menu-active");document.body.dataset.aevisScreen="voice";menu?.classList.add("hidden");chat?.classList.add("hidden");voice?.classList.remove("hidden");return}render(dest);window.scrollTo({top:0,behavior:"smooth"})}));
+ document.querySelectorAll("[data-open-destination]").forEach(target=>target.addEventListener("click",()=>{const dest=target.dataset.openDestination;if(!["command","memory","agents","tasks","research","projects","chat","voice","settings","security"].includes(dest))return;if(dest==="security"){window.location.href="./security.html";return}if(dest==="settings")returnif(dest==="chat"){screen.classList.add("hidden");document.body.classList.remove("main-menu-active");document.body.dataset.aevisScreen="chat";menu?.classList.add("hidden");voice?.classList.add("hidden");chat?.classList.remove("hidden");return}if(dest==="voice"){screen.classList.add("hidden");document.body.classList.remove("main-menu-active");document.body.dataset.aevisScreen="voice";menu?.classList.add("hidden");chat?.classList.add("hidden");voice?.classList.remove("hidden");return}render(dest);window.scrollTo({top:0,behavior:"smooth"})}));
 })();
